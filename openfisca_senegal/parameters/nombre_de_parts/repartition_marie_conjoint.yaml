@@ -1,4 +1,7 @@
 description: "Valeur de la répartition du nombre de parts entre marie et conjoint"
+metadata:
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.2 et 174.3 (répartition des demi-parts entre parents ayant des revenus) (J.O. n° 6706 du 31-12-2012)"
 values:
   2013-01-01:
     value: 0.5

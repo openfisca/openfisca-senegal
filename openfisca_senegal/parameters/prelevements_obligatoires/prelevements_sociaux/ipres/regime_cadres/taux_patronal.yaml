@@ -1,0 +1,10 @@
+metadata:
+  description: 'IPRES régime complémentaire des cadres — part patronale'
+  unit: /1
+  reference:
+  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale du Sénégal (cadre)"
+  - "Taux vérifié via CLEISS (régime sénégalais, état 2026) ; décret fixant le taux non consulté — à reconstituer"
+  - "Plafonds 432 000 / 1 296 000 FCFA : décision CA IPRES du 25-02-2022 (à reconstituer)"
+values:
+  2022-06-01:
+    value: 0.036

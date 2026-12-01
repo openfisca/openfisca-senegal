@@ -1,0 +1,10 @@
+metadata:
+  description: 'CSS prestations familiales — cotisation patronale'
+  unit: /1
+  reference:
+  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale du Sénégal, prestations familiales (le taux de base est fixé par décret)"
+  - "Taux vérifié via CLEISS (régime sénégalais, état 2026) ; décret fixant le taux non consulté — à reconstituer"
+  - "Taux 7 % et plafond 63 000 FCFA/mois : décret d'application non consulté — à reconstituer"
+values:
+  2013-01-01:
+    value: 0.07
