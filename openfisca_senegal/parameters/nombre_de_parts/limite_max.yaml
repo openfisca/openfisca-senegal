@@ -1,4 +1,7 @@
 description: "Limite du nombre de part maximal"
+metadata:
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.4 (nombre de parts plafonné à 5) (J.O. n° 6706 du 31-12-2012)"
 values:
   2013-01-01:
     value: 5
