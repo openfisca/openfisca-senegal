@@ -2,9 +2,9 @@ metadata:
   description: "CSS prestations familiales — plafond mensuel de l'assiette (FCFA)"
   unit: currency
   reference:
-  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale du Sénégal, prestations familiales (le taux de base est fixé par décret)"
-  - "Taux vérifié via CLEISS (régime sénégalais, état 2026) ; décret fixant le taux non consulté — à reconstituer"
-  - "Taux 7 % et plafond 63 000 FCFA/mois : décret d'application non consulté — à reconstituer"
+  - "Portail officiel CSS-IPRES « Ndamli » (online.secusociale.sn), rubriques taux et plafonds de cotisation, consulté en décembre 2026"
+  - "J.O. n° 7279 du 07-03-2020, p. 473-474 (convention collective nationale de l'enseignement privé : rappel des taux et plafonds en vigueur) — plafond 63 000 FCFA, p. 474"
+  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale, J.O. n° 4308 (numéro spécial) du 04-08-1973, art. 137 (plafond initial 60 000 FCFA)"
 values:
   2013-01-01:
     value: 63000

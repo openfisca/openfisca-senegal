@@ -2,9 +2,8 @@ metadata:
   description: 'CSS AT/MP — taux maximal (classe de risque la plus élevée)'
   unit: /1
   reference:
-  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale du Sénégal, accidents du travail et maladies professionnelles"
-  - "Taux vérifié via CLEISS (régime sénégalais, état 2026) ; décret fixant le taux non consulté — à reconstituer"
-  - "Taux 1 %/3 %/5 % selon la classe de risque : barème par décret non consulté — à reconstituer"
+  - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale, J.O. n° 4308 (numéro spécial) du 04-08-1973, art. 143 (taux 1 %, 3 % ou 5 % selon le risque), p. 1576"
+  - "Portail officiel CSS-IPRES « Ndamli » (online.secusociale.sn), rubriques taux et plafonds de cotisation, consulté en décembre 2026"
 values:
   2013-01-01:
     value: 0.05
