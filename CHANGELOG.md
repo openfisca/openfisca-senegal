@@ -5,7 +5,7 @@
 * Ajoute les références légales (CGI, loi n° 2012-31, art. 173-174) au barème de l'impôt,
   au quotient familial et aux réductions pour charge de famille (33 paramètres sourcés).
 * Introduit les paramètres des cotisations sociales (`prelevements_obligatoires/prelevements_sociaux`) :
-  IPRES (régime général et complémentaire cadres) et CSS (prestations familiales, AT/MP),
+  IPRES (régime général et complémentaire cadres) et CSS (prestations familiales, AT/MP), sourcés sur textes sénégalais (Code de la sécurité sociale 2026-19 et 73-37, J.O. n° 7279, portail CSS-IPRES),
   sources et lacunes documentées dans les métadonnées.
 
 ### 0.11.2 [#103](https://github.com/openfisca/openfisca-senegal/pull/103)
