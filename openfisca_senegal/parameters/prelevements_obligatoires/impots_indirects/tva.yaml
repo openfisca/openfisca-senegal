@@ -1,20 +1,48 @@
 description: Taxe sur la valeur ajoutée
 taux_normal:
   description: Taux normal
+  documentation: |
+    Datation : taux unique de 18 % institué par la loi n° 2001-07 du 18 septembre 2001 (art. 2,
+    nouvel art. 299 du CGI : « Le taux de la taxe sur la valeur ajoutée est fixé à 18 % »),
+    promulguée et publiée au J.O. n° 6007 du mardi 18 septembre 2001 (date de référence). La loi ne
+    fixe pas de date d'effet propre : elle est exécutoire à Dakar le troisième jour suivant le dépôt
+    du J.O. qui la publie, délai prorogé d'un jour par dimanche ou jour férié qui le précède (loi
+    n° 70-14 du 6 février 1970, art. 2, règle rapportée par le dépôt lexifina/senegal-law ; texte de
+    1970 non lu ; date du numéro retenue à défaut du récépissé de dépôt), soit le vendredi 21
+    septembre 2001. Avant cette loi, le taux normal était de
+    20 % (et le taux réduit de 10 %), d'après son exposé des motifs ; la date d'entrée en vigueur
+    de ces taux n'est pas établie, ils ne sont pas saisis. Taux repris à l'art. 369 du CGI de 2012
+    (loi n° 2012-31) ; aucune loi de finances de 2013 à 2026 ne le modifie.
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2001-09-21:
       value: 0.18
   metadata:
     unit: /1
+    reference:
+    - Loi n° 2001-07 du 18 septembre 2001 abrogeant et remplaçant certaines dispositions du livre II du Code général des impôts, art. 2 (art. 299 du CGI) et exposé des motifs, J.O. n° 6007 du 18-09-2001 - http://web.archive.org/web/20220822112900/http://www.jo.gouv.sn/spip.php?article1695
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 369, J.O. n° 6706 du 31-12-2012, p. 1525 - https://www.dgid.sn/loi-reglement
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée par https://github.com/lexifina/senegal-law) - https://www.dri.gouv.sn/sites/default/files/LOI/1970/Commission-loi-decentralisation-et-travail/LOI-N-1970-14-DU-06-FEVRIER-1970.pdf
 taux_reduit:
   description: Taux réduit
+  documentation: |
+    Taux réduit de 10 % pour les prestations d'hébergement et de restauration fournies par les
+    établissements d'hébergement touristique agréés.
+    Datation : texte instituant le taux réduit non retrouvé ; date d'après l'exposé des motifs de
+    la loi n° 2015-13 du 3 juillet 2015 (J.O. n° 6861 du 18 juillet 2015) : « le gouvernement
+    avait décidé en janvier 2011 [...] l'adoption d'un taux réduit de TVA de 10 % » (transposition
+    de la directive n° 02/2009/CM/UEMOA). Le 1er janvier 2011 est une convention (mois seul
+    connu ; l'exposé des motifs, date de référence, ne donne qu'une date de décision). Taux confirmé par l'art. 369 du CGI de 2012 (loi n° 2012-31) ; aucun texte publié au
+    J.O. de 2020 à 2026 ne le modifie.
+    Un taux réduit de 10 % existait aussi avant la loi n° 2001-07 du 18 septembre 2001, qui l'a
+    supprimé (taux unique) ; sa date d'entrée en vigueur n'étant pas établie, il n'est pas saisi.
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2011-01-01:
       value: 0.1
   metadata:
     unit: /1
+    reference:
+    - Loi n° 2015-13 du 3 juillet 2015 portant statut fiscal spécial des entreprises touristiques installées dans le pôle touristique de la Casamance, exposé des motifs, J.O. n° 6861 du 18-07-2015 - http://web.archive.org/web/20220730084606/http://www.jo.gouv.sn/spip.php?article10403
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 369, J.O. n° 6706 du 31-12-2012, p. 1525 - https://www.dgid.sn/loi-reglement
 metadata:
   order:
   - taux_normal

@@ -1,43 +1,86 @@
 exonere:
   description: Biens sociaux essentiels
+  documentation: |
+    Datation : catégorie du tarif extérieur commun (TEC) de l'UEMOA, adopté par le règlement
+    n° 02/97/CM/UEMOA du 28 novembre 1997 et entré en vigueur le 1er janvier 2000 (UEMOA, TEC,
+    édition du 17 janvier 2017, préface, p. 4 du PDF). Le taux de cette catégorie est inchangé dans
+    le TEC CEDEAO en vigueur au 1er janvier 2015 (règlement n° 06/2014/CM/UEMOA, même source,
+    p. 5 du PDF). Le taux applicable en 2000 n'a pas été lu dans le règlement de 1997 ; les quatre
+    taux 0, 5, 10 et 20 % du TEC UEMOA sont donnés par le FMI (Senegal: Recent Economic
+    Developments, IMF Staff Country Report n° 00/91, 2000 ; page non vérifiée, document scanné).
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0
   metadata:
     unit: /1
+    reference:
+    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 equipements:
   description: Produits de première nécessité, matières premières de base, biens d’équipement, intrants spécifiques
+  documentation: |
+    Datation : catégorie du tarif extérieur commun (TEC) de l'UEMOA, adopté par le règlement
+    n° 02/97/CM/UEMOA du 28 novembre 1997 et entré en vigueur le 1er janvier 2000 (UEMOA, TEC,
+    édition du 17 janvier 2017, préface, p. 4 du PDF). Le taux de cette catégorie est inchangé dans
+    le TEC CEDEAO en vigueur au 1er janvier 2015 (règlement n° 06/2014/CM/UEMOA, même source,
+    p. 5 du PDF). Le taux applicable en 2000 n'a pas été lu dans le règlement de 1997 ; les quatre
+    taux 0, 5, 10 et 20 % du TEC UEMOA sont donnés par le FMI (Senegal: Recent Economic
+    Developments, IMF Staff Country Report n° 00/91, 2000 ; page non vérifiée, document scanné).
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0.05
   metadata:
     unit: /1
+    reference:
+    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 consommation_intermediaire:
   description: Intrants et produits intermédiaires
+  documentation: |
+    Datation : catégorie du tarif extérieur commun (TEC) de l'UEMOA, adopté par le règlement
+    n° 02/97/CM/UEMOA du 28 novembre 1997 et entré en vigueur le 1er janvier 2000 (UEMOA, TEC,
+    édition du 17 janvier 2017, préface, p. 4 du PDF). Le taux de cette catégorie est inchangé dans
+    le TEC CEDEAO en vigueur au 1er janvier 2015 (règlement n° 06/2014/CM/UEMOA, même source,
+    p. 5 du PDF). Le taux applicable en 2000 n'a pas été lu dans le règlement de 1997 ; les quatre
+    taux 0, 5, 10 et 20 % du TEC UEMOA sont donnés par le FMI (Senegal: Recent Economic
+    Developments, IMF Staff Country Report n° 00/91, 2000 ; page non vérifiée, document scanné).
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0.10
   metadata:
     unit: /1
+    reference:
+    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 consommation_finale:
   description: Biens de consommation finale
+  documentation: |
+    Datation : catégorie du tarif extérieur commun (TEC) de l'UEMOA, adopté par le règlement
+    n° 02/97/CM/UEMOA du 28 novembre 1997 et entré en vigueur le 1er janvier 2000 (UEMOA, TEC,
+    édition du 17 janvier 2017, préface, p. 4 du PDF). Le taux de cette catégorie est inchangé dans
+    le TEC CEDEAO en vigueur au 1er janvier 2015 (règlement n° 06/2014/CM/UEMOA, même source,
+    p. 5 du PDF). Le taux applicable en 2000 n'a pas été lu dans le règlement de 1997 ; les quatre
+    taux 0, 5, 10 et 20 % du TEC UEMOA sont donnés par le FMI (Senegal: Recent Economic
+    Developments, IMF Staff Country Report n° 00/91, 2000 ; page non vérifiée, document scanné).
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0.20
   metadata:
     unit: /1
+    reference:
+    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 biens_specifiques:
   description: Biens spécifiques pour le développement économique
+  documentation: |
+    Datation : cinquième bande (35 %) du TEC CEDEAO, adopté dans l'UEMOA par le règlement
+    n° 06/2014/CM/UEMOA du 25 septembre 2014 et en vigueur au 1er janvier 2015 (UEMOA, TEC,
+    édition du 17 janvier 2017, préface, p. 4-5 du PDF : « la 5ème bande au taux de 35 % »,
+    « Catégorie IV : biens spécifiques pour le développement économique, au taux de 35 % »).
+    Elle n'existait pas dans le TEC de l'UEMOA de 2000 (quatre catégories).
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2015-01-01:
       value: 0.35
   metadata:
     unit: /1
+    reference:
+    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 
 
 redevance_statistique:
