@@ -1,6 +1,6 @@
 # Changelog
 
-### 0.11.3
+### 0.11.4
 
 * Datation de la TVA et des droits de douane (`prelevements_obligatoires.impots_indirects`), dates bouche-trou du 1er janvier 2007 remplacées :
   - `tva.taux_normal` (18 %) : 21 septembre 2001, entrée en vigueur de la loi n° 2001-07 publiée au J.O. n° 6007 du 18 septembre 2001 (loi n° 70-14, art. 2) ;
