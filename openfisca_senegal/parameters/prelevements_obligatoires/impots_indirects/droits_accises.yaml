@@ -1,0 +1,467 @@
+description: Droits d'accises (taxes spécifiques du CGI)
+tabacs:
+  description: Tabacs
+  documentation: 'Champ : cigarettes et autres produits du tabac (en 2013, 40 % pour les cigarettes économiques).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2018-04-04 : loi n° 2018-10 publiée au J.O. n° 7082 du vendredi 30 mars 2018
+    (date de référence), exécutoire à Dakar le troisième jour suivant le dépôt du J.O., prorogé d''un
+    jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
+    par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
+    1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
+    la lettre du texte ; date à confirmer).
+
+    date d''effet 2025-01-15 : loi n° 2025-02 du 6 janvier 2025 publiée au J.O. n° 7800 du 13 janvier
+    2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 15 janvier 2025.
+
+    date d''effet 2025-10-04 : loi n° 2025-17 du 27 septembre 2025 publiée au J.O. n° 7853 du 2 octobre
+    2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.45
+    2018-04-04:
+      value: 0.5
+    2025-01-15:
+      value: 0.7
+    2025-10-04:
+      value: 1.0
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2018-10 du 30 mars 2018 modifiant certaines dispositions du CGI, art. 7 (art. 439), 24 (art.
+      411), 31 (art. 444 bis-ter), 50 (art. 413 b), 51 (art. 434), 59 (art. 431), J.O. n° 7082 du 30-03-2018,
+      p. 341-343, 347, 353 - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
+    - Arrêté n° 019479 du 17 août 2018 (prix sortie usine minimal des cigarettes), reproduit sous l'art.
+      408 du CGI annoté DGID, janvier 2025, p. 201-202 - https://www.dgid.sn
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
+    - Loi n° 2025-02 du 6 janvier 2025 portant loi de finances pour 2025, art. 35 (art. 413 a), 36 (art.
+      434), J.O. n° 7800 du 13-01-2025, p. 37 - https://www.vie-publique.sn/docs/798a2d73-b3f3-4fd6-8967-8eb2e1a6262c/JO-7800-du-13-janvier-2025.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+    - Loi n° 2025-17 du 27 septembre 2025 modifiant la loi n° 2012-31 portant CGI, exposé des motifs ;
+      art. 6 (art. 413), 7 (art. 434), 8 (art. 439), J.O. n° 7853 du 02-10-2025, p. 1272-1274 - https://www.vie-publique.sn/docs/d532f1b2-7729-4468-abbc-6ab1c8eb76e5/JO-7853-du-02-octobre-2025.pdf
+    - Loi n° 2025-19 du 22 décembre 2025 portant loi de finances pour 2026 (contrôle négatif), J.O. n°
+      7873 du 08-01-2026, p. 15-20 - https://www.vie-publique.sn/docs/66e68dbe-8a18-4980-be2b-81f0ec0c3d69/JO-7873-du-08-janvier-2026-numero-special.pdf
+alcools:
+  description: Boissons alcoolisées
+  documentation: 'Champ : boissons et liquides alcoolisés.
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2022-05-29 : loi n° 2022-19 du 27 mai 2022 publiée au J.O. n° 7533 du même
+    jour (date de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 29 mai 2022.
+
+    date d''effet 2025-10-04 : loi n° 2025-17 du 27 septembre 2025 publiée au J.O. n° 7853 du 2 octobre
+    2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.4
+    2022-05-29:
+      value: 0.5
+    2025-10-04:
+      value: 0.65
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
+      78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+    - Loi n° 2025-17 du 27 septembre 2025 modifiant la loi n° 2012-31 portant CGI, exposé des motifs ;
+      art. 6 (art. 413), 7 (art. 434), 8 (art. 439), J.O. n° 7853 du 02-10-2025, p. 1272-1274 - https://www.vie-publique.sn/docs/d532f1b2-7729-4468-abbc-6ab1c8eb76e5/JO-7853-du-02-octobre-2025.pdf
+    - Loi n° 2025-19 du 22 décembre 2025 portant loi de finances pour 2026 (contrôle négatif), J.O. n°
+      7873 du 08-01-2026, p. 15-20 - https://www.vie-publique.sn/docs/66e68dbe-8a18-4980-be2b-81f0ec0c3d69/JO-7873-du-08-janvier-2026-numero-special.pdf
+alcools_locaux:
+  description: Boissons alcoolisées produites localement
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2025-10-04 : loi n° 2025-17 du 27 septembre 2025 publiée au J.O. n° 7853
+    du 2 octobre 2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21
+    du 2 mars 2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2024-01-01:
+      value: 0.25
+    2025-10-04:
+      value: 0.4
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2023-18 du 15 décembre 2023 portant loi de finances pour 2024, art. 24 (art. 432), 25 (art.
+      444 ter), 37 (art. 412), 38 (art. 424), 40 (art. 413), J.O. n° 7687 du 26-12-2023, p. 1507-1509
+      - https://www.vie-publique.sn/docs/32bcd446-3acf-40e7-9f33-fa5314726784/JO-7687-du-26-decembre-2023.pdf
+    - Loi n° 2025-17 du 27 septembre 2025 modifiant la loi n° 2012-31 portant CGI, exposé des motifs ;
+      art. 6 (art. 413), 7 (art. 434), 8 (art. 439), J.O. n° 7853 du 02-10-2025, p. 1272-1274 - https://www.vie-publique.sn/docs/d532f1b2-7729-4468-abbc-6ab1c8eb76e5/JO-7853-du-02-octobre-2025.pdf
+    - Loi n° 2025-19 du 22 décembre 2025 portant loi de finances pour 2026 (contrôle négatif), J.O. n°
+      7873 du 08-01-2026, p. 15-20 - https://www.vie-publique.sn/docs/66e68dbe-8a18-4980-be2b-81f0ec0c3d69/JO-7873-du-08-janvier-2026-numero-special.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+alcools_additionnelle_moins_15:
+  description: Taxe additionnelle, boissons de plus de 6° à 15°
+  documentation: 'Champ : par litre (d''alcool de 2013 à 2024, de liquide alcoolisé depuis 2025).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2022-05-29 : loi n° 2022-19 du 27 mai 2022 publiée au J.O. n° 7533 du même
+    jour (date de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 29 mai 2022.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 800
+    2022-05-29:
+      value: 2000
+    2024-01-01:
+      value: 800
+  metadata:
+    unit: currency
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
+      78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+    - Loi n° 2023-18 du 15 décembre 2023 portant loi de finances pour 2024, art. 24 (art. 432), 25 (art.
+      444 ter), 37 (art. 412), 38 (art. 424), 40 (art. 413), J.O. n° 7687 du 26-12-2023, p. 1507-1509
+      - https://www.vie-publique.sn/docs/32bcd446-3acf-40e7-9f33-fa5314726784/JO-7687-du-26-decembre-2023.pdf
+alcools_additionnelle_plus_15:
+  description: Taxe additionnelle, boissons de plus de 15°
+  documentation: 'Champ : par litre (d''alcool de 2013 à 2024, de liquide alcoolisé depuis 2025).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2022-05-29 : loi n° 2022-19 du 27 mai 2022 publiée au J.O. n° 7533 du même
+    jour (date de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
+    2021, art. 10, J.O. n° 7409) : 29 mai 2022.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 3000
+    2022-05-29:
+      value: 6000
+    2024-01-01:
+      value: 3000
+  metadata:
+    unit: currency
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
+      78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+    - Loi n° 2023-18 du 15 décembre 2023 portant loi de finances pour 2024, art. 24 (art. 432), 25 (art.
+      444 ter), 37 (art. 412), 38 (art. 424), 40 (art. 413), J.O. n° 7687 du 26-12-2023, p. 1507-1509
+      - https://www.vie-publique.sn/docs/32bcd446-3acf-40e7-9f33-fa5314726784/JO-7687-du-26-decembre-2023.pdf
+autres_boissons:
+  description: Autres boissons
+  documentation: 'Champ : boissons non alcoolisées, hors eau (jus de fruits et de légumes depuis 2018).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2018-04-04 : loi n° 2018-10 publiée au J.O. n° 7082 du vendredi 30 mars 2018
+    (date de référence), exécutoire à Dakar le troisième jour suivant le dépôt du J.O., prorogé d''un
+    jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
+    par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
+    1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
+    la lettre du texte ; date à confirmer).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.03
+    2018-04-04:
+      value: 0.05
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2018-10 du 30 mars 2018 modifiant certaines dispositions du CGI, art. 7 (art. 439), 24 (art.
+      411), 31 (art. 444 bis-ter), 50 (art. 413 b), 51 (art. 434), 59 (art. 431), J.O. n° 7082 du 30-03-2018,
+      p. 341-343, 347, 353 - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
+    - Arrêté n° 019479 du 17 août 2018 (prix sortie usine minimal des cigarettes), reproduit sous l'art.
+      408 du CGI annoté DGID, janvier 2025, p. 201-202 - https://www.dgid.sn
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
+cafe:
+  description: Café
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.05
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+the:
+  description: Thé
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.05
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+corps_gras_beurres:
+  description: Corps gras alimentaires, beurres et crèmes
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2018-04-04 : loi n° 2018-10 publiée au J.O. n° 7082 du vendredi 30 mars 2018
+    (date de référence), exécutoire à Dakar le troisième jour suivant le dépôt du J.O., prorogé d''un
+    jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
+    par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
+    1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
+    la lettre du texte ; date à confirmer).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.12
+    2018-04-04:
+      value: 0.15
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2018-10 du 30 mars 2018 modifiant certaines dispositions du CGI, art. 7 (art. 439), 24 (art.
+      411), 31 (art. 444 bis-ter), 50 (art. 413 b), 51 (art. 434), 59 (art. 431), J.O. n° 7082 du 30-03-2018,
+      p. 341-343, 347, 353 - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
+    - Arrêté n° 019479 du 17 août 2018 (prix sortie usine minimal des cigarettes), reproduit sous l'art.
+      408 du CGI annoté DGID, janvier 2025, p. 201-202 - https://www.dgid.sn
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
+corps_gras_autres:
+  description: Autres corps gras alimentaires
+  documentation: 'Champ : huiles d''arachide exclues.
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2018-04-04 : loi n° 2018-10 publiée au J.O. n° 7082 du vendredi 30 mars 2018
+    (date de référence), exécutoire à Dakar le troisième jour suivant le dépôt du J.O., prorogé d''un
+    jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
+    par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
+    1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
+    la lettre du texte ; date à confirmer).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.05
+    2018-04-04:
+      value: 0.1
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 2018-10 du 30 mars 2018 modifiant certaines dispositions du CGI, art. 7 (art. 439), 24 (art.
+      411), 31 (art. 444 bis-ter), 50 (art. 413 b), 51 (art. 434), 59 (art. 431), J.O. n° 7082 du 30-03-2018,
+      p. 341-343, 347, 353 - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
+    - Arrêté n° 019479 du 17 août 2018 (prix sortie usine minimal des cigarettes), reproduit sous l'art.
+      408 du CGI annoté DGID, janvier 2025, p. 201-202 - https://www.dgid.sn
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
+vehicules:
+  description: Véhicules
+  documentation: 'Champ : véhicules de tourisme de 13 CV et plus en 2013, tous depuis 2018, tous véhicules
+    importés depuis octobre 2025.
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.1
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+cosmetiques:
+  description: Produits cosmétiques
+  documentation: 'Champ : taux unique depuis 2020 (15 % pour les dépigmentants auparavant).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2020-07-11 : ordonnance n° 07-2020 du 17 juin 2020 publiée au J.O. n° 7337
+    du mercredi 8 juillet 2020 (dates de référence), exécutoire à Dakar le troisième jour suivant le dépôt
+    du J.O., prorogé d''un jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970,
+    art. 2, règle rapportée par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé
+    de dépôt) : 11 juillet 2020.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2013-01-01:
+      value: 0.1
+    2020-07-11:
+      value: 0.1
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Ordonnance n° 07-2020 du 17 juin 2020 modifiant la loi de finances pour 2020, art. 28 (art. 442),
+      J.O. n° 7337 du 08-07-2020, p. 1410 - https://www.vie-publique.sn/docs/ab88d794-054a-4a18-8ce0-5e3bcb0610d4/JO-7337-du-08-juillet-2020.pdf
+    - Loi n° 2020-33 du 22 décembre 2020 portant loi de finances pour 2021, art. 38-40 (art. 429, 431,
+      444 bis à quinquies), J.O. n° 7383 du 24-12-2020, p. 2174-2175 - https://www.vie-publique.sn/docs/1b7cc374-db2f-47b4-a0ee-7ac8013324ef/JO-7383-du-24-decembre-2020.pdf
+    - Loi n° 2021-29 du 5 juillet 2021 portant loi de finances rectificative pour 2021, art. 46-48 (chapitres
+      renumérotés), 49-50 (art. 442 bis à quater), J.O. n° 7437 du 09-07-2021, p. 855-856 - https://www.vie-publique.sn/docs/95431a9f-9d54-4950-8d99-3528589654e4/JO-7437-du-09-juillet-2021.pdf
+    - Loi n° 2021-42 du 20 décembre 2021 portant loi de finances pour 2022, art. 21-22 (art. 444 quater,
+      430), J.O. n° 7484 du 24-12-2021, p. 2029 - https://www.vie-publique.sn/docs/061c0cfd-d134-4b37-b4f9-839bf2849a04/JO-7484-du-24-decembre-2021.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
+textiles:
+  description: Produits textiles
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2021-01-01:
+      value: 0.05
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2020-33 du 22 décembre 2020 portant loi de finances pour 2021, art. 38-40 (art. 429, 431,
+      444 bis à quinquies), J.O. n° 7383 du 24-12-2020, p. 2174-2175 - https://www.vie-publique.sn/docs/1b7cc374-db2f-47b4-a0ee-7ac8013324ef/JO-7383-du-24-decembre-2020.pdf
+bouillons_alimentaires:
+  description: Bouillons alimentaires
+  documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Droits d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Datation : date d''effet 2021-07-11 : loi n° 2021-29 du 5 juillet 2021 publiée au J.O. n° 7437 du
+    9 juillet 2021 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21
+    du 2 mars 2021, art. 10, J.O. n° 7409) : 11 juillet 2021.
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).'
+  values:
+    2021-07-11:
+      value: 0.15
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2021-29 du 5 juillet 2021 portant loi de finances rectificative pour 2021, art. 46-48 (chapitres
+      renumérotés), 49-50 (art. 442 bis à quater), J.O. n° 7437 du 09-07-2021, p. 855-856 - https://www.vie-publique.sn/docs/95431a9f-9d54-4950-8d99-3528589654e4/JO-7437-du-09-juillet-2021.pdf
+    - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
+      - https://www.sentresor.org/app/uploads/Loi-n%C2%B02021-21-du-02-03-2021-fixant-re%CC%80gles-dapplicabilite%CC%81-des-lois-et-actes-administratifs-JO.pdf
+produits_petroliers:
+  description: Produits pétroliers
+  supercarburant:
+    description: Supercarburant
+    values:
+      2013-01-01:
+        value: 21665
+    metadata:
+      unit: currency
+      reference: &id001
+      - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706
+        du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+  essence_ordinaire:
+    description: Essence ordinaire
+    values:
+      2013-01-01:
+        value: 19847
+    metadata:
+      unit: currency
+      reference: *id001
+  essence_pirogue:
+    description: Essence pirogue
+    values:
+      2013-01-01:
+        value: 3856
+    metadata:
+      unit: currency
+      reference: *id001
+  gasoil:
+    description: Gasoil
+    values:
+      2013-01-01:
+        value: 10395
+    metadata:
+      unit: currency
+      reference: *id001
+  documentation: 'Champ : Produit.
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+    d''accises (taxes spécifiques du Code général des impôts) »).
+
+    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
+    propre aux taxes indirectes).
+
+    Unité : FCFA par hectolitre.'
+  metadata:
+    order:
+    - supercarburant
+    - essence_ordinaire
+    - essence_pirogue
+    - gasoil
+metadata:
+  order:
+  - tabacs
+  - alcools
+  - alcools_locaux
+  - alcools_additionnelle_moins_15
+  - alcools_additionnelle_plus_15
+  - autres_boissons
+  - cafe
+  - the
+  - corps_gras_beurres
+  - corps_gras_autres
+  - vehicules
+  - cosmetiques
+  - textiles
+  - bouillons_alimentaires
+  - produits_petroliers

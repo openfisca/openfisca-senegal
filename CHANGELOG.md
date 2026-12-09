@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+* Ajoute des paramètres sourcés, repris des repères socio-fiscaux du Sénégal (valeurs d'après la loi) :
+  - `impots_indirects.droits_accises` : 15 taxes spécifiques (tabacs, alcools, boissons, café, thé, corps gras, véhicules, cosmétiques, textiles, bouillons, produits pétroliers), CGI 2012 puis lois de 2018 à 2025, datées à leur entrée en vigueur (lois n° 70-14 et n° 2021-21 sur l'applicabilité des lois), non à leur signature ;
+  - `impots_directs.impot_societes` : taux de l'IS et impôt minimum forfaitaire (CGI 2012) ;
+  - `impots_directs.contribution_fonciere` : CFPB et CFPNB (CGI 2012, loi n° 2018-10).
+* Paramètres seulement (aucune formule ne les utilise encore) ; références dans `metadata.reference`, réserves dans `documentation`.
+
 ### 0.11.4
 
 * Datation de la TVA et des droits de douane (`prelevements_obligatoires.impots_indirects`), dates bouche-trou du 1er janvier 2007 remplacées :
