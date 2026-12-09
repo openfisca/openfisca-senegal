@@ -5,7 +5,9 @@ metadata:
     lois : le barème daté 2013-01-01 s'applique aux revenus de 2013, celui de 2022-01-01 aux
     revenus de 2022.
   reference:
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 173 (J.O. n° 6706 du 31-12-2012) — revenus 2013"
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 173, 718 (clause d'effet :
+    le titre premier du Livre I, IR compris, s'applique aux traitements, salaires, indemnités et
+    émoluments dus et versés à compter du 1er janvier 2013) (J.O. n° 6706 du 31-12-2012) — revenus 2013"
   - "Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), art. 173 (J.O. n° 7533 du 27-05-2022) : tranches 40 % de 13 500 001 à 50 000 000 et 43 % au-delà — revenus 2022"
 brackets:
 - rate:

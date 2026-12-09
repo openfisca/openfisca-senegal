@@ -6,10 +6,16 @@ cfpb:
     Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Contributions
     foncières des propriétés bâties et non bâties, surtaxe foncière »).
 
-    Datation : Taux de 2013 : pages du J.O. n° 6706 (p. 1510-1511) absentes de la copie officielle consultée
-    ; taux d''après une copie du CGI 2012 diffusée par le comité national ITIE (art. 294 et 302), corroborés
-    par l''exposé des motifs de la loi n° 2018-10. Le CGI 2012 ne fixe pas de date d''effet propre : 2013
-    est la première année d''imposition.'
+    Datation : taux de 2013 d''après une copie du CGI 2012 diffusée par le comité national ITIE (art. 294
+    et 302), corroborés par l''exposé des motifs de la loi n° 2018-10 ; pages du J.O. n° 6706 (p. 1510-1511)
+    absentes de la copie officielle consultée, valeur donc non confirmée sur le texte natif.
+    Entrée en vigueur : la contribution foncière figure au titre III du Livre I du CGI (« Autres impôts
+    directs et taxes »), hors du champ de la clause d''effet de l''art. 718 (qui ne vise que le titre premier
+    du Livre I, IR et IS, et les traitements et salaires) : pas de date d''effet propre dans la loi n° 2012-31.
+    Impôt annuel établi d''après la situation au 1er janvier de l''année d''imposition : la valeur est datée
+    du 1er janvier 2013, première année d''imposition sous le CGI 2012 (convention du 10/12/2026, règle 2).
+    La loi n° 2012-31, publiée au J.O. le 31 décembre 2012, est exécutoire le 4 janvier 2013 (loi n° 70-14,
+    art. 2 : troisième jour suivant le dépôt, prorogé d''un jour pour le 1er janvier férié).'
   values:
     2013-01-01:
       value: 0.05
@@ -30,6 +36,8 @@ cfpb:
       spécial) du 30-03-2018, p. 340, 350-351, 359 (texte natif) - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
     - Décret n° 2020-765 du 9 mars 2020 fixant le mode de calcul de la valeur locative des locaux à usage
       d'habitation imposables à la CFPB, J.O. n° 7280 du 10-03-2020, p. 495-496 (texte natif) - https://www.vie-publique.sn/docs/a6458add-c2ea-4802-829f-6755fcfcb2a0/JO-7280-du-10-mars-2020.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
 cfpnb:
   description: Contribution foncière des propriétés non bâties
   documentation: 'Champ : valeur vénale.
@@ -37,10 +45,16 @@ cfpnb:
     Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Contributions
     foncières des propriétés bâties et non bâties, surtaxe foncière »).
 
-    Datation : Taux de 2013 : pages du J.O. n° 6706 (p. 1510-1511) absentes de la copie officielle consultée
-    ; taux d''après une copie du CGI 2012 diffusée par le comité national ITIE (art. 294 et 302), corroborés
-    par l''exposé des motifs de la loi n° 2018-10. Le CGI 2012 ne fixe pas de date d''effet propre : 2013
-    est la première année d''imposition.'
+    Datation : taux de 2013 d''après une copie du CGI 2012 diffusée par le comité national ITIE (art. 294
+    et 302), corroborés par l''exposé des motifs de la loi n° 2018-10 ; pages du J.O. n° 6706 (p. 1510-1511)
+    absentes de la copie officielle consultée, valeur donc non confirmée sur le texte natif.
+    Entrée en vigueur : la contribution foncière figure au titre III du Livre I du CGI (« Autres impôts
+    directs et taxes »), hors du champ de la clause d''effet de l''art. 718 (qui ne vise que le titre premier
+    du Livre I, IR et IS, et les traitements et salaires) : pas de date d''effet propre dans la loi n° 2012-31.
+    Impôt annuel établi d''après la situation au 1er janvier de l''année d''imposition : la valeur est datée
+    du 1er janvier 2013, première année d''imposition sous le CGI 2012 (convention du 10/12/2026, règle 2).
+    La loi n° 2012-31, publiée au J.O. le 31 décembre 2012, est exécutoire le 4 janvier 2013 (loi n° 70-14,
+    art. 2 : troisième jour suivant le dépôt, prorogé d''un jour pour le 1er janvier férié).'
   values:
     2013-01-01:
       value: 0.05
@@ -53,6 +67,8 @@ cfpnb:
       art. 294 et 302 — copie non officielle, faute des p. 1510-1511 du JO n° 6706 - https://itie.sn/wp-content/uploads/2017/03/cgi2013-2.pdf
     - Loi n° 2018-10 du 30 mars 2018, exposé des motifs, J.O. n° 7082 (numéro spécial) du 30-03-2018,
       p. 340 - https://www.vie-publique.sn/docs/1925c329-9f29-4f07-8707-f87596955ee8/loi-2018-10-modifiant-code-general-des-impots-senegal-2018.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
 metadata:
   order:
   - cfpb
