@@ -24,10 +24,15 @@ tabacs:
     2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
     2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.45
     2018-04-04:
       value: 0.5
@@ -38,7 +43,7 @@ tabacs:
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2018-04-04: "2018-03-30"
       2025-01-15: "2025-01-13"
       2025-10-04: "2025-10-02"
@@ -75,10 +80,15 @@ alcools:
     2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
     2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.4
     2022-05-29:
       value: 0.5
@@ -87,12 +97,14 @@ alcools:
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2022-05-29: "2022-05-27"
       2025-10-04: "2025-10-02"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
     - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
       78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
     - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
@@ -110,8 +122,8 @@ alcools_locaux:
     du 2 octobre 2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21
     du 2 mars 2021, art. 10, J.O. n° 7409) : 4 octobre 2025.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Taxe introduite en 2024, postérieure au CGI 2012 : la question de la datation du CGI ne se pose
+    pas pour ce paramètre.'
   values:
     2024-01-01:
       value: 0.25
@@ -143,10 +155,15 @@ alcools_additionnelle_moins_15:
     jour (date de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
     2021, art. 10, J.O. n° 7409) : 29 mai 2022.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 800
     2022-05-29:
       value: 2000
@@ -155,12 +172,14 @@ alcools_additionnelle_moins_15:
   metadata:
     unit: currency
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2022-05-29: "2022-05-27"
       2024-01-01: "2023-12-26"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
     - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
       78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
     - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
@@ -179,10 +198,15 @@ alcools_additionnelle_plus_15:
     jour (date de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
     2021, art. 10, J.O. n° 7409) : 29 mai 2022.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 3000
     2022-05-29:
       value: 6000
@@ -191,12 +215,14 @@ alcools_additionnelle_plus_15:
   metadata:
     unit: currency
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2022-05-29: "2022-05-27"
       2024-01-01: "2023-12-26"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
     - Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 68 (art. 413),
       78 (art. 431), 79-80 (art. 444 bis-ter), J.O. n° 7533 du 27-05-2022, p. 601, 603-604 - https://www.vie-publique.sn/docs/e191b9bd-d65a-4e22-b81b-2ec0fa7e28b7/JO-7533-du-27-mai-2022.pdf
     - Loi n° 2021-21 du 2 mars 2021 fixant les règles d'applicabilité des lois, art. 10, J.O. n° 7409
@@ -219,17 +245,22 @@ autres_boissons:
     la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
     directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.03
     2018-04-04:
       value: 0.05
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
@@ -246,35 +277,49 @@ cafe:
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
     « Droits d''accises (taxes spécifiques du Code général des impôts) »).
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.05
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
 the:
   description: Thé
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
     « Droits d''accises (taxes spécifiques du Code général des impôts) »).
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.05
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
 corps_gras_beurres:
   description: Corps gras alimentaires, beurres et crèmes
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
@@ -288,17 +333,22 @@ corps_gras_beurres:
     la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
     directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.12
     2018-04-04:
       value: 0.15
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
@@ -325,17 +375,22 @@ corps_gras_autres:
     la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
     directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.05
     2018-04-04:
       value: 0.1
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
@@ -355,18 +410,25 @@ vehicules:
     Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
     d''accises (taxes spécifiques du Code général des impôts) »).
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.1
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+      par https://github.com/lexifina/senegal-law)
 cosmetiques:
   description: Produits cosmétiques
   documentation: 'Champ : taux unique depuis 2020 (15 % pour les dépigmentants auparavant).
@@ -380,17 +442,22 @@ cosmetiques:
     art. 2, règle rapportée par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé
     de dépôt) : 11 juillet 2020.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.'
   values:
-    2013-01-01:
+    2013-01-04:
       value: 0.1
     2020-07-11:
       value: 0.1
   metadata:
     unit: /1
     official_journal_date:
-      2013-01-01: "2012-12-31"
+      2013-01-04: "2012-12-31"
       2020-07-11: "2020-07-08"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
@@ -410,8 +477,8 @@ textiles:
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
     « Droits d''accises (taxes spécifiques du Code général des impôts) »).
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Taxe introduite en 2021, postérieure au CGI 2012 : la question de la datation du CGI ne se pose
+    pas pour ce paramètre.'
   values:
     2021-01-01:
       value: 0.05
@@ -431,8 +498,8 @@ bouillons_alimentaires:
     9 juillet 2021 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21
     du 2 mars 2021, art. 10, J.O. n° 7409) : 11 juillet 2021.
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).'
+    Taxe introduite en 2021, postérieure au CGI 2012 : la question de la datation du CGI ne se pose
+    pas pour ce paramètre.'
   values:
     2021-07-11:
       value: 0.15
@@ -450,52 +517,59 @@ produits_petroliers:
   supercarburant:
     description: Supercarburant
     values:
-      2013-01-01:
+      2013-01-04:
         value: 21665
     metadata:
       unit: currency
       official_journal_date:
-        2013-01-01: "2012-12-31"
+        2013-01-04: "2012-12-31"
       reference: &id001
       - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706
         du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+      - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+        par https://github.com/lexifina/senegal-law)
   essence_ordinaire:
     description: Essence ordinaire
     values:
-      2013-01-01:
+      2013-01-04:
         value: 19847
     metadata:
       unit: currency
       official_journal_date:
-        2013-01-01: "2012-12-31"
+        2013-01-04: "2012-12-31"
       reference: *id001
   essence_pirogue:
     description: Essence pirogue
     values:
-      2013-01-01:
+      2013-01-04:
         value: 3856
     metadata:
       unit: currency
       official_journal_date:
-        2013-01-01: "2012-12-31"
+        2013-01-04: "2012-12-31"
       reference: *id001
   gasoil:
     description: Gasoil
     values:
-      2013-01-01:
+      2013-01-04:
         value: 10395
     metadata:
       unit: currency
       official_journal_date:
-        2013-01-01: "2012-12-31"
+        2013-01-04: "2012-12-31"
       reference: *id001
   documentation: 'Champ : Produit.
 
     Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
     d''accises (taxes spécifiques du Code général des impôts) »).
 
-    Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
-    propre aux taxes indirectes).
+    Dates du CGI 2012 : la loi n° 2012-31 (J.O. n° 6706 du 31 décembre 2012) ne porte de clause d''effet
+    (art. 718) qu''au titre premier du Livre I (IR et IS : revenus/exercices clos au 31 décembre 2012)
+    et aux traitements et salaires (versés à compter du 1er janvier 2013) ; les droits d''accises (un
+    autre livre) n''en bénéficient pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février
+    1970, art. 2) : troisième jour suivant le dépôt du J.O. (lundi 31 décembre 2012), soit le 3 janvier
+    2013, prorogé d''un jour pour le jour férié du 1er janvier (Jour de l''an), qui le précède, d''où
+    le 4 janvier 2013.
 
     Unité : FCFA par hectolitre.'
   metadata:
