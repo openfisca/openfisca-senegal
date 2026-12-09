@@ -1,0 +1,63 @@
+description: Impôt sur les sociétés et impôt minimum forfaitaire
+taux:
+  description: Taux de l'impôt sur les sociétés
+  documentation: 'Champ : bénéfice imposable (régime de droit commun).
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Impôt sur
+    les sociétés (IS) et impôt minimum forfaitaire (IMF) »).'
+  values:
+    2012-12-31:
+      value: 0.3
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 36 (taux 30 %), 38-40 (IMF),
+      718 (application dans le temps) ; exposé des motifs, J.O. n° 6706 du 31-12-2012, p. 1446 (exposé),
+      1461 (art. 36-40), 1602 (art. 718) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+imf_taux:
+  description: Impôt minimum forfaitaire, taux
+  documentation: 'Champ : chiffre d''affaires hors taxes de l''année précédente.
+
+    Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Impôt sur
+    les sociétés (IS) et impôt minimum forfaitaire (IMF) »).'
+  values:
+    2012-12-31:
+      value: 0.005
+  metadata:
+    unit: /1
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 36 (taux 30 %), 38-40 (IMF),
+      718 (application dans le temps) ; exposé des motifs, J.O. n° 6706 du 31-12-2012, p. 1446 (exposé),
+      1461 (art. 36-40), 1602 (art. 718) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+imf_minimum:
+  description: Impôt minimum forfaitaire, minimum
+  documentation: Valeurs et dates d'après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Impôt sur les sociétés (IS) et impôt minimum forfaitaire (IMF) »).
+  values:
+    2012-12-31:
+      value: 500000
+  metadata:
+    unit: currency
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 36 (taux 30 %), 38-40 (IMF),
+      718 (application dans le temps) ; exposé des motifs, J.O. n° 6706 du 31-12-2012, p. 1446 (exposé),
+      1461 (art. 36-40), 1602 (art. 718) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+imf_maximum:
+  description: Impôt minimum forfaitaire, maximum
+  documentation: Valeurs et dates d'après les textes cités (repères socio-fiscaux du Sénégal, dispositif
+    « Impôt sur les sociétés (IS) et impôt minimum forfaitaire (IMF) »).
+  values:
+    2012-12-31:
+      value: 5000000
+  metadata:
+    unit: currency
+    reference:
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 36 (taux 30 %), 38-40 (IMF),
+      718 (application dans le temps) ; exposé des motifs, J.O. n° 6706 du 31-12-2012, p. 1446 (exposé),
+      1461 (art. 36-40), 1602 (art. 718) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+metadata:
+  order:
+  - taux
+  - imf_taux
+  - imf_minimum
+  - imf_maximum

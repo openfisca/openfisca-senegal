@@ -4,7 +4,7 @@ import os
 
 from openfisca_core.taxbenefitsystems import TaxBenefitSystem
 
-__version__ = "0.11.4"
+__version__ = "0.12.0"
 from openfisca_senegal import entities
 
 log = logging.getLogger(__name__)
