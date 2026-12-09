@@ -11,11 +11,14 @@ tabacs:
     jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
     par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
     1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
-    la lettre du texte ; date à confirmer).
+    la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
+    directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
     date d''effet 2025-01-15 : loi n° 2025-02 du 6 janvier 2025 publiée au J.O. n° 7800 du 13 janvier
     2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
-    2021, art. 10, J.O. n° 7409) : 15 janvier 2025.
+    2021, art. 10, J.O. n° 7409) : 15 janvier 2025. La loi de finances pour 2025 ne porte pas de clause d''effet
+    (aucun « à compter du 1er janvier 2025 » ; art. 36, nouvel art. 434 : « Le taux de la taxe est fixé
+    à 70 % ») : entrée en vigueur de droit commun, sans rétroactivité au 1er janvier.
 
     date d''effet 2025-10-04 : loi n° 2025-17 du 27 septembre 2025 publiée au J.O. n° 7853 du 2 octobre
     2025 (dates de référence), en vigueur un jour franc après sa publication (loi n° 2021-21 du 2 mars
@@ -34,6 +37,11 @@ tabacs:
       value: 1.0
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2018-04-04: "2018-03-30"
+      2025-01-15: "2025-01-13"
+      2025-10-04: "2025-10-02"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -78,6 +86,10 @@ alcools:
       value: 0.65
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2022-05-29: "2022-05-27"
+      2025-10-04: "2025-10-02"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -107,6 +119,9 @@ alcools_locaux:
       value: 0.4
   metadata:
     unit: /1
+    official_journal_date:
+      2024-01-01: "2023-12-26"
+      2025-10-04: "2025-10-02"
     reference:
     - Loi n° 2023-18 du 15 décembre 2023 portant loi de finances pour 2024, art. 24 (art. 432), 25 (art.
       444 ter), 37 (art. 412), 38 (art. 424), 40 (art. 413), J.O. n° 7687 du 26-12-2023, p. 1507-1509
@@ -139,6 +154,10 @@ alcools_additionnelle_moins_15:
       value: 800
   metadata:
     unit: currency
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2022-05-29: "2022-05-27"
+      2024-01-01: "2023-12-26"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -171,6 +190,10 @@ alcools_additionnelle_plus_15:
       value: 3000
   metadata:
     unit: currency
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2022-05-29: "2022-05-27"
+      2024-01-01: "2023-12-26"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -193,7 +216,8 @@ autres_boissons:
     jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
     par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
     1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
-    la lettre du texte ; date à confirmer).
+    la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
+    directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
     Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
     propre aux taxes indirectes).'
@@ -204,6 +228,9 @@ autres_boissons:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -226,6 +253,8 @@ cafe:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -241,6 +270,8 @@ the:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -254,7 +285,8 @@ corps_gras_beurres:
     jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
     par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
     1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
-    la lettre du texte ; date à confirmer).
+    la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
+    directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
     Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
     propre aux taxes indirectes).'
@@ -265,6 +297,9 @@ corps_gras_beurres:
       value: 0.15
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -287,7 +322,8 @@ corps_gras_autres:
     jour par dimanche ou jour férié qui le précède (loi n° 70-14 du 6 février 1970, art. 2, règle rapportée
     par github.com/lexifina/senegal-law ; date du numéro retenue à défaut du récépissé de dépôt) : dimanche
     1er et lundi de Pâques 2 avril, d''où le 4 avril 2018 (jour férié lui-même, sans prorogation selon
-    la lettre du texte ; date à confirmer).
+    la lettre du texte ; date à confirmer). La loi n° 2018-10 ne fixe de date d''effet qu''aux impôts
+    directs (art. 61 : 1er janvier 2018), pas aux taxes spécifiques.
 
     Dates du CGI 2012 : 1er janvier 2013 par convention (code publié le 31 décembre 2012, sans date d''effet
     propre aux taxes indirectes).'
@@ -298,6 +334,9 @@ corps_gras_autres:
       value: 0.1
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2018-04-04: "2018-03-30"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -323,6 +362,8 @@ vehicules:
       value: 0.1
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -348,6 +389,9 @@ cosmetiques:
       value: 0.1
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-01: "2012-12-31"
+      2020-07-11: "2020-07-08"
     reference:
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
       31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -373,6 +417,8 @@ textiles:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2021-01-01: "2020-12-24"
     reference:
     - Loi n° 2020-33 du 22 décembre 2020 portant loi de finances pour 2021, art. 38-40 (art. 429, 431,
       444 bis à quinquies), J.O. n° 7383 du 24-12-2020, p. 2174-2175 - https://www.vie-publique.sn/docs/1b7cc374-db2f-47b4-a0ee-7ac8013324ef/JO-7383-du-24-decembre-2020.pdf
@@ -392,6 +438,8 @@ bouillons_alimentaires:
       value: 0.15
   metadata:
     unit: /1
+    official_journal_date:
+      2021-07-11: "2021-07-09"
     reference:
     - Loi n° 2021-29 du 5 juillet 2021 portant loi de finances rectificative pour 2021, art. 46-48 (chapitres
       renumérotés), 49-50 (art. 442 bis à quater), J.O. n° 7437 du 09-07-2021, p. 855-856 - https://www.vie-publique.sn/docs/95431a9f-9d54-4950-8d99-3528589654e4/JO-7437-du-09-juillet-2021.pdf
@@ -406,6 +454,8 @@ produits_petroliers:
         value: 21665
     metadata:
       unit: currency
+      official_journal_date:
+        2013-01-01: "2012-12-31"
       reference: &id001
       - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706
         du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -416,6 +466,8 @@ produits_petroliers:
         value: 19847
     metadata:
       unit: currency
+      official_journal_date:
+        2013-01-01: "2012-12-31"
       reference: *id001
   essence_pirogue:
     description: Essence pirogue
@@ -424,6 +476,8 @@ produits_petroliers:
         value: 3856
     metadata:
       unit: currency
+      official_journal_date:
+        2013-01-01: "2012-12-31"
       reference: *id001
   gasoil:
     description: Gasoil
@@ -432,6 +486,8 @@ produits_petroliers:
         value: 10395
     metadata:
       unit: currency
+      official_journal_date:
+        2013-01-01: "2012-12-31"
       reference: *id001
   documentation: 'Champ : Produit.
 

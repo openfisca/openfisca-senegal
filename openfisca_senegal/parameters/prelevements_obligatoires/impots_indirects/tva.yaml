@@ -18,6 +18,8 @@ taux_normal:
       value: 0.18
   metadata:
     unit: /1
+    official_journal_date:
+      2001-09-21: "2001-09-18"
     reference:
     - Loi n° 2001-07 du 18 septembre 2001 abrogeant et remplaçant certaines dispositions du livre II du Code général des impôts, art. 2 (art. 299 du CGI) et exposé des motifs, J.O. n° 6007 du 18-09-2001 - http://web.archive.org/web/20220822112900/http://www.jo.gouv.sn/spip.php?article1695
     - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 369, J.O. n° 6706 du 31-12-2012, p. 1525 - https://www.dgid.sn/loi-reglement

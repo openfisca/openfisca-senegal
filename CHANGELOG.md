@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+* Ajoute `metadata.official_journal_date` (format de baremes-ipp-yaml : `{<date de la valeur>: "AAAA-MM-JJ"}`, date de publication au J.O.) aux paramètres de `tva.taux_normal`, `droits_accises`, `impot_societes` et `contribution_fonciere` dont la référence donne le numéro du J.O. Non renseignée pour `tva.taux_reduit` (texte instituant non retrouvé) ni pour `droits_douane` (règlements UEMOA, hors J.O. du Sénégal).
+* `impots_directs.impot_societes` (taux de l'IS, taux, minimum et maximum de l'IMF) : date de la valeur ramenée du 31 décembre 2012 au 1er janvier 2012. Le CGI de 2012 s'applique « aux résultats des exercices clos » au 31 décembre 2012 (loi n° 2012-31, art. 718) : l'impôt annuel se date du 1er janvier de l'exercice visé, 2012.
+* `droits_accises` : documentation de datation complétée, dates inchangées. La loi de finances pour 2025 ne porte pas de clause d'effet (date du 15 janvier 2025 maintenue) ; la loi n° 2018-10 ne fixe de date d'effet qu'aux impôts directs (art. 61), le 4 avril 2018 reste à confirmer.
+
 ## 0.13.0 [#110](https://github.com/openfisca/openfisca-senegal/pull/110)
 
 * Ajoute les références légales (CGI, loi n° 2012-31, art. 173-174) au barème de l'impôt,
