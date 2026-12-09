@@ -1,5 +1,14 @@
 # Changelog
 
+### 0.11.4
+
+* Datation de la TVA et des droits de douane (`prelevements_obligatoires.impots_indirects`), dates bouche-trou du 1er janvier 2007 remplacées :
+  - `tva.taux_normal` (18 %) : 21 septembre 2001, entrée en vigueur de la loi n° 2001-07 publiée au J.O. n° 6007 du 18 septembre 2001 (loi n° 70-14, art. 2) ;
+  - `tva.taux_reduit` (10 %) : 1er janvier 2011, exposé des motifs de la loi n° 2015-13 (texte instituant non retrouvé ; mois seul connu) ;
+  - `droits_douane` : quatre premières catégories au 1er janvier 2000 (TEC UEMOA, règlement n° 02/97/CM/UEMOA), `biens_specifiques` (35 %) au 1er janvier 2015 (TEC CEDEAO, règlement n° 06/2014/CM/UEMOA).
+* Références (`metadata.reference`) et notes de datation (`documentation`) ajoutées ; aucune valeur modifiée.
+  Redevance statistique et PCS : dates inchangées (aucun texte n'en date le taux).
+
 ### 0.11.2 [#103](https://github.com/openfisca/openfisca-senegal/pull/103)
 
 * Corrige la CI pour publier le paquet sur PyPi
