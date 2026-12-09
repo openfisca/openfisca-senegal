@@ -1,3 +1,12 @@
+metadata:
+  description: >-
+    Barème progressif de l'impôt sur le revenu des personnes physiques (art. 173 du CGI).
+    Les dates sont des ANNÉES DE REVENU (période d'imposition), non les dates de publication des
+    lois : le barème daté 2013-01-01 s'applique aux revenus de 2013, celui de 2022-01-01 aux
+    revenus de 2022.
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 173 (J.O. n° 6706 du 31-12-2012) — revenus 2013"
+  - "Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), art. 173 (J.O. n° 7533 du 27-05-2022) : tranches 40 % de 13 500 001 à 50 000 000 et 43 % au-delà — revenus 2022"
 brackets:
 - rate:
     2013-01-01:
@@ -35,4 +44,10 @@ brackets:
   threshold:
     2013-01-01:
       value: 13500000.0
+- rate:
+    2022-01-01:
+      value: 0.43
+  threshold:
+    2022-01-01:
+      value: 50000000.0
 unit: currency

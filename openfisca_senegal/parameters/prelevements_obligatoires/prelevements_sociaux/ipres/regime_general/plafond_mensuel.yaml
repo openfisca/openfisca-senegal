@@ -1,0 +1,10 @@
+metadata:
+  description: "IPRES régime général — plafond mensuel de l'assiette (FCFA)"
+  unit: currency
+  reference:
+  - "Portail officiel CSS-IPRES « Ndamli » (online.secusociale.sn), rubriques taux et plafonds de cotisation, consulté en décembre 2026 — plafond 432 000 FCFA"
+  - "Relèvement par délibération du conseil d'administration de l'IPRES du 25-02-2022 (effet 01-06-2022) : annoncé, délibération non consultée"
+  - "J.O. n° 7279 du 07-03-2020, p. 473-474 (convention collective nationale de l'enseignement privé : rappel des taux et plafonds en vigueur) — plafond antérieur 300 000 FCFA"
+values:
+  2022-06-01:
+    value: 432000

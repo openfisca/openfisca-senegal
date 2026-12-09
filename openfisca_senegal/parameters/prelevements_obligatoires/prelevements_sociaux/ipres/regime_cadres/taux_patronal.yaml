@@ -1,0 +1,10 @@
+metadata:
+  description: 'IPRES régime complémentaire des cadres — part patronale'
+  unit: /1
+  reference:
+  - "Portail officiel CSS-IPRES « Ndamli » (online.secusociale.sn), rubriques taux et plafonds de cotisation, consulté en décembre 2026"
+  - "J.O. n° 7279 du 07-03-2020, p. 473-474 (convention collective nationale de l'enseignement privé : rappel des taux et plafonds en vigueur) — taux 6 %"
+  - "Loi n° 2026-19 du 3 septembre 2026 portant Code de la sécurité sociale, J.O. n° 7932 du 18-09-2026 (abroge la loi n° 73-37), art. 245 (partage 60/40), p. 1710"
+values:
+  2022-06-01:
+    value: 0.036
