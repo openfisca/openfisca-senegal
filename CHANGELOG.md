@@ -22,13 +22,19 @@ branche `ceq` sont reprises sans changement ; les corrections de droit viendront
   `nombre_enfants` est calculé depuis le rôle « enfant » du ménage si aucune valeur n'est fournie.
 * Cotisations : les formules lisent les paramètres `css/*` et `ipres/*` de `master` (taux et plafond mensuel),
   plus un nouveau groupe `maladie/*`.
-* **Valeurs conventionnelles** (`metadata.statut: conventionnel`, non sourcées, reprises de la branche `ceq`,
-  dates de la branche `ceq` — 1950, 2007 — qui ne sont pas des dates d'entrée en vigueur) : barème de l'IR et
-  quotient familial d'avant 2013, IPRES et CSS d'avant 2022/2013 (`ipres/*` valent désormais une valeur de 1950
-  à 2022-05-31, `css/*` de 1950 à 2012), cotisation maladie, abattements, droit proportionnel, CGU. Aucune
-  valeur de `master` datée de 2013 ou après n'est modifiée.
-* Écart non tranché : les plafonds IPRES d'avant juin 2022 de `ceq` (256 000 et 768 000 FCFA) diffèrent de ceux
-  que cite le J.O. n° 7279 du 07-03-2020 (300 000 et 900 000 FCFA), référencé sur les plafonds de `master`.
+* **Sources des valeurs reprises de `ceq`.** Les valeurs de 2011 sont confirmées par l'ancien CGI (CGI annoté
+  2008, compilation DGID), le CGI 2012 (J.O. n° 6706), la loi n° 73-37 et des textes de l'IPRES ; chaque
+  fichier cite sa source. Quand la valeur est établie mais pas sa date d'effet, `metadata.statut:
+  date_conventionnelle` (la date reste celle de `ceq` — 1950, 2007 — ou une date non vérifiée, dite dans la note).
+  Restent `statut: conventionnel` (valeur non établie) : `abattement_benefice` (15 %, introuvable dans l'ancien
+  CGI) et le plafond `maladie` (250 000 FCFA établi depuis 2013 seulement ; 60 000 avant).
+  Dates corrigées : taux IPRES au 1994-04-01, taux AT au 1973-08-04.
+* **Plafonds IPRES** : 246 000 / 738 000 FCFA avant 2008, 256 000 / 768 000 au 2008-01-01 (valeurs de `ceq`,
+  confirmées pour 2011), 300 000 / 900 000 au 2016-04-01, 360 000 / 1 080 000 au 2017-01-01 (non vérifié sur
+  texte), 432 000 / 1 296 000 au 2022-06-01. Le J.O. n° 7279 du 07-03-2020 date à tort le plafond de 300 000
+  du 1er janvier 2016 (note de service IPRES n° 006 du 15-01-2016). Seules les valeurs de 2016 à 2022 changent.
+* Non modélisé : la réforme de la CGU de la loi n° 2019-17 (LF 2020 : taux uniques 5 % / 2 %, plancher), et le
+  droit proportionnel sur les revenus de capitaux après 2013 (art. 173.2 du CGI 2012).
 * `pension_retraite_brut` : fin au 2012-12-31 (l'inversion n'est valable que pour les revenus d'avant 2013 ;
   sur `ceq` elle échouait après 2013).
 * Tests : tests YAML et `test_inversion` de `ceq` repris ; les valeurs attendues de la CGU 2016 sont corrigées

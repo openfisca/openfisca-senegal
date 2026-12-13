@@ -1,8 +1,10 @@
 description: Cotisation maladie, part de l'employeur, taux minimal (jusqu'au plafond mensuel)
 unit: /1
 metadata:
-  statut: conventionnel
-  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+  statut: date_conventionnelle
+  note: "Plancher légal (cotisation IPM, part employeur au moins égale à la part salariale) : 4 % au minimum, soit 2 % + 2 %. Avant 2013 : 4 à 6 % (rapport de présentation du décret n° 2012-832 ; décret n° 75-895 du 14-08-1975 non lu). Depuis 2013 : 4 à 15 % (arrêté interministériel n° 2159 du 18-02-2013, art. 5, non lu). Les IPM appliquent couramment 3 % + 3 %. Date 1950-01-01 de la branche ceq."
+  reference:
+  - "Décret n° 2012-832 du 07-08-2012 (IPM), art. 12 et 16"
 values:
   1950-01-01:
     value: 0.02

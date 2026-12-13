@@ -9,7 +9,7 @@ values:
   1950-01-01:
     value: 63000
     metadata:
-      statut: conventionnel
-      note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020) pour simuler 2011. La date est celle de la branche ceq, pas une date d'entrée en vigueur."
+      statut: date_conventionnelle
+      note: "Valeur attestée en 2020 (J.O. n° 7279, p. 474) ; en 1973 la loi n° 73-37 fixait 60 000 F (art. 137). Texte et date du relèvement NON TROUVÉS : la date 1950-01-01 est celle de la branche ceq."
   2013-01-01:
     value: 63000

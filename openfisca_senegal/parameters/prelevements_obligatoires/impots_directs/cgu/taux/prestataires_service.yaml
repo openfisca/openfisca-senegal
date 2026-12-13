@@ -2,8 +2,10 @@ description: Contribution globale unique (CGU) des prestataires de service (taux
 metadata:
   amount_unit: /1
   threshold_unit: currency
-  statut: conventionnel
-  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+  statut: date_conventionnelle
+  note: "Taux 2013 : CGI 2012, art. 141 (J.O. n° 6706, p. 1478 ; OCR : taux de la 1re tranche des prestataires à revérifier sur l'image). Rupture NON MODÉLISÉE : loi n° 2019-17 du 20-12-2019 (LF 2020), taux unique 5 % (prestataires) / 2 % (commerçants et producteurs), plancher 30 000 / 25 000 F (art. 141-II)."
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 141"
 brackets:
 - amount:
     2013-01-01:

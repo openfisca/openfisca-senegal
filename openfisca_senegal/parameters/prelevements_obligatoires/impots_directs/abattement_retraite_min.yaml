@@ -1,8 +1,11 @@
 description: Abattement minimum pour les pensions de retraite
 unit: currency
 metadata:
-  statut: conventionnel
-  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+  statut: date_conventionnelle
+  note: "1 800 000 F avant et après 2013 : ancien CGI, art. 96 ; CGI 2012, art. 164.1. Date de début : celle de la branche ceq."
+  reference:
+  - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 96"
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 164.1"
 values:
   2007-01-01:
     value: 1800000.0

@@ -7,8 +7,11 @@ abattement_salaire:
       value: 0.3
   metadata:
     unit: /1
-    statut: conventionnel
-    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+    statut: date_conventionnelle
+    note: "13,2 % : ancien CGI, art. 114 (abattement forfaitaire de la retenue à la source, loi n° 2004-39 du 28-12-2004, effet 2005 non vérifié) ; 30 % : CGI 2012, art. 168 b (J.O. n° 6706, p. 1484). La date 2007-01-01 est celle de la branche ceq."
+    reference:
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
 abattement_frais_professionnels:
   description: Abattement proportionnel sur le salaire pour frais professionnels (hors retenue à la source)
   values:
@@ -18,8 +21,10 @@ abattement_frais_professionnels:
       value: null
   metadata:
     unit: /1
-    statut: conventionnel
-    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+    statut: date_conventionnelle
+    note: "10 % : ancien CGI, art. 99 c) ; supprimé au 2013-01-01 (fondu dans les 30 % de l'art. 168 b du CGI 2012). Date de début : celle de la branche ceq."
+    reference:
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
 abattement_forfaitaire:
   description: Abattement proportionnel sur les salaires en cas de retenue à la source
   values:
@@ -29,8 +34,10 @@ abattement_forfaitaire:
       value: null
   metadata:
     unit: /1
-    statut: conventionnel
-    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+    statut: date_conventionnelle
+    note: "15 % : ancien CGI, art. 114 (droit progressif en retenue à la source ; origine probable loi n° 95-06 du 05-01-1995, non vérifiée) ; supprimé au 2013-01-01. Date de début : celle de la branche ceq."
+    reference:
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
 abattement_retraite:
   description: Abattement pour les retraites
   values:
@@ -40,8 +47,11 @@ abattement_retraite:
       value: 0.4
   metadata:
     unit: /1
-    statut: conventionnel
-    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+    statut: date_conventionnelle
+    note: "Un tiers : ancien CGI, art. 96-I (loi n° 97-11 du 06-05-1997) ; 40 % : CGI 2012, art. 164.1 (J.O. n° 6706, p. 1482). Date de début : celle de la branche ceq."
+    reference:
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
 abattement_benefice:
   description: Abattement pour les bénéfices non salariés
   values:
@@ -50,4 +60,6 @@ abattement_benefice:
   metadata:
     unit: /1
     statut: conventionnel
-    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+    note: "NON TROUVÉ : aucun abattement de 15 % sur les bénéfices dans l'ancien CGI (CGI annoté 2008) ; l'art. 111-I-4 prévoit une franchise de 330 000 F puis 25 %. Le 15 % de l'art. 114 vise salaires et pensions. Valeur reprise de la branche ceq, à supprimer ou requalifier (décision en attente)."
+    reference:
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"

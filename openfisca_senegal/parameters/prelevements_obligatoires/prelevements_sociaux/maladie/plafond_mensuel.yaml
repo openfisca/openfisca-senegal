@@ -2,7 +2,7 @@ description: "Cotisation maladie : plafond mensuel de l'assiette (FCFA)"
 unit: currency
 metadata:
   statut: conventionnel
-  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+  note: "250 000 F établi depuis 2013 seulement (arrêté interministériel n° 2159 du 18-02-2013, art. 5, non lu). Avant 2013 le plafond était de 60 000 F (rapport de présentation du décret n° 2012-832). La valeur 2011 de la branche ceq (250 000) est donc fausse en droit ; correction en attente de décision (elle change les résultats 2011)."
 values:
   1950-01-01:
     value: 250000.0

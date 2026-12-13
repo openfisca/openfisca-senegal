@@ -2,8 +2,10 @@ description: Contribution globale unique (CGU) des autres catégories de product
 metadata:
   amount_unit: currency
   threshold_unit: currency
-  statut: conventionnel
-  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+  statut: date_conventionnelle
+  note: "Tarifs confirmés : ancien CGI, art. 77 ter (CGU instituée par la loi n° 2004-12 du 06-02-2004 ; tarifs probablement de la loi n° 2006-17 du 30-06-2006, J.O. n° 6291 du 05-08-2006, non lue). Date 2007-01-01 de la branche ceq, plausible non prouvée."
+  reference:
+  - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 77 ter"
 brackets:
 - amount:
     2007-01-01:

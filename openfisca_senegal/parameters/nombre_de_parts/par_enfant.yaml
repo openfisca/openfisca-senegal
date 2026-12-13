@@ -1,12 +1,13 @@
 description: "Nombre de part par enfant à charge"
 metadata:
   reference:
+  - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 105"
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.2 (une demi-part par enfant à charge) (J.O. n° 6706 du 31-12-2012)"
 values:
   2007-01-01:
     value: 0.5
     metadata:
-      statut: conventionnel
-      note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020) pour simuler 2011. La date est celle de la branche ceq, pas une date d'entrée en vigueur."
+      statut: date_conventionnelle
+      note: "Valeur établie : ancien CGI, art. 105-II (rédaction de la loi n° 2008-01 du 08-01-2008), lu dans le CGI annoté 2008 (référence). Rédaction d'avant 2008 non lue ; la date 2007-01-01 reste celle de la branche ceq."
   2013-01-01:
     value: 0.5
