@@ -1,5 +1,6 @@
 description: Contribution globale unique (CGU) des prestataires de service (montants forfaitaires, revenus d'avant 2013)
 metadata:
+  type: single_amount
   amount_unit: currency
   threshold_unit: currency
   statut: date_conventionnelle
