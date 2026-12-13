@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.18.0
+
+Corrections de droit et d'implémentation (change les résultats, y compris pour 2011).
+
+* CGU : les barèmes par tranche (montants avant 2013, taux à partir de 2013) sont déclarés `type: single_amount`.
+  Sans ce type, OpenFisca les lisait comme des `MarginalAmountTaxScale` et **additionnait** les montants ou
+  taux de toutes les tranches atteintes : en 2011, un chiffre d'affaires de 1 200 000 FCFA (autres
+  producteurs et revendeurs) payait 110 000 au lieu de 60 000 (ancien CGI, art. 77 ter) ; en 2016, 20 000 000
+  était taxé à 5 % au lieu de 3 %. Défaut hérité de la branche `ceq` (même comportement sous OpenFisca-Core 34).
+  L'inversion `revenu_non_salarie_brut` suit le même barème.
+* CGU : taux unique à partir de 2020 (loi n° 2019-17 du 20-12-2019, LF 2020, art. 141-I) : 5 % pour les
+  prestataires de services, 2 % pour les commerçants et producteurs ; la catégorie des revendeurs de ciment
+  et de denrées (art. 142, abrogé) passe au taux de 2 %. Source : CGI consolidé de la DGID (janvier 2025) ;
+  J.O. de la loi non retrouvé ; date d'effet 2020-01-01 conventionnelle. Minimum de perception (art. 141-II)
+  non modélisé.
+* Droit progressif (2013 et après) : la réduction de 15 % des bénéfices (`abattement_benefice`) est
+  rattachée au CGI 2012, art. 172 (artisans, ouvriers à façon, adhérents d'un centre de gestion agréé) et
+  conditionnée par la nouvelle variable `eligible_reduction_artisan`, vraie par défaut (comportement inchangé
+  tant qu'on ne la renseigne pas).
+
 ## 0.17.0
 
 Première correction de droit sur les valeurs de 2011 reprises de `ceq` (change les résultats).

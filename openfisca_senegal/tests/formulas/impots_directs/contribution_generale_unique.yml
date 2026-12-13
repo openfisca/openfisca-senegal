@@ -76,3 +76,56 @@
     revenu_non_salarie: 250000
   output:
     contribution_globale_unique: 0
+
+
+# Loi n° 2019-17 (LF 2020) : taux unique de 5 % (prestataires) et 2 % (commerçants et producteurs, y compris les
+# anciens revendeurs de ciment et de denrées, catégorie supprimée). Date d'effet conventionnelle 2020-01-01.
+- name: "CGU ciment et denrée alimentaires (LF 2020 : taux des commerçants)"
+  period: 2020
+  absolute_error_margin: 0.03
+  input:
+    revenu_non_salarie: 250000
+    categorie_cgu: 0
+  output:
+    contribution_globale_unique: 250000 / (1 - .02) * .02
+
+- name: "CGU autres revendeurs (LF 2020)"
+  period: 2020
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie: 20000000
+    categorie_cgu: 1
+  output:
+    contribution_globale_unique: 20000000 / (1 - .02) * .02
+
+- name: "CGU prestataires de services (LF 2020)"
+  period: 2020
+  absolute_error_margin: 0.03
+  input:
+    revenu_non_salarie: 250000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 250000 / (1 - .05) * .05
+
+
+# Barèmes à montant ou taux unique par tranche (type single_amount) : la tranche atteinte fixe le montant ou le
+# taux, on ne cumule pas les tranches inférieures (avant 0.18.0, MarginalAmountTaxScale les additionnait).
+- name: "CGU autres revendeurs 2011, chiffre d'affaires de 1 200 000 (tranche 1 000 000 - 2 000 000)"
+  period: 2011
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie: 1140000
+    categorie_cgu: 1
+  output:
+    revenu_non_salarie_brut: 1200000
+    contribution_globale_unique: 60000
+
+- name: "CGU autres revendeurs 2016, chiffre d'affaires de 20 000 000 (tranche à 3 %)"
+  period: 2016
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie: 19400000
+    categorie_cgu: 1
+  output:
+    revenu_non_salarie_brut: 20000000
+    contribution_globale_unique: 600000

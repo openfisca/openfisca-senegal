@@ -175,6 +175,23 @@ class contribution_globale_unique(Variable):
         return montant
 
 
+class eligible_reduction_artisan(Variable):
+    value_type = bool
+    entity = Person
+    default_value = True
+    definition_period = YEAR
+    label = "Bénéficie de la réduction de 15 % du revenu imposable (artisans, ouvriers à façon, adhérents d'un CGA)"
+    reference = [
+        "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 172",
+    ]
+    documentation = """
+    CGI 2012, art. 172 : réduction de 15 % du revenu imposable des ouvriers travaillant à façon chez eux,
+    des artisans vendant le produit de leur travail et des contribuables du réel simplifié adhérents d'un
+    centre de gestion agréé. Vrai par défaut : reproduit la branche ceq, qui l'appliquait à tous les
+    bénéfices non salariaux, faute de pouvoir repérer ces contribuables dans les enquêtes.
+    """
+
+
 class droit_progressif(Variable):
     value_type = float
     entity = Person
@@ -193,7 +210,8 @@ class droit_progressif(Variable):
         pension_abbattement = max_(pension_retraite_brut * abattement.abattement_retraite, abattement_retraite_min)
         retraite_imposable = max_(0, pension_retraite_brut - pension_abbattement)
         benefices_non_salarie = individu("benefices_non_salarie", period, options=[ADD])
-        benefice_abattement = benefices_non_salarie * abattement.abattement_benefice
+        eligible_reduction_artisan = individu("eligible_reduction_artisan", period)
+        benefice_abattement = benefices_non_salarie * abattement.abattement_benefice * eligible_reduction_artisan
         benefices_imposable = benefices_non_salarie - benefice_abattement
         revenus_arrondis = floor_divide(salaire_imposable + retraite_imposable + benefices_imposable, 1000) * 1000
         revenus_imposable = max_(0, revenus_arrondis)

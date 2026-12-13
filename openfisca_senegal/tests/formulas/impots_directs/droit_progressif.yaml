@@ -126,3 +126,25 @@
     droit_progressif: (1118400 * (1 - .132) * .85 - 600000) * .18
     impot_revenus: .11 * (1118400 * (1 - .132) - 700000) + (1118400 * (1 - .132) * .85 - 600000) * .18
     salaire_net_a_payer: 1118400 - (.11 * (1118400 * (1 - .132) - 700000) + (1118400 * (1 - .132) * .85 - 600000) * .18)
+
+
+# CGI 2012, art. 172 : réduction de 15 % du revenu imposable, sous condition (eligible_reduction_artisan, vrai par défaut).
+# Barème 2013 : 0 % jusqu'à 630 000, 20 % jusqu'à 1 500 000, 30 % jusqu'à 4 000 000.
+- name: "Bénéfices, réduction de 15 % (par défaut)"
+  period: 2016
+  absolute_error_margin: 0.5
+  input:
+    benefices_non_salarie: 2000000
+    salaire_imposable: 0
+  output:
+    droit_progressif: (1500000 - 630000) * .2 + (1700000 - 1500000) * .3
+
+- name: "Bénéfices, sans réduction de 15 % (non éligible)"
+  period: 2016
+  absolute_error_margin: 0.5
+  input:
+    benefices_non_salarie: 2000000
+    salaire_imposable: 0
+    eligible_reduction_artisan: false
+  output:
+    droit_progressif: (1500000 - 630000) * .2 + (2000000 - 1500000) * .3
