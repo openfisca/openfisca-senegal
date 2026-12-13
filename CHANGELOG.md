@@ -8,6 +8,11 @@ Première correction de droit sur les valeurs de 2011 reprises de `ceq` (change 
   interministériel n° 2159 du 18-02-2013, art. 5, non lu). La branche `ceq` appliquait 250 000 dès 2011. Source
   du 60 000 : rapport de présentation du décret n° 2012-832 (décret n° 75-895 non lu). Effet en 2011 : salaires
   mensuels entre 60 000 et 250 000 FCFA. Tests `droit_progressif.yaml`, `salaire_brut.yaml` et `cotisations_sociales.yaml` (2011, salaire moyen) recalculés.
+* Retire les tests YAML de TVA (`tests/formulas/impots_indirects/tva.yaml` et son doublon
+  `tests/ceq/formulas/test.yaml`) : les variables de dépenses par poste COICOP et de TVA sont créées par
+  openfisca-ceq (`add_coicop_item_to_tax_benefit_system`), qui n'est pas une dépendance du paquet ; ces tests
+  échouaient (« Simulation should be properly initialized »). Les deux cas (chaussures au taux normal,
+  charbon de bois exonéré) sont à reprendre dans openfisca-ceq-afrique-ouest.
 
 ## 0.16.0
 
