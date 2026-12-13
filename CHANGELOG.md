@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.19.0
+
+Correction de droit de la CGU à partir de 2013 (change les résultats de 2013 et après ; 2011 inchangé).
+
+* Barème marginal de 2013 à 2019 (CGI 2012, art. 141-I : « somme des montants résultant de la multiplication de
+  la part du chiffre d'affaires contenue dans chacune des tranches … par le taux ») : les barèmes `taux` passent
+  en `type: marginal_rate`. 0.18.0 appliquait le taux de la tranche atteinte à tout le chiffre d'affaires
+  (prestataires, 2015 : 5 000 000 → 300 000 au lieu de 265 000). À partir de 2020, taux unique inchangé.
+* Minimum de perception (art. 141-II, non modifié par la LF 2020) : 30 000 F pour les prestataires de services,
+  25 000 F pour les commerçants et producteurs (et les revendeurs de ciment et de denrées), dès que le revenu
+  non salarial brut est positif. Nouveau paramètre `cgu.minimum`.
+* Inversion `revenu_non_salarie_brut` (2013 et après) : brut = max(net + minimum, inverse du barème marginal) ;
+  un revenu net nul ou négatif est rendu tel quel. Calcul direct et inversion regroupés dans `openfisca_senegal/cgu.py`.
+* Plafond de 50 000 000 F (art. 135) : au-delà, la CGU ne s'applique pas en droit (régime du réel, non modélisé) ;
+  le modèle prolonge le dernier taux comme approximation, désormais documentée.
+* Références : loi n° 2019-17 du 20-12-2019 (LF 2020) au J.O. n° 7247 du 23-12-2019, p. 3300 (art. 22 et 27) ;
+  date d'effet 2020-01-01 déduite de l'année de la loi de finances. Taux de 4 % de la 1re tranche des
+  prestataires vérifié sur l'image du J.O. n° 6706. La catégorie « ciment et denrées » disparaît par la
+  réécriture de l'art. 141-I (art. 27), non par l'abrogation de l'art. 142.
+* Tests : cas 2013+ recalculés (minimum, barème marginal), nouveaux cas 2015 et 2021.
+
 ## 0.18.0
 
 Corrections de droit et d'implémentation (change les résultats, y compris pour 2011).
