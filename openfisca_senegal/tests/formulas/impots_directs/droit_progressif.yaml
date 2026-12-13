@@ -1,0 +1,131 @@
+# Tests repris de la branche ceq (impot.yaml). Pour les revenus de 2013 et après, `impot_revenus` suit la formule
+# de la branche master (à partir de `salaire`, cf. impot.yaml) : ses assertions de 2016 ne sont pas reprises ici.
+- name: "Impot non imposable"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 500000
+  output:
+    nombre_de_parts: 1
+    droit_progressif: 0
+
+
+- name: "Impot 1 part "
+  description: "Impot 1 part "
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+  output:
+    nombre_de_parts: 1
+    droit_progressif: 18541000
+
+
+- name: "Impot 1.5 parts"
+  description: "Impot 1.5 part"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 1.5
+  output:
+    droit_progressif: 18541000
+
+- name: "Impot 2 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 2
+  output:
+    droit_progressif: 18541000
+
+- name: "Impot 2.5 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 2.5
+  output:
+    droit_progressif: 18541000
+
+- name: "Impot 3 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 3
+  output:
+    droit_progressif: 18541000
+
+
+- name: "Impot 3.5 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 3.5
+  output:
+    droit_progressif: 18541000
+
+- name: "Impot 4 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 4
+  output:
+    droit_progressif: 18541000
+
+- name: "Impot 4.5 parts"
+  description: "Impot"
+  period: 2016
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 49855000
+    nombre_de_parts: 4.5
+  output:
+    droit_progressif: 18541000
+
+- name: "2011 Impot non imposable"
+  description: "Impot"
+  period: 2011
+  absolute_error_margin: 0.03
+  input:
+    salaire_imposable: 500000
+    revenu_foncier_brut: 0
+  output:
+    nombre_de_parts: 1
+    droit_proportionnel: 0
+    droit_progressif: 0
+
+
+- name: "2011 Salarié au salaire moyen Impot 1 part "
+  description: "Impot 1 part "
+  period: 2011
+  absolute_error_margin: 0.03
+  input:
+    salaire_brut: 12 * 100000
+    revenu_foncier_brut: 0
+  output:
+    famille: 12 * .07 * 63000
+    retraite_salarie: 12 * .056 * 100000
+    retraite_employeur: 12 * .084 * 100000
+    sante_employeur: 12 * .02 * 100000
+    salaire_imposable: 12 * 100000 *(1 - .056 - .02) # 1108800
+    nombre_de_parts: 1
+    droit_proportionnel: .11 * (1108800 * (1 - .132) - 700000)
+    # En arrondissant
+    # droit_progressif: 39240  # (1108800 * (1 - .132) * .85 - 600000) * .18 et arrondi du la base taxable
+    # impot_revenus: .11 * (1108800 * (1 - .132) - 700000) + 39240
+    # salaire_net_a_payer: 1108800 - (.11 * (1108800 * (1 - .132) - 700000) + 39240)
+    # Sans arrondir
+    droit_progressif: 39253.074
+    impot_revenus: .11 * (1108800 * (1 - .132) - 700000) + 39253.074
+    salaire_net_a_payer: 1108800 - (.11 * (1108800 * (1 - .132) - 700000) + 39253.074)
