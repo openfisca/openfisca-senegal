@@ -1,0 +1,33 @@
+description: Contribution globale unique (CGU) des revendeurs de ciment et de denrées alimentaires (taux, revenus de 2013 et après)
+metadata:
+  amount_unit: /1
+  threshold_unit: currency
+  statut: date_conventionnelle
+  note: "Taux 2013 : CGI 2012, art. 141 (J.O. n° 6706, p. 1478 ; OCR : taux de la 1re tranche des prestataires à revérifier sur l'image). Rupture NON MODÉLISÉE : loi n° 2019-17 du 20-12-2019 (LF 2020), taux unique 5 % (prestataires) / 2 % (commerçants et producteurs), plancher 30 000 / 25 000 F (art. 141-II)."
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 141"
+brackets:
+- amount:
+    2013-01-01:
+      value: 0.01
+  threshold:
+    2013-01-01:
+      value: 0
+- amount:
+    2013-01-01:
+      value: 0.02
+  threshold:
+    2013-01-01:
+      value: 10000000
+- amount:
+    2013-01-01:
+      value: 0.028
+  threshold:
+    2013-01-01:
+      value: 37000000
+- amount:
+    2013-01-01:
+      value: null
+  threshold:
+    2013-01-01:
+      value: 50000000

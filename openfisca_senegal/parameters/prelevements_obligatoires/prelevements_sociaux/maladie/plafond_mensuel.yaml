@@ -1,0 +1,13 @@
+description: "Cotisation maladie : plafond mensuel de l'assiette (FCFA)"
+unit: currency
+metadata:
+  statut: date_conventionnelle
+  note: "60 000 F de 1975 à 2012 (décret n° 75-895 du 14-08-1975, non lu ; valeur lue dans le rapport de présentation du décret n° 2012-832 du 07-08-2012). 250 000 F depuis l'arrêté interministériel n° 2159 du 18-02-2013, art. 5 (non lu, J.O. à localiser ; valeur NV). La date 1950-01-01 est conventionnelle (branche ceq). La branche ceq appliquait 250 000 dès 2011 : corrigé (change les résultats 2011 pour les salaires entre 60 000 et 250 000 F)."
+  reference:
+  - "Rapport de présentation du décret n° 2012-832 du 7 août 2012"
+  - "Arrêté interministériel n° 2159 du 18 février 2013, art. 5"
+values:
+  1950-01-01:
+    value: 60000.0
+  2013-02-18:
+    value: 250000.0

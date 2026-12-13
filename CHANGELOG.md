@@ -1,0 +1,227 @@
+# Changelog
+
+## 0.17.0
+
+Première correction de droit sur les valeurs de 2011 reprises de `ceq` (change les résultats).
+
+* Cotisation maladie : plafond mensuel de 60 000 FCFA jusqu'au 2013-02-18, puis 250 000 (arrêté
+  interministériel n° 2159 du 18-02-2013, art. 5, non lu). La branche `ceq` appliquait 250 000 dès 2011. Source
+  du 60 000 : rapport de présentation du décret n° 2012-832 (décret n° 75-895 non lu). Effet en 2011 : salaires
+  mensuels entre 60 000 et 250 000 FCFA. Tests `droit_progressif.yaml`, `salaire_brut.yaml` et `cotisations_sociales.yaml` (2011, salaire moyen) recalculés.
+* Retire les tests YAML de TVA (`tests/formulas/impots_indirects/tva.yaml` et son doublon
+  `tests/ceq/formulas/test.yaml`) : les variables de dépenses par poste COICOP et de TVA sont créées par
+  openfisca-ceq (`add_coicop_item_to_tax_benefit_system`), qui n'est pas une dépendance du paquet ; ces tests
+  échouaient (« Simulation should be properly initialized »). Les deux cas (chaussures au taux normal,
+  charbon de bois exonéré) sont à reprendre dans openfisca-ceq-afrique-ouest.
+
+## 0.16.0
+
+Intègre le modèle de la branche `ceq` (7c9b696, 2020), utilisé par l'application CEQ Afrique de l'Ouest
+pour le Sénégal 2011, dans la ligne `master` (paramètres sourcés sur le J.O.). Les valeurs de 2011 de la
+branche `ceq` sont reprises sans changement ; les corrections de droit viendront dans des versions séparées.
+
+* **Renommage (changement incompatible)** : `est_marie`, `est_veuf`, `est_divorce` deviennent `marie`, `veuf`,
+  `divorce` (noms de la branche `ceq` et d'openfisca-tunisia). `statut_marital` et son énumération
+  `TypesStatutMarital` sont inchangés (même ordre que `TypesStatutMatrimonial` de `ceq`). Tests YAML, scripts
+  et scénarios de `master` mis à jour.
+* Ajoute les variables de `ceq` : cotisations sociales (`accidents_du_travail`, `famille`, `retraite_salarie`,
+  `retraite_employeur`, `sante_salarie`, `sante_employeur`, `cotisations_salariales`, `cotisations_employeur`),
+  `salaire_imposable`, `salaire_super_brut`, impôt sur le revenu d'avant 2013 (`droit_progressif`,
+  `droit_proportionnel*`, `impot_revenu`, `salaire_net_a_payer`, `pension_net_a_payer`), CGU
+  (`contribution_globale_unique`) et l'inversion des revenus nets en revenus bruts (`salaire_brut`,
+  `pension_retraite_brut`, `revenu_non_salarie_brut`, `revenu_foncier_brut`, `autres_revenus_du_capital_brut`,
+  module `inversion`). `CountryTaxBenefitSystem(coicop=True, inversion=True)`.
+* `impot_revenus` : formule `ceq` (droit proportionnel + droit progressif) pour les revenus d'avant 2013
+  (`formula_2007_01_01`) ; la formule de `master` est conservée, inchangée, à partir du 2013-01-01.
+  `nombre_enfants` est calculé depuis le rôle « enfant » du ménage si aucune valeur n'est fournie.
+* Cotisations : les formules lisent les paramètres `css/*` et `ipres/*` de `master` (taux et plafond mensuel),
+  plus un nouveau groupe `maladie/*`.
+* **Sources des valeurs reprises de `ceq`.** Les valeurs de 2011 sont confirmées par l'ancien CGI (CGI annoté
+  2008, compilation DGID), le CGI 2012 (J.O. n° 6706), la loi n° 73-37 et des textes de l'IPRES ; chaque
+  fichier cite sa source. Quand la valeur est établie mais pas sa date d'effet, `metadata.statut:
+  date_conventionnelle` (la date reste celle de `ceq` — 1950, 2007 — ou une date non vérifiée, dite dans la note).
+  Restent `statut: conventionnel` (valeur non établie) : `abattement_benefice` (15 %, introuvable dans l'ancien
+  CGI) et le plafond `maladie` (250 000 FCFA établi depuis 2013 seulement ; 60 000 avant).
+  Dates corrigées : taux IPRES au 1994-04-01, taux AT au 1973-08-04.
+* **Plafonds IPRES** : 246 000 / 738 000 FCFA avant 2008, 256 000 / 768 000 au 2008-01-01 (valeurs de `ceq`,
+  confirmées pour 2011), 300 000 / 900 000 au 2016-04-01, 360 000 / 1 080 000 au 2017-01-01 (non vérifié sur
+  texte), 432 000 / 1 296 000 au 2022-06-01. Le J.O. n° 7279 du 07-03-2020 date à tort le plafond de 300 000
+  du 1er janvier 2016 (note de service IPRES n° 006 du 15-01-2016). Seules les valeurs de 2016 à 2022 changent.
+* Non modélisé : la réforme de la CGU de la loi n° 2019-17 (LF 2020 : taux uniques 5 % / 2 %, plancher), et le
+  droit proportionnel sur les revenus de capitaux après 2013 (art. 173.2 du CGI 2012).
+* `pension_retraite_brut` : fin au 2012-12-31 (l'inversion n'est valable que pour les revenus d'avant 2013 ;
+  sur `ceq` elle échouait après 2013).
+* Tests : tests YAML et `test_inversion` de `ceq` repris ; les valeurs attendues de la CGU 2016 sont corrigées
+  (elles ignoraient l'inversion net → brut) et les assertions `impot_revenus` de 2016 ne sont pas reprises
+  (la formule de `master` part de `salaire`, pas de `salaire_imposable`).
+* Non repris de `ceq` : CFCE et CGF (variables et paramètres), `impots_directs` (ménage), `taxes_specifiques`
+  (inutilisées), cotisations « taux maximal », notebooks et scripts.
+* Note : le `CHANGELOG.md` de la 0.15.0 avait été vidé ; l'historique jusqu'à la 0.14.0 est rétabli (l'entrée
+  0.15.0 — convention de date CGI 2012, clause d'effet art. 718 et délai de la loi 70-14 — n'y figure pas).
+
+## 0.14.0
+
+* Ajoute `metadata.official_journal_date` (format de baremes-ipp-yaml : `{<date de la valeur>: "AAAA-MM-JJ"}`, date de publication au J.O.) aux paramètres de `tva.taux_normal`, `droits_accises`, `impot_societes` et `contribution_fonciere` dont la référence donne le numéro du J.O. Non renseignée pour `tva.taux_reduit` (texte instituant non retrouvé) ni pour `droits_douane` (règlements UEMOA, hors J.O. du Sénégal).
+* `impots_directs.impot_societes` (taux de l'IS, taux, minimum et maximum de l'IMF) : date de la valeur ramenée du 31 décembre 2012 au 1er janvier 2012. Le CGI de 2012 s'applique « aux résultats des exercices clos » au 31 décembre 2012 (loi n° 2012-31, art. 718) : l'impôt annuel se date du 1er janvier de l'exercice visé, 2012.
+* `droits_accises` : documentation de datation complétée, dates inchangées. La loi de finances pour 2025 ne porte pas de clause d'effet (date du 15 janvier 2025 maintenue) ; la loi n° 2018-10 ne fixe de date d'effet qu'aux impôts directs (art. 61), le 4 avril 2018 reste à confirmer.
+
+## 0.13.0 [#110](https://github.com/openfisca/openfisca-senegal/pull/110)
+
+* Ajoute les références légales (CGI, loi n° 2012-31, art. 173-174) au barème de l'impôt,
+  au quotient familial et aux réductions pour charge de famille (33 paramètres sourcés).
+* Introduit les paramètres des cotisations sociales (`prelevements_obligatoires/prelevements_sociaux`) :
+  IPRES (régime général et complémentaire cadres) et CSS (prestations familiales, AT/MP), sourcés sur textes sénégalais (Code de la sécurité sociale 2026-19 et 73-37, J.O. n° 7279, portail CSS-IPRES),
+  sources et lacunes documentées dans les métadonnées.
+
+## 0.12.0
+
+* Ajoute des paramètres sourcés, repris des repères socio-fiscaux du Sénégal (valeurs d'après la loi) :
+  - `impots_indirects.droits_accises` : 15 taxes spécifiques (tabacs, alcools, boissons, café, thé, corps gras, véhicules, cosmétiques, textiles, bouillons, produits pétroliers), CGI 2012 puis lois de 2018 à 2025, datées à leur entrée en vigueur (lois n° 70-14 et n° 2021-21 sur l'applicabilité des lois), non à leur signature ;
+  - `impots_directs.impot_societes` : taux de l'IS et impôt minimum forfaitaire (CGI 2012) ;
+  - `impots_directs.contribution_fonciere` : CFPB et CFPNB (CGI 2012, loi n° 2018-10).
+* Paramètres seulement (aucune formule ne les utilise encore) ; références dans `metadata.reference`, réserves dans `documentation`.
+
+### 0.11.4
+
+* Datation de la TVA et des droits de douane (`prelevements_obligatoires.impots_indirects`), dates bouche-trou du 1er janvier 2007 remplacées :
+  - `tva.taux_normal` (18 %) : 21 septembre 2001, entrée en vigueur de la loi n° 2001-07 publiée au J.O. n° 6007 du 18 septembre 2001 (loi n° 70-14, art. 2) ;
+  - `tva.taux_reduit` (10 %) : 1er janvier 2011, exposé des motifs de la loi n° 2015-13 (texte instituant non retrouvé ; mois seul connu) ;
+  - `droits_douane` : quatre premières catégories au 1er janvier 2000 (TEC UEMOA, règlement n° 02/97/CM/UEMOA), `biens_specifiques` (35 %) au 1er janvier 2015 (TEC CEDEAO, règlement n° 06/2014/CM/UEMOA).
+* Références (`metadata.reference`) et notes de datation (`documentation`) ajoutées ; aucune valeur modifiée.
+  Redevance statistique et PCS : dates inchangées (aucun texte n'en date le taux).
+
+### 0.11.2 [#103](https://github.com/openfisca/openfisca-senegal/pull/103)
+
+* Corrige la CI pour publier le paquet sur PyPi
+
+### 0.11.1 [#100](https://github.com/openfisca/openfisca-senegal/pull/100)
+
+* Corrige la CI pour publier le paquet sur PyPi
+
+## 0.11.0 [#99](https://github.com/openfisca/openfisca-senegal/pull/99)
+
+* Met à jour vers Python 3.11.
+* Adaptation aux dernières versions d'Openfisca-Survey-Manager : modifications dans le survey-scenario
+* Remplace la CircleCI par Github Action
+
+## 0.10.3 [#86](https://github.com/openfisca/openfisca-senegal/pull/86)
+
+* Fix CI and weights
+
+### 0.9.2 [#58](https://github.com/openfisca/openfisca-senegal/pull/58)
+
+* Mise à jour des dépendances notamment openfisca-ceq
+
+### 0.9.1 [#52](https://github.com/openfisca/openfisca-senegal/pull/52)
+
+* Amélioration technique
+  - Utilise une notation cohérente pour `variation_factor`
+
+## 0.9.0 [#51](https://github.com/openfisca/openfisca-senegal/pull/51)
+
+* Amélioration technique
+  - Permet de calculer le taux marginal d'imposition
+
+## 0.8.0 [#39](https://github.com/openfisca/openfisca-senegal/pull/39)
+
+* Amélioration technique
+  - Construction des bases individus et ménages à partir des données brutes pour injection dans un SurveyScenario
+  - Adapte à la dernière version de core (34.2.0) et survey-manager (0.20)
+  - Ajoute variables de poids
+  - Modifie les entités pour suivre celle de CEQ (comme Côte d'Ivoire et Mali)
+
+## 0.7.6 [#37](https://github.com/openfisca/openfisca-senegal/pull/37)
+
+* Évolution du système socio-fiscal.
+* Zones impactées : `impots_directs`.
+  - Ajoute: Nombre de parts pour veuf avec enfant
+
+## 0.7.5 [#33](https://github.com/openfisca/openfisca-senegal/pull/33)
+
+* Évolution du système socio-fiscal.
+* Zones impactées : `impots_directs`.
+  - Transformation des valeurs du code en paramètres de la législation
+
+### 0.7.4 [#XX](https://github.com/openfisca/openfisca-senegal/pull/XX)
+
+* Correction d'un crash
+  - Rajoute scipy dans les dépendances
+
+### 0.7.3 [#XX](https://github.com/openfisca/openfisca-senegal/pull/XX)
+
+* Correction d'un crash
+  - Corrige version de survey-manager dans les dépendances
+
+### 0.7.2 [#XX](https://github.com/openfisca/openfisca-senegal/pull/XX)
+
+* Correction d'un crash
+  - Répare survey scenario
+
+### 0.7.1 [#XX](https://github.com/openfisca/openfisca-senegal/pull/XX)
+
+* Amélioration technique
+  - Adapte à la dernière version de core et survey-manager (0.17.2)
+
+## 0.7 [#12](https://github.com/openfisca/openfisca-senegal/pull/12)
+
+* Amélioration technique
+  - Adaptation du `SenegalSurveyScenario` pour coller à l'évolution d'OpenFisca-Survey-Manager
+
+## 0.6
+
+* Amélioration technique
+  - Reoganisation du modèles pour coller à l'arborescence adoptée pour Mali et Côte d'Ivoire
+
+### 0.5.6
+
+* Correction de bug
+* Détails : met à jour la dépendance à openfisca core et aux tests.
+
+### 0.5.5
+
+* Use core version up to 21.2
+
+### 0.5.3
+
+* Parameters no longer missing in package (fix MANIFEST.in)
+
+### 0.5.2
+
+* Migrate survey_scenario to core v20
+
+### 0.5.1
+
+* Add some links to execute notebooks on [mybinder](https://mybinder.org/)
+
+## 0.5.0
+
+* Migrate to core v20
+
+### 0.4.3
+
+* Migrate to core v14.1.2
+
+### 0.4.2
+
+* Use a core version that works with the api
+
+### 0.4.1
+
+* Fix OpenFisca-Survey-Manager dependency
+
+## 0.4.0
+
+* Add `SurveyScenario` class
+* Add OpenFisca-Survey-Manager optional dependancy
+
+### 0.3.1
+
+* Clarify setup.cfg
+
+## 0.3.0
+
+* Add parameters.xml in MANIFEST.in
+
+## 0.0.0
+
+* Unreleased
