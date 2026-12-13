@@ -30,5 +30,6 @@
     famille: 12 * .07 * 63000
     retraite_salarie: 12 * .056 * 100000
     retraite_employeur: 12 * .084 * 100000
-    sante_employeur: 12 * .02 * 100000
-    salaire_imposable: 12 * 100000 *(1 - .056 - .02)
+    # Cotisation maladie plafonnée à 60 000 F/mois avant 2013 (rapport de présentation du décret 2012-832)
+    sante_employeur: 12 * .02 * 60000
+    salaire_imposable: 12 * (100000 - .056 * 100000 - .02 * 60000) # 1118400

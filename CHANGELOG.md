@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.0
+
+Première correction de droit sur les valeurs de 2011 reprises de `ceq` (change les résultats).
+
+* Cotisation maladie : plafond mensuel de 60 000 FCFA jusqu'au 2013-02-18, puis 250 000 (arrêté
+  interministériel n° 2159 du 18-02-2013, art. 5, non lu). La branche `ceq` appliquait 250 000 dès 2011. Source
+  du 60 000 : rapport de présentation du décret n° 2012-832 (décret n° 75-895 non lu). Effet en 2011 : salaires
+  mensuels entre 60 000 et 250 000 FCFA. Tests `droit_progressif.yaml`, `salaire_brut.yaml` et `cotisations_sociales.yaml` (2011, salaire moyen) recalculés.
+
 ## 0.16.0
 
 Intègre le modèle de la branche `ceq` (7c9b696, 2020), utilisé par l'application CEQ Afrique de l'Ouest

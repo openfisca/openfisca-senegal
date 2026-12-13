@@ -3,20 +3,21 @@
   period: 2011
   absolute_error_margin: 20
   input:
-    salaire: 1108800 - (.11 * (1108800 * (1 - .132) - 700000) + 39240)
+    # Net à payer d'un brut de 100 000 F/mois ; cotisation maladie plafonnée à 60 000 F/mois avant 2013
+    salaire: 1118400 - (.11 * (1118400 * (1 - .132) - 700000) + (1118400 * (1 - .132) * .85 - 600000) * .18)
     revenu_foncier_brut: 0
   output:
     salaire_brut: 12 * 100000
     famille: 12 * .07 * 63000
     retraite_salarie: 12 * .056 * 100000
     retraite_employeur: 12 * .084 * 100000
-    sante_employeur: 12 * .02 * 100000
-    salaire_imposable: 12 * 100000 *(1 - .056 - .02) # 1108800
+    sante_employeur: 12 * .02 * 60000
+    salaire_imposable: 12 * (100000 - .056 * 100000 - .02 * 60000) # 1118400
     nombre_de_parts: 1
-    droit_proportionnel: .11 * (1108800 * (1 - .132) - 700000)
-    droit_progressif: 39240  # (1108800 * (1 - .132) * .85 - 600000) * .18 et arrondi du la base taxable
-    impot_revenus: .11 * (1108800 * (1 - .132) - 700000) + 39240
-    salaire_net_a_payer: 1108800 - (.11 * (1108800 * (1 - .132) - 700000) + 39240)
+    droit_proportionnel: .11 * (1118400 * (1 - .132) - 700000)
+    droit_progressif: (1118400 * (1 - .132) * .85 - 600000) * .18
+    impot_revenus: .11 * (1118400 * (1 - .132) - 700000) + (1118400 * (1 - .132) * .85 - 600000) * .18
+    salaire_net_a_payer: 1118400 - (.11 * (1118400 * (1 - .132) - 700000) + (1118400 * (1 - .132) * .85 - 600000) * .18)
 
 
 - name: "2011 Salarié au salaire moyen Impot 1 part "
