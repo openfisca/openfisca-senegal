@@ -7,5 +7,10 @@ metadata:
   - "Loi n° 73-37 du 31 juillet 1973 portant Code de la sécurité sociale, J.O. n° 4308 (numéro spécial) du 04-08-1973, art. 142 (taux initial 6 %)"
   - "Loi n° 2026-19 du 3 septembre 2026 portant Code de la sécurité sociale, J.O. n° 7932 du 18-09-2026 (abroge la loi n° 73-37)"
 values:
+  1950-01-01:
+    value: 0.07
+    metadata:
+      statut: conventionnel
+      note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020) pour simuler 2011. La date est celle de la branche ceq, pas une date d'entrée en vigueur."
   2013-01-01:
     value: 0.07

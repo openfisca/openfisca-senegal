@@ -1,0 +1,8 @@
+description: "Cotisation maladie : plafond mensuel de l'assiette (FCFA)"
+unit: currency
+metadata:
+  statut: conventionnel
+  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+values:
+  1950-01-01:
+    value: 250000.0

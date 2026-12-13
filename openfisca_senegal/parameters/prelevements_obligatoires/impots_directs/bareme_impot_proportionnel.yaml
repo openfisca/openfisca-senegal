@@ -1,0 +1,73 @@
+description: Droit proportionnel de l'impôt sur le revenu d'avant 2013 (revenus de 2011 notamment)
+seuil_imposabilite:
+  description: Seuil d'imposabilité des salaires
+  values:
+    2007-01-01:
+      value: 700000
+  metadata:
+    unit: currency
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+salaires_imposables:
+  description: Taux pour les salaires supérieurs à 700 000 CFA
+  values:
+    2007-01-01:
+      value: 0.11
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+revenus_fonciers:
+  description: Taux pour les revenus fonciers
+  values:
+    2007-01-01:
+      value: 0.2
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+actions_interets:
+  description: Taux pour les produits des actions, parts sociales et parts d’intérêts des sociétés civiles
+  values:
+    2007-01-01:
+      value: 0.1
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+obligations:
+  description: Taux pour les obligations
+  values:
+    2007-01-01:
+      value: 0.13
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+lots:
+  description: Taux pour les lots
+  values:
+    2007-01-01:
+      value: 0.15
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+jetons_et_autres_remunerations:
+  description: Taux pour les autres revenus notamment les jetons de présence et autres rémunérations
+  values:
+    2007-01-01:
+      value: 0.16
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+produits_des_comptes:
+  description: Taux pour les intérêts, arrérages et autres produits des comptes de dépôts et des comptes courants
+  values:
+    2007-01-01:
+      value: 0.08
+  metadata:
+    unit: /1
+    statut: conventionnel
+    note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."

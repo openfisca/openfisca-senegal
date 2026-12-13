@@ -1,0 +1,8 @@
+description: Plafond de l'abattement proportionnel sur les salaires (formule des revenus de 2013 et après)
+unit: currency
+metadata:
+  statut: conventionnel
+  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+values:
+  2013-01-01:
+    value: 900000.0

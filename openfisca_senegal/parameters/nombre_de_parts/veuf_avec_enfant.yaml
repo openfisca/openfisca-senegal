@@ -3,5 +3,10 @@ metadata:
   reference:
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.2 (demi-part par enfant, veuf avec enfant à charge) (J.O. n° 6706 du 31-12-2012)"
 values:
+  2007-01-01:
+    value: 0.5
+    metadata:
+      statut: conventionnel
+      note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020) pour simuler 2011. La date est celle de la branche ceq, pas une date d'entrée en vigueur."
   2013-01-01:
     value: 0.5

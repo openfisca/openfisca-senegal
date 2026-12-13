@@ -1,0 +1,10 @@
+description: Abattement minimum pour les pensions de retraite
+unit: currency
+metadata:
+  statut: conventionnel
+  note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020). Les dates sont celles de la branche ceq, pas des dates d'entrée en vigueur."
+values:
+  2007-01-01:
+    value: 1800000.0
+  2013-01-01:
+    value: 1800000.0

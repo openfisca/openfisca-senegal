@@ -6,5 +6,10 @@ metadata:
   - "Relèvement par délibération du conseil d'administration de l'IPRES du 25-02-2022 (effet 01-06-2022) : annoncé, délibération non consultée"
   - "J.O. n° 7279 du 07-03-2020, p. 473-474 (convention collective nationale de l'enseignement privé : rappel des taux et plafonds en vigueur) — plafond antérieur 300 000 FCFA"
 values:
+  1950-01-01:
+    value: 256000
+    metadata:
+      statut: conventionnel
+      note: "Valeur conventionnelle, non sourcée, reprise de la branche ceq (7c9b696, 2020) pour simuler 2011. La date est celle de la branche ceq, pas une date d'entrée en vigueur. Désaccord non tranché : le J.O. n° 7279 du 07-03-2020 (référence ci-dessus) donne un plafond antérieur de 300 000 FCFA."
   2022-06-01:
     value: 432000
