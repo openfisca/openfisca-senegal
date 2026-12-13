@@ -11,7 +11,7 @@ class TypesStatutMarital(Enum):
     non_concerne = "Non concerné"
 
 
-class est_marie(Variable):
+class marie(Variable):
     value_type = bool
     entity = Person
     label = "Est marié"
@@ -22,7 +22,7 @@ class est_marie(Variable):
         return individu("statut_marital", period) == TypesStatutMarital.marie
 
 
-class est_divorce(Variable):
+class divorce(Variable):
     value_type = bool
     entity = Person
     label = "Est divorcé"
@@ -33,7 +33,7 @@ class est_divorce(Variable):
         return individu("statut_marital", period) == TypesStatutMarital.veuf_divorce
 
 
-class est_veuf(Variable):
+class veuf(Variable):
     value_type = bool
     entity = Person
     label = "Est veuf"
@@ -59,6 +59,11 @@ class nombre_enfants(Variable):
     value_type = int
     entity = Person
     definition_period = YEAR
+
+    # Repris de la branche ceq : nombre de membres du ménage ayant le rôle d'enfant.
+    # Une valeur fournie en entrée (tests, scénarios) l'emporte sur cette formule.
+    def formula(person, period, parameters):
+        return person.household.nb_persons(Household.ENFANT)
 
 
 class date_naissance(Variable):
@@ -97,3 +102,11 @@ class statut_marital(Variable):
     entity = Person
     label = "Statut marital"
     definition_period = YEAR
+
+
+class est_cadre(Variable):
+    value_type = bool
+    entity = Person
+    label = "Est cadre"
+    definition_period = YEAR
+    set_input = set_input_dispatch_by_period
