@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1
+
+Publication PyPI par éditeur de confiance (OIDC) au lieu d'un jeton ; aucun changement du modèle.
+
 ## 0.19.0
 
 Correction de droit de la CGU à partir de 2013 (change les résultats de 2013 et après ; 2011 inchangé).
