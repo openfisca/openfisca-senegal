@@ -7,6 +7,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # actions/checkout
+      id-token: write # PyPI Trusted Publishing (no token): publisher declared on pypi.org for this workflow
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +24,3 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          user: __token__
-          password: ${{ secrets.PYPI_TOKEN_OPENFISCA_BOT }}
