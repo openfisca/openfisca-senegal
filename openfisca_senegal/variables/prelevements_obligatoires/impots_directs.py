@@ -4,6 +4,7 @@ from numpy import (
 )
 from openfisca_core.model_api import *
 
+from openfisca_senegal.cgu import contribution_globale_unique_2013
 from openfisca_senegal.entities import *
 
 
@@ -146,19 +147,10 @@ class contribution_globale_unique(Variable):
     label = "Contribution globale unique"
 
     def formula_2013_01_01(individu, period, parameters):
+        # Barème marginal (taux unique à partir de 2020) et minimum de perception : voir openfisca_senegal.cgu.
         categorie_cgu = individu("categorie_cgu", period)
-        revenu_non_salarie = individu("revenu_non_salarie_brut", period)
-        cgu = parameters(period).prelevements_obligatoires.impots_directs.cgu.taux
-        taux_revendeurs_ciment_et_denrees_alimentaires = cgu.revendeurs_ciment_et_denrees_alimentaires
-        taux_autres_producteurs_et_revendeurs = cgu.autres_producteurs_et_revendeurs
-        taux_prestataires_service = cgu.prestataires_service
-
-        taux = (
-            (categorie_cgu == 0) * taux_revendeurs_ciment_et_denrees_alimentaires.calc(revenu_non_salarie)
-            + (categorie_cgu == 1) * taux_autres_producteurs_et_revendeurs.calc(revenu_non_salarie)
-            + (categorie_cgu == 2) * taux_prestataires_service.calc(revenu_non_salarie)
-        )
-        return taux * revenu_non_salarie
+        revenu_non_salarie_brut = individu("revenu_non_salarie_brut", period)
+        return contribution_globale_unique_2013(categorie_cgu, revenu_non_salarie_brut, parameters, period)
 
     def formula_2007_01_01(individu, period, parameters):
         categorie_cgu = individu("categorie_cgu", period)

@@ -1,5 +1,6 @@
-# Tests repris de la branche ceq. Pour 2016, la CGU porte sur le revenu brut reconstitué (revenu net / (1 - taux)) ;
-# les valeurs attendues de la branche ceq (250000 * taux) ignoraient cette inversion et échouaient déjà sur ceq.
+# Tests repris de la branche ceq. À partir de 2013, la CGU porte sur le revenu brut reconstitué par inversion ; depuis
+# 0.19.0, le minimum de perception (CGI 2012, art. 141-II : 25 000 F commerçants, 30 000 F prestataires) l'emporte
+# pour un revenu net de 250 000 : brut = net + minimum.
 - name: "CGU ciment et denrée alimentaires"
   description: "CGU"
   period: 2016
@@ -8,7 +9,8 @@
     revenu_non_salarie: 250000
     categorie_cgu: 0
   output:
-    contribution_globale_unique: 250000 / (1 - .01) * .01
+    revenu_non_salarie_brut: 275000
+    contribution_globale_unique: 25000
 
 - name: "CGU autres revendeurs"
   description: "CGU"
@@ -17,7 +19,8 @@
     revenu_non_salarie: 250000
     categorie_cgu: 1
   output:
-    contribution_globale_unique: 250000 / (1 - .02) * .02
+    revenu_non_salarie_brut: 275000
+    contribution_globale_unique: 25000
 
 
 - name: "CGU prestataires de services"
@@ -27,7 +30,8 @@
     revenu_non_salarie: 250000
     categorie_cgu: 2
   output:
-    contribution_globale_unique: 250000 / (1 - .04) * .04
+    revenu_non_salarie_brut: 280000
+    contribution_globale_unique: 30000
 
 
 - name: "CGU ciment et denrée alimentaires (pré-réforme 2013)"
@@ -87,7 +91,8 @@
     revenu_non_salarie: 250000
     categorie_cgu: 0
   output:
-    contribution_globale_unique: 250000 / (1 - .02) * .02
+    revenu_non_salarie_brut: 275000
+    contribution_globale_unique: 25000
 
 - name: "CGU autres revendeurs (LF 2020)"
   period: 2020
@@ -105,11 +110,12 @@
     revenu_non_salarie: 250000
     categorie_cgu: 2
   output:
-    contribution_globale_unique: 250000 / (1 - .05) * .05
+    revenu_non_salarie_brut: 280000
+    contribution_globale_unique: 30000
 
 
-# Barèmes à montant ou taux unique par tranche (type single_amount) : la tranche atteinte fixe le montant ou le
-# taux, on ne cumule pas les tranches inférieures (avant 0.18.0, MarginalAmountTaxScale les additionnait).
+# Avant 2013, barèmes à montant unique par tranche (type single_amount) : la tranche atteinte fixe le montant, on ne
+# cumule pas les tranches inférieures (avant 0.18.0, MarginalAmountTaxScale les additionnait).
 - name: "CGU autres revendeurs 2011, chiffre d'affaires de 1 200 000 (tranche 1 000 000 - 2 000 000)"
   period: 2011
   absolute_error_margin: 1
@@ -120,12 +126,78 @@
     revenu_non_salarie_brut: 1200000
     contribution_globale_unique: 60000
 
-- name: "CGU autres revendeurs 2016, chiffre d'affaires de 20 000 000 (tranche à 3 %)"
+# De 2013 à 2019, barème marginal (CGI 2012, art. 141-I) : chaque taux porte sur la part du chiffre d'affaires
+# comprise dans sa tranche (0.18.0 appliquait le taux de la tranche atteinte à tout le chiffre d'affaires).
+- name: "CGU autres revendeurs 2016, chiffre d'affaires de 20 000 000 : 10 M à 2 % + 10 M à 3 %"
   period: 2016
   absolute_error_margin: 1
   input:
-    revenu_non_salarie: 19400000
+    revenu_non_salarie: 19500000
     categorie_cgu: 1
   output:
     revenu_non_salarie_brut: 20000000
-    contribution_globale_unique: 600000
+    contribution_globale_unique: 500000
+
+- name: "CGU prestataires 2015, chiffre d'affaires de 5 000 000 : 20 000 + 125 000 + 120 000"
+  period: 2015
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie_brut: 5000000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 265000
+
+- name: "CGU prestataires 2015, inversion du revenu net 4 735 000"
+  period: 2015
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie: 4735000
+    categorie_cgu: 2
+  output:
+    revenu_non_salarie_brut: 5000000
+    contribution_globale_unique: 265000
+
+- name: "CGU prestataires 2015, chiffre d'affaires de 400 000 : minimum de perception (barème : 16 000)"
+  period: 2015
+  input:
+    revenu_non_salarie_brut: 400000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 30000
+
+- name: "CGU prestataires 2015, chiffre d'affaires de 45 000 000"
+  period: 2015
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie_brut: 45000000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 3095000
+
+# Au-delà de 50 000 000 (art. 135), la CGU ne s'applique pas en droit (régime du réel, non modélisé) ; le modèle
+# prolonge le dernier taux comme approximation : 3 095 000 + 15 000 000 * 8 %.
+- name: "CGU prestataires 2015, chiffre d'affaires de 60 000 000 (au-delà du plafond, approximation)"
+  period: 2015
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie_brut: 60000000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 4295000
+
+- name: "CGU prestataires 2021, chiffre d'affaires de 5 000 000 : taux unique de 5 %"
+  period: 2021
+  absolute_error_margin: 1
+  input:
+    revenu_non_salarie_brut: 5000000
+    categorie_cgu: 2
+  output:
+    contribution_globale_unique: 250000
+
+- name: "CGU 2015, revenu nul ou non assujetti : pas de minimum"
+  period: 2015
+  input:
+    revenu_non_salarie_brut: [0, 1000000]
+    categorie_cgu: [2, -1]
+  output:
+    contribution_globale_unique: [0, 0]

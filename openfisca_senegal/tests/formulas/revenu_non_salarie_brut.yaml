@@ -5,7 +5,8 @@
     revenu_non_salarie: 250000
     categorie_cgu: 0
   output:
-    revenu_non_salarie_brut: 250000 / (1 - .01)
+    # Minimum de perception (25 000 F, CGI 2012, art. 141-II) : brut = net + minimum.
+    revenu_non_salarie_brut: 275000
 
 
 - name: "CGU ciment et denrée alimentaires"

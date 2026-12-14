@@ -2,6 +2,7 @@ import numpy as np
 from openfisca_core.model_api import *
 from openfisca_core.taxscales import MarginalRateTaxScale
 
+from openfisca_senegal.cgu import revenu_non_salarie_brut_2013
 from openfisca_senegal.cotisations import bareme_maladie, bareme_retraite_cadres, bareme_retraite_ipres
 from openfisca_senegal.entities import *
 
@@ -44,19 +45,10 @@ class revenu_non_salarie_brut(Variable):
     label = "Revenu non salarie brut"
 
     def formula_2013_01_01(individu, period, parameters):
+        # Inversion du barème marginal et du minimum de perception : voir openfisca_senegal.cgu.
         categorie_cgu = individu("categorie_cgu", period)
         revenu_non_salarie = individu("revenu_non_salarie", period)
-        cgu = parameters(period).prelevements_obligatoires.impots_directs.cgu.taux
-        taux_revendeurs_ciment_et_denrees_alimentaires = cgu.revendeurs_ciment_et_denrees_alimentaires
-        taux_autres_producteurs_et_revendeurs = cgu.autres_producteurs_et_revendeurs
-        taux_prestataires_service = cgu.prestataires_service
-        taux = (
-            (categorie_cgu == 0) * taux_revendeurs_ciment_et_denrees_alimentaires.calc(revenu_non_salarie)
-            + (categorie_cgu == 1) * taux_autres_producteurs_et_revendeurs.calc(revenu_non_salarie)
-            + (categorie_cgu == 2) * taux_prestataires_service.calc(revenu_non_salarie)
-        )
-        # B = N + T = N + taux * B => B = N / (1 - taux)
-        return revenu_non_salarie / (1 - taux)
+        return revenu_non_salarie_brut_2013(categorie_cgu, revenu_non_salarie, parameters, period)
 
     def formula_2007_01_01(individu, period, parameters):
         categorie_cgu = individu("categorie_cgu", period)
