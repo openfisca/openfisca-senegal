@@ -25,7 +25,8 @@ dynamic = ["version"]
 notebook = [
     "matplotlib",
     "notebook",
-    "OpenFisca-Survey-Manager >= 5.0.1",
+    "OpenFisca-Data-Manager >= 7.0.0, < 8",
+    "OpenFisca-Policy >= 7.0.0, < 8",
     "openpyxl",
     "pandas",
     "scipy",
@@ -33,7 +34,8 @@ notebook = [
     "xlwt",
 ]
 survey = [
-    "OpenFisca-Survey-Manager >= 5.0.1",
+    "OpenFisca-Data-Manager >= 7.0.0, < 8",
+    "OpenFisca-Policy >= 7.0.0, < 8",
     "scipy",
 ]
 dev = [
