@@ -2,7 +2,8 @@
 
 Les fichiers préparent l'ESPS 2011 pour être injectée dans openfisca-ceq-afrique-ouest. Pour chaque colonne : l'étape
 qui la calcule, les variables brutes lues (``ESPS.individus`` = ``Individus_echantillon_réduit.dta``,
-``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``, ``ESPS.equipements`` = fichier des équipements), les variables du modèle qu'elle alimente (table de
+``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``, variables nommées ``menage_<variable>`` dans le graphe,
+``menage_P2`` et ``menage_I8`` pour les groupes P2_* et I8_*, ``ESPS.equipements`` = fichier des équipements), les variables du modèle qu'elle alimente (table de
 correspondance ``data_ceq_correspondence`` d'openfisca-ceq-afrique-ouest ; les dépenses passent par les postes
 COICOP), la trace du do-file TaxIneq de départ (racine : dossier ``do`` du projet TaxIneq) et son statut de
 vérification contre les fichiers Stata livrés. Le test de reproduction compare chaque colonne selon ce statut ; un statut faux fait échouer
@@ -69,7 +70,11 @@ def _source(entree):
         "equipements": "ESPS.equipements:equipements",
         "consommation": f"{CONSOMMATION}:consommation",
     }
-    return tables.get(entree, f"ESPS.individus:{entree}")
+    if entree in tables:
+        return tables[entree]
+    if entree.startswith("menage_"):
+        return f"ESPS.menages:{entree}"
+    return f"ESPS.individus:{entree}"
 
 
 def revenu(nom, ligne, motif, statut="verifiee", **autres):

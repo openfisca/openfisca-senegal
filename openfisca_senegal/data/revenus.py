@@ -150,9 +150,9 @@ def corriger_individus(serie, a07b, a08, numpers, corrections):
     return sortie
 
 
-def au_menage(a07b, a08, menages, valeurs):
-    """Valeur du ménage (``valeurs``, alignée sur ``menages``) recopiée à chacun de ses membres."""
-    table = pd.DataFrame({"a07b": menages.a07b, "a08": menages.a08, "_valeur": valeurs})
+def au_menage(a07b, a08, menage_a07b, menage_a08, valeurs):
+    """Valeur du ménage (``valeurs``, alignée sur le fichier ménage) recopiée à chacun de ses membres."""
+    table = pd.DataFrame({"a07b": menage_a07b, "a08": menage_a08, "_valeur": valeurs})
     individus = pd.DataFrame({"a07b": a07b, "a08": a08})
     return pd.Series(individus.merge(table, on=["a07b", "a08"], how="left")._valeur.values, index=a07b.index)
 
@@ -165,8 +165,9 @@ def corriger(serie, ordre_lignes, simple_precision=True):
 
 
 # --- Entrées corrigées et identité ---
-# Entrées brutes (paramètres qu'aucune fonction ne calcule) : variables de l'ESPS, individus (b3, e12, ftr2…) ou
-# tables entières (``menages`` : fichier ménage ; ``consommation`` : produit de :mod:`consommation`).
+# Entrées brutes (paramètres qu'aucune fonction ne calcule) : variables du fichier individus (b3, e12, ftr2…),
+# variables du fichier ménage préfixées ``menage_`` (``menage_P2``, ``menage_I8`` : groupes P2_*, I8_*) et la table
+# ``consommation`` (produit de :mod:`consommation`).
 
 
 @variable
@@ -206,11 +207,11 @@ def pers_id(hh_id, numpers):
 
 
 @variable
-def ordre_lignes(a07b, a08, hh_id, menages, consommation):
+def ordre_lignes(a07b, a08, hh_id, menage_a07b, menage_a08, consommation):
     """Étiquettes des individus dans l'ordre du fichier produit : celui que donnent les fusions du do-file (ménages,
     puis loyer imputé, qui trie par hh_id)."""
     cles = pd.DataFrame({"a07b": a07b, "a08": a08, "hh_id": hh_id, "_ligne": a07b.index})
-    cles = cles.merge(menages[["a07b", "a08"]], on=["a07b", "a08"], how="inner")
+    cles = cles.merge(pd.DataFrame({"a07b": menage_a07b, "a08": menage_a08}), on=["a07b", "a08"], how="inner")
     loyer = consommation.loc[consommation.prod_id == PRODUIT_LOYER_IMPUTE, ["hh_id"]]
     cles = cles.merge(loyer, on="hh_id", how="outer")
     if cles._ligne.isna().any():
@@ -686,20 +687,20 @@ def cov_m_taille(a07b, a08):
 
 
 @variable
-def cov_m_urbain_rural(a07b, a08, menages):
-    return au_menage(a07b, a08, menages, menages.milieu)
+def cov_m_urbain_rural(a07b, a08, menage_a07b, menage_a08, menage_milieu):
+    return au_menage(a07b, a08, menage_a07b, menage_a08, menage_milieu)
 
 
 @variable
-def transferts_sociaux(a07b, a08, menages):
+def transferts_sociaux(a07b, a08, menage_a07b, menage_a08, menage_P2):  # noqa: N803 (nom du groupe de l'enquête)
     """P2_1..P2_8 : montants reçus des programmes sociaux (nutrition, emploi des jeunes, bourses…)."""
-    return au_menage(a07b, a08, menages, rowtotal(*[menages[c] for c in menages.columns if c.startswith("P2_")]))
+    return au_menage(a07b, a08, menage_a07b, menage_a08, rowtotal(*[menage_P2[c] for c in menage_P2.columns]))
 
 
 @variable
-def autoconsommation(a07b, a08, menages):
+def autoconsommation(a07b, a08, menage_a07b, menage_a08, menage_I8):  # noqa: N803 (nom du groupe de l'enquête)
     """I8_1..I8_3 : valeur des produits agricoles, d'élevage et de pêche autoconsommés."""
-    return au_menage(a07b, a08, menages, rowtotal(*[menages[c] for c in menages.columns if c.startswith("I8_")]))
+    return au_menage(a07b, a08, menage_a07b, menage_a08, rowtotal(*[menage_I8[c] for c in menage_I8.columns]))
 
 
 @variable
@@ -856,13 +857,18 @@ COLONNES = [
 ]
 
 GRAPHE = Graphe(sys.modules[__name__])
+GROUPES_MENAGE = ("P2", "I8")  # groupes de colonnes du fichier ménage lus en bloc (entrées menage_P2, menage_I8)
 
 
 def entrees(enquete, consommation):
-    """Entrées du graphe : variables du fichier individus, fichier ménage (``menages``), ``consommation``."""
+    """Entrées du graphe : variables du fichier individus ; variables du fichier ménage préfixées ``menage_``
+    (``menage_P2``, ``menage_I8`` : tables des colonnes P2_*, I8_*, dans l'ordre du fichier) ; ``consommation``."""
     individus = pd.read_stata(enquete / FICHIER_INDIVIDUS, convert_categoricals=False)
     donnees = dict(individus.items())
-    donnees["menages"] = pd.read_stata(enquete / FICHIER_MENAGES, convert_categoricals=False)
+    menages = pd.read_stata(enquete / FICHIER_MENAGES, convert_categoricals=False)
+    donnees.update({f"menage_{c}": menages[c] for c in ("a07b", "a08", "milieu")})
+    for groupe in GROUPES_MENAGE:
+        donnees[f"menage_{groupe}"] = menages[[c for c in menages.columns if c.startswith(f"{groupe}_")]]
     donnees["consommation"] = consommation
     return donnees
 
