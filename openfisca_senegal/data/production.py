@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from openfisca_senegal.data.consommation import GRAPHE as GRAPHE_CONSOMMATION
 from openfisca_senegal.data.consommation import construire_consommation
 from openfisca_senegal.data.esps_2011 import FICHIER_EQUIPEMENTS, FICHIER_INDIVIDUS, FICHIER_MENAGES
 from openfisca_senegal.data.lignage_esps_2011 import CONSOMMATION, LIGNAGE, REVENUS
@@ -103,18 +104,21 @@ def main(argv=None):
     p = sous.add_parser("graphe", help="Graphe des variables des revenus (Mermaid), réduit transitivement")
     p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
     p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
+    p.add_argument("--consommation", action="store_true", help="Graphe des tables de la consommation")
     p = sous.add_parser("fiche", help="Fiche d'une variable des revenus (étape, dépendances, entrées brutes)")
     p.add_argument("variable")
+    p.add_argument("--consommation", action="store_true", help="Table du graphe de la consommation")
     p = sous.add_parser("expliquer", help="Valeurs de la tranche d'une variable des revenus pour un individu")
     p.add_argument("variable")
     p.add_argument("pers_id")
     p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'ESPS 2011")
     args = parser.parse_args(argv)
     if args.commande == "graphe":
-        print(GRAPHE.mermaid(args.cibles or None, compact=not args.complet), end="")
+        graphe = GRAPHE_CONSOMMATION if args.consommation else GRAPHE
+        print(graphe.mermaid(args.cibles or None, compact=not args.complet), end="")
         return
     if args.commande == "fiche":
-        print(GRAPHE.fiche(args.variable))
+        print((GRAPHE_CONSOMMATION if args.consommation else GRAPHE).fiche(args.variable))
         return
     if args.commande == "expliquer":
         valeurs = calculer(args.enquete, construire_consommation(args.enquete), [args.variable, "pers_id"])

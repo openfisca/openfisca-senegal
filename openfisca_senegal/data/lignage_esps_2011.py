@@ -2,7 +2,7 @@
 
 Les fichiers préparent l'ESPS 2011 pour être injectée dans openfisca-ceq-afrique-ouest. Pour chaque colonne : l'étape
 qui la calcule, les variables brutes lues (``ESPS.individus`` = ``Individus_echantillon_réduit.dta``,
-``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``), les variables du modèle qu'elle alimente (table de
+``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``, ``ESPS.equipements`` = fichier des équipements), les variables du modèle qu'elle alimente (table de
 correspondance ``data_ceq_correspondence`` d'openfisca-ceq-afrique-ouest ; les dépenses passent par les postes
 COICOP), la trace du do-file TaxIneq de départ (racine : dossier ``do`` du projet TaxIneq) et son statut de
 vérification contre les fichiers Stata livrés. Le test de reproduction compare chaque colonne selon ce statut ; un statut faux fait échouer
@@ -13,6 +13,7 @@ Les montants de revenus et ``cov_m_conso`` passent ensuite par la correction des
 """
 
 from openfisca_senegal.data._lignage import Colonne, Lignage
+from openfisca_senegal.data.consommation import GRAPHE as GRAPHE_CONSOMMATION
 from openfisca_senegal.data.revenus import GRAPHE
 
 REVENUS = "TaxeIneq_inc_harm_SEN.dta"
@@ -63,7 +64,11 @@ def _cibles(nom):
 
 def _source(entree):
     """Nom d'entrée du graphe des revenus -> ``SOURCE:variable``."""
-    tables = {"menages": "ESPS.menages:menages", "consommation": f"{CONSOMMATION}:consommation"}
+    tables = {
+        "menages": "ESPS.menages:menages",
+        "equipements": "ESPS.equipements:equipements",
+        "consommation": f"{CONSOMMATION}:consommation",
+    }
     return tables.get(entree, f"ESPS.individus:{entree}")
 
 
@@ -83,9 +88,19 @@ def revenu(nom, ligne, motif, statut="verifiee", **autres):
     )
 
 
-def consommation(nom, etape, ligne, motif, entrees=(), statut="verifiee", **autres):
+def consommation(nom, ligne, motif, statut="verifiee", **autres):
+    """Colonne de la consommation (table ménage × produit) : son étape est le nœud final ``consommation`` du graphe de
+    la consommation, ses entrées brutes la tranche amont de ce nœud (dérivées du code). Le détail par table
+    intermédiaire : ``python -m openfisca_senegal.data fiche --consommation <table>``."""
     return Colonne(
-        CONSOMMATION, nom, f"{C}:{etape}", statut, reference=f"{CONS}:{ligne}", motif=motif, entrees=entrees, **autres
+        CONSOMMATION,
+        nom,
+        f"{C}:consommation",
+        statut,
+        reference=f"{CONS}:{ligne}",
+        motif=motif,
+        entrees=tuple(_source(e) for e in GRAPHE_CONSOMMATION.entrees_de("consommation")),
+        **autres,
     )
 
 
@@ -166,18 +181,17 @@ LIGNAGE = Lignage(
             note="loyer imputé : produit 143 du fichier de consommation, réparti par tête",
         ),
         # --- consommation ---
-        consommation("hh_id", "depenses_brutes", 90, 'gen hh_id=string(a07b)+"0"+string(a08)'),
-        consommation("prod_id", "depenses_brutes", 88, "gen prod_id=indice+equipement*1000"),
+        consommation("hh_id", 90, 'gen hh_id=string(a07b)+"0"+string(a08)'),
+        consommation("prod_id", 88, "gen prod_id=indice+equipement*1000"),
         consommation(
             "depense",
-            "depenses_brutes",
             85,
             "gen depense=depprod_ if equipement==0",
             statut="arrondi",
             tolerance=ARRONDI,
             note="409 lignes sur 281 395 au bruit de la simple précision (<= 0,0625 FCFA)",
         ),
-        consommation("label", "construire_consommation", 94, "keepusing(label)"),
-        consommation("durable", "construire_consommation", 690, 'gen durable = post == "Equipement"'),
+        consommation("label", 94, "keepusing(label)"),
+        consommation("durable", 690, 'gen durable = post == "Equipement"'),
     ]
 )

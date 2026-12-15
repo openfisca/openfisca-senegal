@@ -56,3 +56,17 @@ def test_graphe_des_revenus():
     assert set(COLONNES) <= set(GRAPHE.noeuds)
     assert set(GRAPHE.noeuds) - GRAPHE.amont(COLONNES + ["ordre_lignes"]) == set()
     assert set(LIGNAGE.fichier("TaxeIneq_inc_harm_SEN.dta")) == set(COLONNES)
+
+
+def test_graphe_de_la_consommation():
+    """Toute table calculée sert la consommation, qui est l'entrée du même nom du graphe des revenus ; chaque colonne
+    du fichier de consommation a pour étape ce nœud."""
+    from openfisca_senegal.data import revenus
+    from openfisca_senegal.data.consommation import GRAPHE
+
+    assert set(GRAPHE.noeuds) - GRAPHE.amont(["consommation"]) == set()
+    assert "consommation" in revenus.GRAPHE.entrees()
+    assert set(GRAPHE.entrees()) == {"menages", "equipements", "a07b", "a08", "ftv2"}
+    assert {c.etape for c in LIGNAGE.colonnes if c.fichier == "TaxeIneq_prdt_SEN.dta"} == {
+        "openfisca_senegal.data.consommation:consommation"
+    }

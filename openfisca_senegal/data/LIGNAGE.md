@@ -51,8 +51,8 @@ verifiee : 4, arrondi : 1.
 
 | colonne | statut | entrées | étape | cibles | script de départ | précision |
 |---|---|---|---|---|---|---|
-| `hh_id` | verifiee |  | `openfisca_senegal.data.consommation:depenses_brutes` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:90 |  |
-| `prod_id` | verifiee |  | `openfisca_senegal.data.consommation:depenses_brutes` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:88 |  |
-| `depense` | arrondi |  | `openfisca_senegal.data.consommation:depenses_brutes` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:85 | tolérance relative 2e-07; 409 lignes sur 281 395 au bruit de la simple précision (<= 0,0625 FCFA) |
-| `label` | verifiee |  | `openfisca_senegal.data.consommation:construire_consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:94 |  |
-| `durable` | verifiee |  | `openfisca_senegal.data.consommation:construire_consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:690 |  |
+| `hh_id` | verifiee | ESPS.menages:menages, ESPS.equipements:equipements, ESPS.individus:a07b, ESPS.individus:a08, ESPS.individus:ftv2 | `openfisca_senegal.data.consommation:consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:90 |  |
+| `prod_id` | verifiee | ESPS.menages:menages, ESPS.equipements:equipements, ESPS.individus:a07b, ESPS.individus:a08, ESPS.individus:ftv2 | `openfisca_senegal.data.consommation:consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:88 |  |
+| `depense` | arrondi | ESPS.menages:menages, ESPS.equipements:equipements, ESPS.individus:a07b, ESPS.individus:a08, ESPS.individus:ftv2 | `openfisca_senegal.data.consommation:consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:85 | tolérance relative 2e-07; 409 lignes sur 281 395 au bruit de la simple précision (<= 0,0625 FCFA) |
+| `label` | verifiee | ESPS.menages:menages, ESPS.equipements:equipements, ESPS.individus:a07b, ESPS.individus:a08, ESPS.individus:ftv2 | `openfisca_senegal.data.consommation:consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:94 |  |
+| `durable` | verifiee | ESPS.menages:menages, ESPS.equipements:equipements, ESPS.individus:a07b, ESPS.individus:a08, ESPS.individus:ftv2 | `openfisca_senegal.data.consommation:consommation` | (non lue) | 03-prepare-data-sen/3a-gen-cons-data.do:690 |  |
