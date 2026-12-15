@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.20.1
+
+Lignage par colonne des fichiers TaxIneq de l'ESPS 2011 (aucun changement du modèle ni des données produites).
+
+- `openfisca_senegal/data/lignage_esps_2011.py` : pour chacune des 41 colonnes produites (36 revenus, 5
+  consommation), l'étape qui la calcule, les variables brutes lues, la ligne du do-file TaxIneq répliquée (avec un
+  motif vérifié à cette ligne) et le statut de vérification : 34 + 4 strictement égales à l'oracle, 3 au bruit
+  d'arrondi déclaré (`cov_m_conso`, `cov_m_conso_inclu_equipement`, `depense`).
+- Le test de reproduction compare chaque colonne selon son statut déclaré ; un test vérifie qu'une colonne
+  « arrondi » s'écarte réellement de l'oracle. La production refuse une colonne non déclarée et écrit `lignage.json`.
+- `python -m openfisca_senegal.data lignage [--format md|json]` ; rendu versionné `openfisca_senegal/data/LIGNAGE.md`.
+- `openfisca_senegal/data/_lignage.py` : copie du module générique `socle.lignage` (socle-socio-fiscal), sans
+  dépendance hors bibliothèque standard ; conformité vérifiée par `socle-lignage copie` (test sauté sans le socle).
+
 ## 0.20.0
 
 Préparation des données d'enquête en Python ; retrait des anciens modules d'enquête (aucun changement du modèle).

@@ -3,8 +3,11 @@
 Usage : ``python -m openfisca_senegal.data produire --enquete <dossier DONNEES de l'ESPS 2011> --sortie <dossier>``
 
 Écrit ``TaxeIneq_prdt_SEN.dta`` (consommation) et ``TaxeIneq_inc_harm_SEN.dta`` (revenus), avec les étiquettes de
-valeurs, et une fiche ``fiche.json`` (empreintes des entrées et des sorties, version du paquet). Le dossier de sortie
-ne doit pas exister : une production ne réécrit jamais une autre.
+valeurs, une fiche ``fiche.json`` (empreintes des entrées et des sorties, version du paquet) et le lignage des
+colonnes ``lignage.json`` (étape, variables brutes, ligne du do-file, statut de vérification : voir
+:mod:`.lignage_esps_2011`). Le dossier de sortie ne doit pas exister : une production ne réécrit jamais une autre.
+
+``python -m openfisca_senegal.data lignage [--format md|json]`` affiche le lignage.
 """
 
 import argparse
@@ -17,6 +20,7 @@ import pandas as pd
 
 from openfisca_senegal.data.consommation import construire_consommation
 from openfisca_senegal.data.esps_2011 import FICHIER_EQUIPEMENTS, FICHIER_INDIVIDUS, FICHIER_MENAGES
+from openfisca_senegal.data.lignage_esps_2011 import CONSOMMATION, LIGNAGE, REVENUS
 from openfisca_senegal.data.revenus import ETIQUETTES, construire_revenus
 
 FICHIER_CONSOMMATION = "TaxeIneq_prdt_SEN.dta"
@@ -67,13 +71,17 @@ def produire(enquete, sortie):
 
     enquete = Path(enquete)
     consommation, revenus = construire(enquete)
+    orphelines = LIGNAGE.orphelines(CONSOMMATION, consommation.columns) + LIGNAGE.orphelines(REVENUS, revenus.columns)
+    if orphelines:
+        raise ValueError("Lignage incomplet :\n  " + "\n  ".join(orphelines))
     ecrire(consommation, revenus, enquete, sortie)
     sortie = Path(sortie)
+    (sortie / "lignage.json").write_text(LIGNAGE.json())
     fiche = {
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
         "openfisca_senegal": __version__,
         "entrees": {f: empreinte(enquete / f) for f in (FICHIER_INDIVIDUS, FICHIER_MENAGES, FICHIER_EQUIPEMENTS)},
-        "sorties": {f: empreinte(sortie / f) for f in (FICHIER_CONSOMMATION, FICHIER_REVENUS)},
+        "sorties": {f: empreinte(sortie / f) for f in (FICHIER_CONSOMMATION, FICHIER_REVENUS, "lignage.json")},
         "effectifs": {
             "consommation_lignes": len(consommation),
             "menages": int(revenus.hh_id.nunique()),
@@ -90,7 +98,15 @@ def main(argv=None):
     p = sous.add_parser("produire", help="Produit la consommation et les revenus harmonisés de l'ESPS 2011")
     p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'ESPS 2011")
     p.add_argument("--sortie", required=True, type=Path, help="Dossier à créer")
+    p = sous.add_parser("lignage", help="Affiche le lignage des colonnes produites")
+    p.add_argument("--format", choices=["md", "json"], default="md")
     args = parser.parse_args(argv)
+    if args.commande == "lignage":
+        print(
+            LIGNAGE.markdown("Lignage des fichiers TaxIneq de l'ESPS 2011") if args.format == "md" else LIGNAGE.json(),
+            end="",
+        )
+        return
     fiche = produire(args.enquete, args.sortie)
     print(json.dumps(fiche["effectifs"], ensure_ascii=False))
 
