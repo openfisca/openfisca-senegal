@@ -1,26 +1,34 @@
 # Copie de socle-socio-fiscal/src/socle/lignage.py : ne pas modifier ici.
-"""Lignage par colonne des fichiers produits par une préparation de données (réplique d'un script Stata, etc.).
+"""Lignage par colonne des données externes préparées pour être injectées dans un modèle de microsimulation.
 
-Chaque colonne d'un fichier produit est déclarée une fois (:class:`Colonne`) : l'étape du code qui la calcule, les
-variables brutes qu'elle lit, la ligne du script d'origine qu'elle réplique (avec un motif de texte attendu à cette
-ligne, pour que la référence ne dérive pas en silence) et son STATUT de vérification contre l'oracle :
+Une préparation lit des données externes (enquête, fichier administratif…), les transforme et produit des fichiers
+dont les colonnes alimentent des variables d'un modèle. Chaque colonne produite est déclarée une fois
+(:class:`Colonne`) :
+
+- d'où elle vient : l'étape du code qui la calcule et les variables brutes qu'elle lit (``entrees``) ;
+- où elle va : les variables du modèle qu'elle alimente (``cibles``, vide si aucun modèle ne la lit) ;
+- facultativement, la trace d'un script de départ que la préparation reprend (``reference`` = ``script:ligne``,
+  ex. un do-file Stata, avec un ``motif`` de texte attendu à cette ligne pour que la trace ne dérive pas en silence) ;
+- son STATUT de vérification contre une sortie de référence (« oracle » : fichier livré par le script de départ,
+  agrégat publié…) :
 
 - ``verifiee`` : strictement égale à l'oracle ;
 - ``arrondi`` : égale à l'oracle à ``tolerance`` relative près (bruit de la simple précision, ordre de sommation) ;
 - ``conditionnelle`` : égale (strictement, ou à ``tolerance`` près) CONDITIONNELLEMENT à des valeurs reprises de
   l'oracle dans le test (``condition`` dit lesquelles) ;
-- ``non_verifiee`` : portée du script sans comparaison possible (``note`` dit pourquoi).
+- ``non_verifiee`` : pas de comparaison possible (pas d'oracle, ou donnée manquante : ``note`` dit pourquoi).
 
 Le lignage sert à la fois de documentation (:meth:`Lignage.markdown`, :meth:`Lignage.json`) et de contrat de test :
 :meth:`Lignage.comparer` compare un fichier produit à l'oracle colonne par colonne selon le statut déclaré, et les
-contrôles (:meth:`Lignage.orphelines`, :meth:`Lignage.verifier_etapes`, :meth:`Lignage.verifier_sources`) rendent la
-liste des incohérences (vide si tout va bien).
+contrôles (:meth:`Lignage.orphelines`, :meth:`Lignage.verifier_etapes`, :meth:`Lignage.verifier_references`,
+:meth:`Lignage.verifier_cibles`) rendent la liste des incohérences (vide si tout va bien).
 
 Le module n'utilise que la bibliothèque standard (pandas seulement dans :meth:`Lignage.comparer`, importé à
 l'appel) : un paquet qui ne dépend pas du socle peut en garder une copie (:func:`verifier_copie`).
 
 Inspiré du lignage d'openfisca-france-entreprises-data (décorateur ``hypothese``, graphe ``lignage.py``), en plus
-léger : déclaration en données plutôt que par décorateur, statut de vérification et ligne du script source en plus.
+léger : déclaration en données plutôt que par décorateur ; en plus, statut de vérification, cibles dans le modèle et
+trace facultative d'un script de départ.
 """
 
 from __future__ import annotations
@@ -37,7 +45,7 @@ STATUTS = {
     "verifiee": "strictement égale à l'oracle",
     "arrondi": "égale à l'oracle au bruit d'arrondi près",
     "conditionnelle": "égale à l'oracle conditionnellement à des valeurs reprises de l'oracle",
-    "non_verifiee": "portée du script source sans comparaison possible",
+    "non_verifiee": "sans comparaison possible",
 }
 
 ENTETE_COPIE = "# Copie de socle-socio-fiscal/src/socle/lignage.py : ne pas modifier ici."
@@ -48,17 +56,19 @@ class Colonne:
     """Une colonne d'un fichier produit.
 
     ``etape`` : ``"module:fonction"`` qui la calcule. ``entrees`` : variables brutes lues, ``"SOURCE:variable"``
-    (``SOURCE`` libre, ex. ``"ESPS.individus"``), ou colonnes produites ailleurs (sans ``:``). ``source`` :
-    ``"chemin/du/script.do:ligne"`` relatif à la racine des scripts ; ``motif`` : texte présent à cette ligne.
+    (``SOURCE`` libre, ex. ``"ESPS.individus"``), ou colonnes produites ailleurs (sans ``:``). ``cibles`` : variables
+    du modèle alimentées, ``"modele:variable"``. ``reference`` (facultative) : ``"chemin/du/script.do:ligne"`` du
+    script de départ, relatif à sa racine ; ``motif`` : texte présent à cette ligne.
     """
 
     fichier: str
     nom: str
     etape: str
     statut: str
-    source: str = ""
+    reference: str = ""
     motif: str = ""
     entrees: tuple[str, ...] = ()
+    cibles: tuple[str, ...] = ()
     tolerance: float | None = None
     condition: str = ""
     note: str = ""
@@ -72,8 +82,8 @@ class Colonne:
             raise ValueError(f"{self.nom} : statut « conditionnelle » sans condition")
         if self.statut == "non_verifiee" and not self.note:
             raise ValueError(f"{self.nom} : statut « non_verifiee » sans note")
-        if bool(self.source) != bool(self.motif):
-            raise ValueError(f"{self.nom} : source et motif vont ensemble")
+        if bool(self.reference) != bool(self.motif):
+            raise ValueError(f"{self.nom} : reference et motif vont ensemble")
 
 
 @dataclass
@@ -121,13 +131,13 @@ class Lignage:
                         problemes.append(f"{c.nom} : {variable} absente du code de {c.etape}")
         return problemes
 
-    def verifier_sources(self, racine):
-        """Chaque référence ``script:ligne`` existe et sa ligne contient le motif déclaré."""
+    def verifier_references(self, racine):
+        """Chaque trace ``script:ligne`` existe et sa ligne contient le motif déclaré."""
         problemes = []
         for c in self.colonnes:
-            if not c.source:
+            if not c.reference:
                 continue
-            chemin, _, ligne = c.source.rpartition(":")
+            chemin, _, ligne = c.reference.rpartition(":")
             fichier = Path(racine) / chemin
             if not fichier.is_file():
                 problemes.append(f"{c.nom} : script absent {fichier}")
@@ -136,7 +146,26 @@ class Lignage:
             numero = int(ligne)
             if not (1 <= numero <= len(lignes)) or c.motif not in lignes[numero - 1]:
                 trouvees = [i + 1 for i, texte in enumerate(lignes) if c.motif in texte]
-                problemes.append(f"{c.nom} : motif {c.motif!r} absent de {c.source} (présent lignes {trouvees[:5]})")
+                problemes.append(f"{c.nom} : motif {c.motif!r} absent de {c.reference} (présent lignes {trouvees[:5]})")
+        return problemes
+
+    def verifier_cibles(self, modele, correspondance):
+        """Compare les cibles déclarées pour ``modele`` à la correspondance du modèle ``{colonne: variable}`` (toutes
+        fichiers confondus) : variables différentes, colonnes lues par le modèle sans cible déclarée, et l'inverse."""
+        declarees = {}
+        for c in self.colonnes:
+            for cible in c.cibles:
+                m, _, variable = cible.partition(":")
+                if m == modele:
+                    declarees.setdefault(c.nom, set()).add(variable)
+        problemes = []
+        for colonne in sorted(set(declarees) | set(correspondance)):
+            attendue = correspondance.get(colonne)
+            declaree = declarees.get(colonne, set())
+            if attendue is None:
+                problemes.append(f"{colonne} : cible déclarée {sorted(declaree)} absente de la correspondance")
+            elif {attendue} != declaree:
+                problemes.append(f"{colonne} : cible déclarée {sorted(declaree)}, correspondance {attendue}")
         return problemes
 
     # --- comparaison à l'oracle ---
@@ -207,8 +236,8 @@ class Lignage:
                 "",
                 ", ".join(f"{s} : {n}" for s, n in compte.items() if n) + ".",
                 "",
-                "| colonne | statut | script source | étape | entrées | précision |",
-                "|---|---|---|---|---|---|",
+                "| colonne | statut | entrées | étape | cibles | script de départ | précision |",
+                "|---|---|---|---|---|---|---|",
             ]
             for c in colonnes:
                 precision = "; ".join(
@@ -221,7 +250,8 @@ class Lignage:
                     if p
                 )
                 lignes.append(
-                    f"| `{c.nom}` | {c.statut} | {c.source} | `{c.etape}` | {', '.join(c.entrees)} | {precision} |"
+                    f"| `{c.nom}` | {c.statut} | {', '.join(c.entrees)} | `{c.etape}` | "
+                    f"{', '.join(c.cibles) or '(non lue)'} | {c.reference} | {precision} |"
                 )
             lignes.append("")
         return "\n".join(lignes)

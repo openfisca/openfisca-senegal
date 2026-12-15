@@ -1,9 +1,11 @@
 """Lignage des fichiers TaxIneq produits à partir de l'ESPS 2011 : une déclaration par colonne.
 
-Pour chaque colonne : l'étape qui la calcule, les variables brutes lues (``ESPS.individus`` =
-``Individus_echantillon_réduit.dta``, ``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``), la ligne du
-do-file TaxIneq qu'elle réplique (racine : dossier ``do`` du projet TaxIneq) et son statut de vérification contre les
-fichiers Stata livrés. Le test de reproduction compare chaque colonne selon ce statut ; un statut faux fait échouer
+Les fichiers préparent l'ESPS 2011 pour être injectée dans openfisca-ceq-afrique-ouest. Pour chaque colonne : l'étape
+qui la calcule, les variables brutes lues (``ESPS.individus`` = ``Individus_echantillon_réduit.dta``,
+``ESPS.menages`` = ``Ménage_Complet_echantillon_réduit.dta``), les variables du modèle qu'elle alimente (table de
+correspondance ``data_ceq_correspondence`` d'openfisca-ceq-afrique-ouest ; les dépenses passent par les postes
+COICOP), la trace du do-file TaxIneq de départ (racine : dossier ``do`` du projet TaxIneq) et son statut de
+vérification contre les fichiers Stata livrés. Le test de reproduction compare chaque colonne selon ce statut ; un statut faux fait échouer
 le test. Rendu : ``python -m openfisca_senegal.data lignage``.
 
 Les montants de revenus et ``cov_m_conso`` passent ensuite par la correction des valeurs aberrantes
@@ -29,15 +31,60 @@ def _menages(*variables):
     return tuple(f"ESPS.menages:{v}" for v in variables)
 
 
+MODELE = "openfisca-ceq-afrique-ouest"
+VARIABLES_DU_MODELE = {
+    "hh_id": "household_id",
+    "pers_id": "person_id",
+    "pond_i": "person_weight",
+    "cov_i_lien_cm": "household_role_index",
+    "rev_i_autoconsommation": "autoconsumption",
+    "rev_i_autres": "other_income",
+    "rev_i_autres_transferts": "gifts_sales_durables",
+    "rev_i_loyers_imputes": "imputed_rent",
+    "rev_i_transferts_publics": "direct_transfers",
+    "rev_i_agricoles": "revenu_agricole",
+    "rev_i_autres_revenus_capital": "autres_revenus_du_capital",
+    "rev_i_independants_Ntaxe": "revenu_informel_non_salarie",
+    "rev_i_independants_taxe": "revenu_non_salarie",
+    "rev_i_locatifs": "revenu_locatif",
+    "rev_i_pensions": "pension_retraite",
+    "rev_i_salaires_formels": "salaire",
+    "rev_i_salaires_informels": "revenu_informel_salarie",
+    "cov_i_categorie_CGU": "categorie_cgu",
+    "cov_i_cadre": "cadre",
+    "cov_i_classe_frequente": "eleve_enseignement_niveau",
+    "cov_i_secteur_formel_informel": "secteur_formel",
+    "cov_i_secteur_activite": "secteur_activite",
+    "cov_i_secteur_calage": "secteur_calage",
+    "cov_i_secteur_publique_prive": "secteur_public",
+    "cov_i_statut_matrimonial": "statut_marital",
+    "cov_i_type_ecole": "eleve_enseignement_public",
+    "cov_m_urbain_rural": "urbain",
+}
+"""Colonne des revenus harmonisés -> variable d'openfisca-ceq-afrique-ouest (``data_ceq_correspondence``)."""
+
+
+def _cibles(nom):
+    return (f"{MODELE}:{VARIABLES_DU_MODELE[nom]}",) if nom in VARIABLES_DU_MODELE else ()
+
+
 def revenu(nom, etape, ligne, motif, entrees=(), statut="verifiee", **autres):
     return Colonne(
-        REVENUS, nom, f"{R}:{etape}", statut, source=f"{INC}:{ligne}", motif=motif, entrees=entrees, **autres
+        REVENUS,
+        nom,
+        f"{R}:{etape}",
+        statut,
+        reference=f"{INC}:{ligne}",
+        motif=motif,
+        entrees=entrees,
+        cibles=_cibles(nom),
+        **autres,
     )
 
 
 def consommation(nom, etape, ligne, motif, entrees=(), statut="verifiee", **autres):
     return Colonne(
-        CONSOMMATION, nom, f"{C}:{etape}", statut, source=f"{CONS}:{ligne}", motif=motif, entrees=entrees, **autres
+        CONSOMMATION, nom, f"{C}:{etape}", statut, reference=f"{CONS}:{ligne}", motif=motif, entrees=entrees, **autres
     )
 
 

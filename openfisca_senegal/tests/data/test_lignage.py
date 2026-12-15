@@ -26,9 +26,24 @@ def test_documentation_a_jour():
 
 @pytest.mark.skipif(not os.environ.get("OPENFISCA_SENEGAL_TAXINEQ_DO"), reason="do-files TaxIneq absents")
 def test_lignes_des_do_files():
-    assert LIGNAGE.verifier_sources(os.environ["OPENFISCA_SENEGAL_TAXINEQ_DO"]) == []
+    assert LIGNAGE.verifier_references(os.environ["OPENFISCA_SENEGAL_TAXINEQ_DO"]) == []
 
 
 def test_copie_conforme_du_socle():
     lignage = pytest.importorskip("socle.lignage")
     assert lignage.verifier_copie(DOSSIER_DATA / "_lignage.py")
+
+
+def test_cibles_conformes_a_la_correspondance_du_modele():
+    correspondance = pytest.importorskip("openfisca_ceq_afrique_ouest.data_ceq_correspondence")
+    attendu = {
+        **correspondance.model_by_data_id_variable,
+        **correspondance.model_by_data_role_index_variable,
+        **correspondance.ceq_input_by_harmonized_variable,
+        **correspondance.ceq_intermediate_by_harmonized_variable,
+        **correspondance.non_ceq_input_by_harmonized_variable,
+        **correspondance.other_model_by_harmonized_person_variable,
+    }
+    attendu.update({colonne: variable for variable, colonne in correspondance.data_by_model_weight_variable.items()})
+    attendu = {c: v for c, v in attendu.items() if c in LIGNAGE.fichier("TaxeIneq_inc_harm_SEN.dta")}
+    assert LIGNAGE.verifier_cibles("openfisca-ceq-afrique-ouest", attendu) == []
