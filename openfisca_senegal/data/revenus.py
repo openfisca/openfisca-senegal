@@ -7,6 +7,11 @@ Réplique de ``03-prepare-data-sen/3b-gen-inc-data.do`` (projet TaxIneq, AFD, 20
 Les blocs commentés du do-file (détail des transferts versés, suppression des transferts intra-ménage, graphiques)
 et les variables calculées mais non gardées (nombre d'enfants à charge, revenus BNC…) ne sont pas repris : ils n'ont
 pas d'effet sur le fichier produit. Codes d'enquête : :mod:`openfisca_senegal.data.esps_2011`.
+
+Chaque variable, intermédiaire ou produite, est une fonction marquée ``@variable`` dont les paramètres nomment les
+variables qu'elle lit ; le graphe (``GRAPHE``) en est dérivé et sert à calculer, relire et déboguer :
+``python -m openfisca_senegal.data graphe|fiche|expliquer``. L'ordre des lignes du fichier produit (``ordre_lignes``,
+fixé par les fusions du do-file) est explicite : la correction des valeurs aberrantes en dépend au dernier bit près.
 """
 
 import sys

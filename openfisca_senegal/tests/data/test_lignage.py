@@ -47,3 +47,12 @@ def test_cibles_conformes_a_la_correspondance_du_modele():
     attendu.update({colonne: variable for variable, colonne in correspondance.data_by_model_weight_variable.items()})
     attendu = {c: v for c, v in attendu.items() if c in LIGNAGE.fichier("TaxeIneq_inc_harm_SEN.dta")}
     assert LIGNAGE.verifier_cibles("openfisca-ceq-afrique-ouest", attendu) == []
+
+
+def test_graphe_des_revenus():
+    """Chaque colonne produite est une variable du graphe, et toute variable calculée sert une colonne produite."""
+    from openfisca_senegal.data.revenus import COLONNES, GRAPHE
+
+    assert set(COLONNES) <= set(GRAPHE.noeuds)
+    assert set(GRAPHE.noeuds) - GRAPHE.amont(COLONNES + ["ordre_lignes"]) == set()
+    assert set(LIGNAGE.fichier("TaxeIneq_inc_harm_SEN.dta")) == set(COLONNES)

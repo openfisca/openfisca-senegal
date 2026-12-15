@@ -435,9 +435,13 @@ class Graphe:
         return [(d, n.nom) for n in self.noeuds.values() if garder is None or n.nom in garder for d in n.dependances]
 
     def reduction_transitive(self, cibles=None):
-        """Arêtes sans celles qu'un autre chemin implique (``a -> c`` retirée si ``a -> b -> c``) : vue compacte."""
+        """Arêtes sans celles qu'un autre chemin implique (``a -> c`` retirée si ``a -> b -> c``) : vue compacte. Les
+        lectures d'une entrée sont toutes gardées (ce qu'une fonction lit dans les données brutes ne se cache pas)."""
         garder = []
         for d, nom in self.aretes(cibles):
+            if d not in self.noeuds:
+                garder.append((d, nom))
+                continue
             autres = [e for e in self.noeuds[nom].dependances if e != d]
             if not any(d in self.amont([e]) for e in autres):
                 garder.append((d, nom))
@@ -464,6 +468,26 @@ class Graphe:
             f"  lue par : {', '.join(self.dependants(nom)) or '-'}\n"
             f"  entrées brutes : {', '.join(brutes) or '-'}"
         )
+
+    def expliquer(self, valeurs, nom, ligne):
+        """Provenance de ``nom`` pour une ligne : chaque variable de sa tranche (entrées puis calculées, dans l'ordre
+        de calcul) avec sa valeur à l'étiquette ``ligne``. ``valeurs`` : cache rendu par :meth:`calculer`. Les
+        valeurs non indexées par ligne (tables entières, scalaires) sont signalées sans être affichées."""
+        tranche = self.amont([nom])
+        noms = [e for e in self.entrees() if e in tranche] + self.ordre([nom])
+        rang = self.couches()
+        lignes = []
+        for n in noms:
+            valeur = valeurs.get(n, "(non calculée)")
+            index = getattr(valeur, "index", None)
+            if index is not None and getattr(valeur, "ndim", 2) == 1 and ligne in index:
+                valeur = valeur[ligne]
+                valeur = valeur.item() if hasattr(valeur, "item") else valeur  # scalaire numpy
+            elif index is not None:
+                valeur = f"(table {type(valeur).__name__})"
+            sorte = "entrée" if n not in self.noeuds else f"<- {', '.join(self.noeuds[n].dependances)}"
+            lignes.append(f"{'  ' * rang[n]}{n} = {valeur!r}  [{sorte}]")
+        return "\n".join(lignes)
 
     def premieres_divergences(self, valeurs, oracle, egal):
         """Variables qui diffèrent de l'``oracle`` alors qu'aucune variable comparée de leur amont ne diffère : c'est

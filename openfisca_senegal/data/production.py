@@ -21,7 +21,7 @@ import pandas as pd
 from openfisca_senegal.data.consommation import construire_consommation
 from openfisca_senegal.data.esps_2011 import FICHIER_EQUIPEMENTS, FICHIER_INDIVIDUS, FICHIER_MENAGES
 from openfisca_senegal.data.lignage_esps_2011 import CONSOMMATION, LIGNAGE, REVENUS
-from openfisca_senegal.data.revenus import ETIQUETTES, construire_revenus
+from openfisca_senegal.data.revenus import ETIQUETTES, GRAPHE, calculer, construire_revenus
 
 FICHIER_CONSOMMATION = "TaxeIneq_prdt_SEN.dta"
 FICHIER_REVENUS = "TaxeIneq_inc_harm_SEN.dta"
@@ -100,7 +100,29 @@ def main(argv=None):
     p.add_argument("--sortie", required=True, type=Path, help="Dossier à créer")
     p = sous.add_parser("lignage", help="Affiche le lignage des colonnes produites")
     p.add_argument("--format", choices=["md", "json"], default="md")
+    p = sous.add_parser("graphe", help="Graphe des variables des revenus (Mermaid), réduit transitivement")
+    p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
+    p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
+    p = sous.add_parser("fiche", help="Fiche d'une variable des revenus (étape, dépendances, entrées brutes)")
+    p.add_argument("variable")
+    p = sous.add_parser("expliquer", help="Valeurs de la tranche d'une variable des revenus pour un individu")
+    p.add_argument("variable")
+    p.add_argument("pers_id")
+    p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'ESPS 2011")
     args = parser.parse_args(argv)
+    if args.commande == "graphe":
+        print(GRAPHE.mermaid(args.cibles or None, compact=not args.complet), end="")
+        return
+    if args.commande == "fiche":
+        print(GRAPHE.fiche(args.variable))
+        return
+    if args.commande == "expliquer":
+        valeurs = calculer(args.enquete, construire_consommation(args.enquete), [args.variable, "pers_id"])
+        lignes = valeurs["pers_id"].index[valeurs["pers_id"] == args.pers_id]
+        if len(lignes) != 1:
+            raise SystemExit(f"pers_id {args.pers_id} : {len(lignes)} individu(s)")
+        print(GRAPHE.expliquer(valeurs, args.variable, lignes[0]))
+        return
     if args.commande == "lignage":
         print(
             LIGNAGE.markdown("Lignage des fichiers TaxIneq de l'ESPS 2011") if args.format == "md" else LIGNAGE.json(),
