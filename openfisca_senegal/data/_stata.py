@@ -5,7 +5,8 @@ Trois conventions de Stata sont reproduites, faute de quoi les résultats s'éca
 - une valeur manquante est plus grande que tout nombre : ``x <= k`` est faux et ``x >= k`` vrai quand ``x`` manque
   (le do-file ajoute alors ``& x != .``) ; voir :func:`le` et :func:`lt` ;
 - ``gen`` crée par défaut une variable ``float`` : chaque résultat est arrondi en simple précision (:func:`f32`) ;
-- ``egen rowtotal`` ignore les manquants (somme nulle si tout manque) : :func:`rowtotal`.
+- ``egen rowtotal`` ignore les manquants (somme nulle si tout manque) et accumule terme à terme dans la nouvelle
+  variable, arrondie à chaque pas quand elle est ``float`` : :func:`rowtotal`.
 """
 
 import numpy as np
@@ -30,8 +31,15 @@ def lt(x, k):
 
 
 def rowtotal(*colonnes):
-    """``egen ... = rowtotal(...)`` : somme ligne à ligne en ignorant les manquants."""
-    return f32(pd.concat(colonnes, axis=1).sum(axis=1, min_count=0))
+    """``egen ... = rowtotal(...)`` : somme ligne à ligne en ignorant les manquants.
+
+    Comme ``egen``, l'accumulation se fait dans la variable créée, de gauche à droite, avec un arrondi en simple
+    précision à chaque terme (et non une seule fois sur la somme exacte).
+    """
+    total = pd.Series(0.0, index=pd.Series(colonnes[0]).index)
+    for colonne in colonnes:
+        total = f32(total + pd.Series(colonne, index=total.index).fillna(0))
+    return total
 
 
 def chaine(x):
