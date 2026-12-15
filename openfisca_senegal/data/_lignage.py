@@ -26,6 +26,12 @@ contrôles (:meth:`Lignage.orphelines`, :meth:`Lignage.verifier_etapes`, :meth:`
 Le module n'utilise que la bibliothèque standard (pandas seulement dans :meth:`Lignage.comparer`, importé à
 l'appel) : un paquet qui ne dépend pas du socle peut en garder une copie (:func:`verifier_copie`).
 
+Les dépendances entre variables ne se déclarent pas : elles se lisent dans le code. Chaque variable (intermédiaire
+ou finale) est une fonction marquée :func:`variable` dont les paramètres nomment les variables qu'elle lit ;
+:class:`Graphe` construit le graphe depuis les signatures, le calcule (ordre topologique, cache, valeurs imposées) et
+sert à l'élaguer (tranche d'une cible), à le lire (couches, réduction transitive, Mermaid, fiche) et à localiser la
+première divergence contre un oracle.
+
 Inspiré du lignage d'openfisca-france-entreprises-data (décorateur ``hypothese``, graphe ``lignage.py``), en plus
 léger : déclaration en données plutôt que par décorateur ; en plus, statut de vérification, cibles dans le modèle et
 trace facultative d'un script de départ.
@@ -114,14 +120,28 @@ class Lignage:
         ]
 
     def verifier_etapes(self):
-        """Chaque étape existe, et chaque variable brute déclarée apparaît dans le code de son étape."""
+        """Chaque étape existe, et chaque variable brute déclarée apparaît dans le code de son étape ; si l'étape est
+        une :func:`variable`, dans la tranche amont de son nœud (graphe de son module), qui doit en outre être
+        exactement celle déclarée."""
         problemes = []
+        graphes = {}
         for c in self.colonnes:
             module, _, nom = c.etape.partition(":")
             try:
                 fonction = getattr(importlib.import_module(module), nom)
             except (ImportError, AttributeError):
                 problemes.append(f"{c.nom} : étape introuvable {c.etape}")
+                continue
+            if getattr(fonction, "__variable_lignage__", False):
+                if module not in graphes:
+                    graphes[module] = Graphe(importlib.import_module(module))
+                attendues = set(graphes[module].entrees_de(nom))
+                declarees = {e.split(":", 1)[1] for e in c.entrees if ":" in e}
+                if declarees != attendues:
+                    problemes.append(
+                        f"{c.nom} : entrées déclarées ≠ tranche amont de {c.etape} "
+                        f"(en trop : {sorted(declarees - attendues)}, manquantes : {sorted(attendues - declarees)})"
+                    )
                 continue
             code = inspect.getsource(fonction)
             for entree in c.entrees:
@@ -255,6 +275,203 @@ class Lignage:
                 )
             lignes.append("")
         return "\n".join(lignes)
+
+
+# --- graphe des variables, dérivé du code ---
+
+
+def variable(fonction):
+    """Décorateur : la fonction calcule la variable qui porte son nom, à partir des variables nommées par ses
+    paramètres (style Hamilton / OpenFisca). Les paramètres munis d'une valeur par défaut sont des constantes, pas des
+    dépendances. Une dépendance qu'aucune fonction ne calcule est une ENTRÉE du graphe (variable brute fournie au
+    calcul)."""
+    fonction.__variable_lignage__ = True
+    return fonction
+
+
+@dataclass(frozen=True)
+class Noeud:
+    nom: str
+    dependances: tuple[str, ...]
+    etape: str  # "module:fonction"
+    ligne: int  # première ligne de la fonction dans son module
+
+
+class Graphe:
+    """Graphe des variables d'une préparation, construit depuis les signatures des fonctions marquées
+    :func:`variable` dans les modules (ou fonctions) donnés.
+
+    Le graphe est la vérité sur les dépendances : on n'en déclare aucune à la main. Il sert à calculer
+    (:meth:`calculer`, ordre topologique avec cache), à élaguer (:meth:`amont`, :meth:`aval`), à lire
+    (:meth:`couches`, :meth:`reduction_transitive`, :meth:`mermaid`, :meth:`fiche`) et à déboguer contre un oracle
+    (:meth:`premieres_divergences`). Il ne réordonne aucun calcul : chaque fonction garde son propre ordre
+    d'opérations (important en simple précision, où l'addition n'est pas associative).
+    """
+
+    def __init__(self, *sources):
+        self.noeuds = {}
+        self.fonctions = {}
+        for source in sources:
+            if inspect.ismodule(source):
+                membres = [
+                    f
+                    for f in vars(source).values()
+                    if getattr(f, "__variable_lignage__", False) and f.__module__ == source.__name__
+                ]
+            else:
+                membres = [source]
+            for f in membres:
+                nom = f.__name__
+                if nom in self.noeuds:
+                    raise ValueError(f"variable {nom} définie deux fois")
+                dependances = tuple(
+                    p.name
+                    for p in inspect.signature(f).parameters.values()
+                    if p.default is inspect.Parameter.empty and p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
+                )
+                ligne = inspect.getsourcelines(f)[1]
+                self.noeuds[nom] = Noeud(nom, dependances, f"{f.__module__}:{f.__qualname__}", ligne)
+                self.fonctions[nom] = f
+        self.ordre()  # refuse les cycles dès la construction
+
+    def entrees(self):
+        """Variables lues mais calculées par aucune fonction (dans l'ordre de première lecture)."""
+        vues = {}
+        for n in self.noeuds.values():
+            for d in n.dependances:
+                if d not in self.noeuds:
+                    vues.setdefault(d, None)
+        return list(vues)
+
+    def entrees_de(self, nom):
+        """Entrées du graphe dont dépend ``nom`` (sa tranche amont), dans l'ordre de :meth:`entrees`."""
+        amont = self.amont([nom])
+        return [e for e in self.entrees() if e in amont]
+
+    def dependants(self, nom):
+        return [n.nom for n in self.noeuds.values() if nom in n.dependances]
+
+    def ordre(self, cibles=None):
+        """Variables calculées nécessaires aux ``cibles`` (toutes par défaut), dans un ordre où chacune suit ses
+        dépendances. Ordre déterministe : profondeur d'abord, dans l'ordre des paramètres puis des définitions."""
+        cibles = list(self.noeuds) if cibles is None else list(cibles)
+        etat, sortie = {}, []
+
+        def visiter(nom, chemin):
+            if nom not in self.noeuds or etat.get(nom) == "fait":
+                return
+            if etat.get(nom) == "en_cours":
+                raise ValueError("cycle : " + " -> ".join(chemin + [nom]))
+            etat[nom] = "en_cours"
+            for d in self.noeuds[nom].dependances:
+                visiter(d, chemin + [nom])
+            etat[nom] = "fait"
+            sortie.append(nom)
+
+        for c in cibles:
+            if c not in self.noeuds and c not in self.entrees():
+                raise KeyError(f"variable inconnue : {c}")
+            visiter(c, [])
+        return sortie
+
+    def calculer(self, cibles, entrees, cache=None):
+        """Calcule les ``cibles``. ``entrees`` : objet indexable par nom (dict, DataFrame…) qui fournit les entrées
+        du graphe. ``cache`` : valeurs déjà connues, calculées ou imposées (ex. une valeur reprise de l'oracle pour
+        isoler une étape) ; il est complété en place et rendu : il contient toutes les variables intermédiaires."""
+        cache = {} if cache is None else cache
+        for nom in self.ordre(cibles):
+            if nom in cache:
+                continue
+            arguments = []
+            for d in self.noeuds[nom].dependances:
+                if d in cache:
+                    arguments.append(cache[d])
+                elif d in self.noeuds:  # pragma: no cover - garanti par l'ordre
+                    raise RuntimeError(f"{d} non calculée avant {nom}")
+                else:
+                    try:
+                        cache[d] = entrees[d]
+                    except KeyError:
+                        raise KeyError(f"entrée {d} (lue par {nom}) non fournie") from None
+                    arguments.append(cache[d])
+            cache[nom] = self.fonctions[nom](*arguments)
+        for c in cibles:
+            if c not in cache:
+                cache[c] = entrees[c]
+        return cache
+
+    def amont(self, cibles):
+        """Tout ce dont dépendent les ``cibles`` (elles comprises), entrées comprises : la tranche à relire pour
+        comprendre une cible."""
+        vues, pile = set(), list(cibles)
+        while pile:
+            nom = pile.pop()
+            if nom in vues:
+                continue
+            vues.add(nom)
+            if nom in self.noeuds:
+                pile.extend(self.noeuds[nom].dependances)
+        return vues
+
+    def aval(self, noms):
+        """Tout ce qui dépend des ``noms`` (eux compris) : ce qu'un changement peut toucher."""
+        vues, pile = set(), list(noms)
+        while pile:
+            nom = pile.pop()
+            if nom not in vues:
+                vues.add(nom)
+                pile.extend(self.dependants(nom))
+        return vues
+
+    def couches(self):
+        """``{variable: rang}`` : 0 pour une entrée, sinon 1 + le rang maximal de ses dépendances."""
+        rang = {e: 0 for e in self.entrees()}
+        for nom in self.ordre():
+            rang[nom] = 1 + max((rang[d] for d in self.noeuds[nom].dependances), default=-1)
+        return rang
+
+    def aretes(self, cibles=None):
+        garder = self.amont(cibles) if cibles is not None else None
+        return [(d, n.nom) for n in self.noeuds.values() if garder is None or n.nom in garder for d in n.dependances]
+
+    def reduction_transitive(self, cibles=None):
+        """Arêtes sans celles qu'un autre chemin implique (``a -> c`` retirée si ``a -> b -> c``) : vue compacte."""
+        garder = []
+        for d, nom in self.aretes(cibles):
+            autres = [e for e in self.noeuds[nom].dependances if e != d]
+            if not any(d in self.amont([e]) for e in autres):
+                garder.append((d, nom))
+        return garder
+
+    def mermaid(self, cibles=None, compact=True):
+        """Diagramme Mermaid du graphe (de la tranche des ``cibles``), réduit transitivement si ``compact``."""
+        aretes = self.reduction_transitive(cibles) if compact else self.aretes(cibles)
+        lignes = ["flowchart LR"]
+        for e in sorted({d for d, _ in aretes} - set(self.noeuds)):
+            lignes.append(f"  {e}[/{e}/]")
+        lignes += [f"  {d} --> {n}" for d, n in aretes]
+        return "\n".join(lignes) + "\n"
+
+    def fiche(self, nom):
+        """Texte court sur une variable : étape, dépendances, dépendants, entrées brutes de sa tranche."""
+        if nom not in self.noeuds:
+            return f"{nom} : entrée ; lue par {', '.join(self.dependants(nom))}"
+        n = self.noeuds[nom]
+        brutes = sorted(self.amont([nom]) - set(self.noeuds))
+        return (
+            f"{nom} ({n.etape}, ligne {n.ligne})\n"
+            f"  dépend de : {', '.join(n.dependances) or '-'}\n"
+            f"  lue par : {', '.join(self.dependants(nom)) or '-'}\n"
+            f"  entrées brutes : {', '.join(brutes) or '-'}"
+        )
+
+    def premieres_divergences(self, valeurs, oracle, egal):
+        """Variables qui diffèrent de l'``oracle`` alors qu'aucune variable comparée de leur amont ne diffère : c'est
+        là que naît l'écart. ``valeurs`` et ``oracle`` : ``{nom: valeur}`` ; seules les variables présentes des deux
+        côtés sont comparées ; ``egal(a, b)`` dit si deux valeurs concordent."""
+        comparees = [n for n in list(self.entrees()) + self.ordre() if n in valeurs and n in oracle]
+        divergentes = {n for n in comparees if not egal(valeurs[n], oracle[n])}
+        return [n for n in comparees if n in divergentes and not (self.amont([n]) - {n}) & divergentes]
 
 
 def empreinte_module():

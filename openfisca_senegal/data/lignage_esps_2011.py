@@ -13,6 +13,7 @@ Les montants de revenus et ``cov_m_conso`` passent ensuite par la correction des
 """
 
 from openfisca_senegal.data._lignage import Colonne, Lignage
+from openfisca_senegal.data.revenus import GRAPHE
 
 REVENUS = "TaxeIneq_inc_harm_SEN.dta"
 CONSOMMATION = "TaxeIneq_prdt_SEN.dta"
@@ -21,14 +22,6 @@ CONS = "03-prepare-data-sen/3a-gen-cons-data.do"
 ARRONDI = 2e-7  # simple précision de Stata
 R = "openfisca_senegal.data.revenus"
 C = "openfisca_senegal.data.consommation"
-
-
-def _individus(*variables):
-    return tuple(f"ESPS.individus:{v}" for v in variables)
-
-
-def _menages(*variables):
-    return tuple(f"ESPS.menages:{v}" for v in variables)
 
 
 MODELE = "openfisca-ceq-afrique-ouest"
@@ -68,15 +61,23 @@ def _cibles(nom):
     return (f"{MODELE}:{VARIABLES_DU_MODELE[nom]}",) if nom in VARIABLES_DU_MODELE else ()
 
 
-def revenu(nom, etape, ligne, motif, entrees=(), statut="verifiee", **autres):
+def _source(entree):
+    """Nom d'entrée du graphe des revenus -> ``SOURCE:variable``."""
+    tables = {"menages": "ESPS.menages:menages", "consommation": f"{CONSOMMATION}:consommation"}
+    return tables.get(entree, f"ESPS.individus:{entree}")
+
+
+def revenu(nom, ligne, motif, statut="verifiee", **autres):
+    """Colonne des revenus : son étape est le nœud du même nom du graphe des revenus, ses entrées brutes sa tranche
+    amont (dérivées du code, pas déclarées)."""
     return Colonne(
         REVENUS,
         nom,
-        f"{R}:{etape}",
+        f"{R}:{nom}",
         statut,
         reference=f"{INC}:{ligne}",
         motif=motif,
-        entrees=entrees,
+        entrees=tuple(_source(e) for e in GRAPHE.entrees_de(nom)),
         cibles=_cibles(nom),
         **autres,
     )
@@ -91,15 +92,14 @@ def consommation(nom, etape, ligne, motif, entrees=(), statut="verifiee", **autr
 LIGNAGE = Lignage(
     [
         # --- identifiants, poids, ménage ---
-        revenu("hh_id", "construire_revenus", 591, 'gen hh_id=string(a07b)+"0"+string(a08)', _individus("a07b", "a08")),
-        revenu("pers_id", "construire_revenus", 592, "gen pers_id=", _individus("numpers")),
-        revenu("pond_i", "construire_revenus", 425, "gen weight_pc=poids3_a", _individus("poids3_a")),
-        revenu("cov_m_region", "construire_revenus", 710, "rename reg", _individus("reg")),
-        revenu("cov_m_taille", "construire_revenus", 432, "egen hhsize=total(hh_member)"),
-        revenu("cov_m_urbain_rural", "donnees_menage", 705, "rename milieu", _menages("milieu")),
+        revenu("hh_id", 591, 'gen hh_id=string(a07b)+"0"+string(a08)'),
+        revenu("pers_id", 592, "gen pers_id="),
+        revenu("pond_i", 425, "gen weight_pc=poids3_a"),
+        revenu("cov_m_region", 710, "rename reg"),
+        revenu("cov_m_taille", 432, "egen hhsize=total(hh_member)"),
+        revenu("cov_m_urbain_rural", 705, "rename milieu"),
         revenu(
             "cov_m_conso",
-            "construire_revenus",
             623,
             "rename depense0 cov_m_conso",
             statut="arrondi",
@@ -108,72 +108,59 @@ LIGNAGE = Lignage(
         ),
         revenu(
             "cov_m_conso_inclu_equipement",
-            "construire_revenus",
             625,
             "egen cov_m_conso_inclu_equipement",
             statut="arrondi",
             tolerance=ARRONDI,
         ),
         # --- covariables individuelles ---
-        revenu("cov_i_age", "lire_individus", 679, "rename age", _individus("b3")),
-        revenu("cov_i_sexe", "covariables_individu", 693, 'sex (1 = 1 "homme")', _individus("b2")),
-        revenu("cov_i_lien_cm", "covariables_individu", 413, "gen link_to_head=1 if b1==1", _individus("b1")),
-        revenu("cov_i_statut_matrimonial", "covariables_individu", 533, "gen mstatus_ind=1 if b4<=5", _individus("b4")),
-        revenu("cov_i_classe_frequente", "covariables_individu", 566, "gen educ_harm=1", _individus("c9")),
-        revenu("cov_i_type_ecole", "covariables_individu", 579, "recode c10", _individus("c10")),
-        revenu("cov_i_cadre", "covariables_individu", 701, 'e12 (1 2=2 "cadre")', _individus("e12")),
-        revenu("cov_i_no_pere", "numeros_des_parents", 42, "gen cov_i_no_pere=num_pere", _individus("b9", "b10")),
-        revenu("cov_i_no_mere", "numeros_des_parents", 58, "gen cov_i_no_mere=num_mere", _individus("b11", "b12")),
+        revenu("cov_i_age", 679, "rename age"),
+        revenu("cov_i_sexe", 693, 'sex (1 = 1 "homme")'),
+        revenu("cov_i_lien_cm", 413, "gen link_to_head=1 if b1==1"),
+        revenu("cov_i_statut_matrimonial", 533, "gen mstatus_ind=1 if b4<=5"),
+        revenu("cov_i_classe_frequente", 566, "gen educ_harm=1"),
+        revenu("cov_i_type_ecole", 579, "recode c10"),
+        revenu("cov_i_cadre", 701, 'e12 (1 2=2 "cadre")'),
+        revenu("cov_i_no_pere", 42, "gen cov_i_no_pere=num_pere"),
+        revenu("cov_i_no_mere", 58, "gen cov_i_no_mere=num_mere"),
         # --- secteurs ---
         revenu(
             "cov_i_secteur_publique_prive",
-            "secteurs",
             138,
             "sal_pub = 1 if CSP==1",
-            _individus("e12", "e10", "e13_1", "e18a", "e19", "e20"),
         ),
-        revenu("cov_i_secteur_formel_informel", "secteurs", 147, "gen formel_2=1 if sal_pub!=.", _individus("e13_1")),
-        revenu("cov_i_secteur_calage", "secteurs", 184, "gen cov_i_secteur_calage = 1 if sect == 1", _individus("e20")),
-        revenu("cov_i_secteur_activite", "construire_revenus", 469, "gen sector_ind=1 if sect==1"),
-        revenu("cov_i_categorie_CGU", "construire_revenus", 477, "gen cov_i_categorie_CGU=1", _individus("e24i")),
-        revenu("cov_i_taxe_Ntaxe", "construire_revenus", 697, "cov_i_taxe_Ntaxe=1 if cont_imp_upi==1"),
+        revenu("cov_i_secteur_formel_informel", 147, "gen formel_2=1 if sal_pub!=."),
+        revenu("cov_i_secteur_calage", 184, "gen cov_i_secteur_calage = 1 if sect == 1"),
+        revenu("cov_i_secteur_activite", 469, "gen sector_ind=1 if sect==1"),
+        revenu("cov_i_categorie_CGU", 477, "gen cov_i_categorie_CGU=1"),
+        revenu("cov_i_taxe_Ntaxe", 697, "cov_i_taxe_Ntaxe=1 if cont_imp_upi==1"),
         # --- revenus ---
         revenu(
             "rev_i_salaires_formels",
-            "construire_revenus",
             436,
             "egen wage_formal_ind=rowtotal(rev_sal_pri rev_sal_pub)",
         ),
-        revenu("rev_i_salaires_informels", "construire_revenus", 250, "gen rev_sal_inf = e11a_annuel if sect==3"),
+        revenu("rev_i_salaires_informels", 250, "gen rev_sal_inf = e11a_annuel if sect==3"),
         revenu(
             "rev_i_independants_taxe",
-            "construire_revenus",
             495,
             "gen rev_indep_taxe=non_agric_inc_ind",
-            _individus("e24i"),
         ),
-        revenu("rev_i_independants_Ntaxe", "construire_revenus", 499, "gen rev_indep_nontaxe=non_agric_inc_ind"),
-        revenu("rev_i_agricoles", "construire_revenus", 244, "gen rev_agr = e11a_annuel if sect==1"),
-        revenu("rev_i_locatifs", "revenus_hors_emploi", 211, "gen rev_fon = fr2a if fr1==4", _individus("fr1", "fr2a")),
-        revenu(
-            "rev_i_pensions", "revenus_hors_emploi", 207, "gen rev_retraite = fr2a if fr1==2", _individus("fr1", "fr2a")
-        ),
-        revenu("rev_i_autres_revenus_capital", "construire_revenus", 668, "egen rev_i_autres_revenus_capital"),
-        revenu("rev_i_autres", "construire_revenus", 670, "egen rev_i_autres", _individus("e14b", "d5")),
+        revenu("rev_i_independants_Ntaxe", 499, "gen rev_indep_nontaxe=non_agric_inc_ind"),
+        revenu("rev_i_agricoles", 244, "gen rev_agr = e11a_annuel if sect==1"),
+        revenu("rev_i_locatifs", 211, "gen rev_fon = fr2a if fr1==4"),
+        revenu("rev_i_pensions", 207, "gen rev_retraite = fr2a if fr1==2"),
+        revenu("rev_i_autres_revenus_capital", 668, "egen rev_i_autres_revenus_capital"),
+        revenu("rev_i_autres", 670, "egen rev_i_autres"),
         revenu(
             "rev_i_autres_transferts",
-            "transferts_recus",
             672,
             "egen rev_i_autres_transferts",
-            _individus("ftr2", "ftr7", "ftr8"),
         ),
-        revenu(
-            "rev_i_transferts_publics", "construire_revenus", 674, "egen rev_i_transferts_publics", _individus("c12")
-        ),
-        revenu("rev_i_autoconsommation", "donnees_menage", 519, "egen inc_autoCons_hh=rowtotal(I8_*)", _menages("I8_")),
+        revenu("rev_i_transferts_publics", 674, "egen rev_i_transferts_publics"),
+        revenu("rev_i_autoconsommation", 519, "egen inc_autoCons_hh=rowtotal(I8_*)"),
         revenu(
             "rev_i_loyers_imputes",
-            "construire_revenus",
             666,
             "gen  rev_i_loyers_imputes",
             note="loyer imputé : produit 143 du fichier de consommation, réparti par tête",

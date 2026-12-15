@@ -9,9 +9,12 @@ et les variables calculées mais non gardées (nombre d'enfants à charge, reven
 pas d'effet sur le fichier produit. Codes d'enquête : :mod:`openfisca_senegal.data.esps_2011`.
 """
 
+import sys
+
 import numpy as np
 import pandas as pd
 
+from openfisca_senegal.data._lignage import Graphe, variable
 from openfisca_senegal.data._stata import chaine, corriger_aberrants, f32, le, lt, rowtotal
 from openfisca_senegal.data.consommation import PRODUIT_LOYER_IMPUTE
 from openfisca_senegal.data.esps_2011 import (
@@ -113,6 +116,9 @@ SECT_PROFESSION_LIBERALE = 7
 SECTS_INDEPENDANTS = [SECT_CGU_COMMERCE_A, SECT_CGU_COMMERCE_B, SECT_CGU_SERVICES, SECT_PROFESSION_LIBERALE]
 
 
+# --- Outils (pas des variables) ---
+
+
 def vide(index):
     return pd.Series(np.nan, index=index)
 
@@ -120,180 +126,6 @@ def vide(index):
 def entre(x, bas, haut):
     """bas <= x <= haut, faux si x manque."""
     return (x >= bas) & le(x, haut)
-
-
-def lire_individus(enquete):
-    individus = pd.read_stata(enquete / FICHIER_INDIVIDUS, convert_categoricals=False)
-    # Le « use » du do-file ne retient pas milieu : il vient du fichier ménage.
-    individus = individus.drop(columns=["milieu"])
-    # Corrections ponctuelles du do-file : transfert reçu saisi avec un zéro de trop.
-    cible = (individus.a07b == 771) & (individus.a08 == 2) & (individus.numpers == 12)
-    individus.loc[cible, "ftr2"] = f32(individus.ftr2[cible] / 10)
-    # Moins de 10 ans : pas de revenu hors emploi.
-    individus.loc[lt(individus.b3, 10), "fr1"] = Source.NON_CONCERNE
-    return individus.rename(columns={"b3": "age"})
-
-
-def numeros_des_parents(individus):
-    """cov_i_no_pere / cov_i_no_mere : numéro de membre de la personne quand elle est désignée comme père (b10) ou
-    mère (b12) d'un membre dont un parent vit dans le ménage."""
-    un_parent_present = (individus.b9 == ResidenceParent.DANS_LE_MENAGE) | (
-        individus.b11 == ResidenceParent.DANS_LE_MENAGE
-    )
-    for numero_parent, nom in (("b10", "cov_i_no_pere"), ("b12", "cov_i_no_mere")):
-        retenus = individus[numero_parent].notna() & un_parent_present
-        parents = individus.loc[retenus, ["a07b", "a08", numero_parent]].drop_duplicates()
-        parents = parents.rename(columns={numero_parent: "numpers"})
-        parents[nom] = parents.numpers
-        individus = individus.merge(parents, on=["a07b", "a08", "numpers"], how="left")
-    return individus
-
-
-def charges_annuelles(individus):
-    """Charges e24a..e24j ramenées à l'année selon la périodicité déclarée."""
-    multiplicateurs = {Periodicite.AN: 1, Periodicite.JOUR: 52 * 5, Periodicite.SEMAINE: 52, Periodicite.MOIS: 12}
-    for x in "abcdefghij":
-        annuel = vide(individus.index)
-        for periodicite, multiplicateur in multiplicateurs.items():
-            annuel = annuel.where(individus[f"e24{x}_2"] != periodicite, f32(individus[f"e24{x}_1"] * multiplicateur))
-        annuel = annuel.where(annuel != 1e9, f32(annuel / 1e3))  # « correction akim »
-        individus[f"e24{x}_annuel"] = annuel.fillna(0)
-    return individus
-
-
-def revenu_activite_annuel(individus):
-    """e11a (revenu mensuel de l'activité principale) × 12, après les corrections ponctuelles du do-file."""
-    corrections = [(277, 11, 2, 100), (291, 11, 2, 10), (310, 10, 1, 10), (680, 2, 2, 10)]
-    for a07b, a08, numpers, diviseur in corrections:
-        cible = (individus.a07b == a07b) & (individus.a08 == a08) & (individus.numpers == numpers)
-        individus.loc[cible, "e11a"] = f32(individus.e11a[cible] / diviseur)
-    return f32(individus.e11a * 12).fillna(0)
-
-
-def secteurs(individus):
-    """Statut (salarié, indépendant), secteur public, formalité, secteur détaillé et secteur de calage."""
-    age, csp_enquete, e10, e18a, e19, e20 = (
-        individus.age,
-        individus.e12,
-        individus.e10,
-        individus.e18a,
-        individus.e19,
-        individus.e20,
-    )
-    age_actif = entre(age, AGE_ACTIF_MIN, AGE_ACTIF_MAX)
-    profession_liberale = e19.isin(PROFESSIONS_LIBERALES)
-
-    salarie_csp = le(csp_enquete, Csp.MANOEUVRE) | csp_enquete.isin([Csp.AIDE_FAMILIAL, Csp.APPRENTI])
-    statut = vide(individus.index)  # 1 salarié, 2 indépendant
-    statut[(salarie_csp | (e10 == ModePaiement.SALAIRE)) & age_actif] = 1
-    statut[csp_enquete.isin([Csp.EMPLOYEUR, Csp.COMPTE_PROPRE]) & age_actif] = 2
-    salarie, independant = statut == 1, statut == 2
-
-    agricole = e20.isin(BRANCHES_AGRICOLES) | entre(e19, Profession.CULTIVATEUR, Profession.MARIN_PECHEUR)
-    non_agricole_actif = ~agricole & age_actif
-
-    public = vide(individus.index)
-    employeur_public = (
-        (e18a == TypeEntreprise.ADMINISTRATION)
-        | (e20 == Branche.ADMINISTRATION_PUBLIQUE)
-        | (e19 == Profession.AGENT_DE_POLICE)
-        | entre(e19, Profession.MILITAIRE, Profession.AUTRE_PERSONNEL_ARMEE_SECURITE)
-    )
-    public[employeur_public & non_agricole_actif] = 1
-    public[entre(e18a, TypeEntreprise.ENTREPRISE_PUBLIQUE, TypeEntreprise.MENAGE) & non_agricole_actif] = 0
-
-    affilie = individus[["e13_1", "e13_2", "e13_3", "e13_4", "e13_5"]].eq(1).any(axis=1)  # IPRES, CSS…
-    public_prive = vide(individus.index)
-    public_prive[salarie & affilie & (public == 1)] = SECTEUR_PUBLIC
-    public_prive[salarie & affilie & (public == 0)] = SECTEUR_PRIVE
-    formel = vide(individus.index)
-    formel[public_prive.notna()] = FORMEL
-    formel[public_prive.isna() & salarie] = INFORMEL
-
-    alimentaire = e20 == Branche.INDUSTRIES_ALIMENTAIRES
-    autres_produits = (e20 != Branche.INDUSTRIES_ALIMENTAIRES) & le(e20, Branche.COMMERCE_DE_DETAIL)
-    services = (e20 > Branche.COMMERCE_DE_DETAIL) & e20.notna()
-    sect = vide(individus.index)
-    sect[~agricole & salarie & (formel == FORMEL)] = SECT_SALARIE_FORMEL
-    sect[~agricole & salarie & (formel == INFORMEL)] = SECT_SALARIE_INFORMEL
-    sect[~agricole & independant & ~profession_liberale & alimentaire] = SECT_CGU_COMMERCE_A
-    sect[~agricole & independant & ~profession_liberale & autres_produits] = SECT_CGU_COMMERCE_B
-    sect[~agricole & independant & ~profession_liberale & services] = SECT_CGU_SERVICES
-    sect[~agricole & independant & profession_liberale] = SECT_PROFESSION_LIBERALE
-    sect[agricole] = SECT_AGRICOLE
-    sect[lt(age, AGE_ACTIF_MIN)] = np.nan
-    # « Tous les inclassables sont des indépendants » : codes repris tels quels du do-file (3, 4, 5, décalés d'un
-    # cran par rapport aux indépendants classés : question ouverte).
-    inclassable = sect.isna() & formel.isna() & (age > AGE_ACTIF_MIN) & age.notna() & ~profession_liberale
-    sect[inclassable & alimentaire] = SECT_SALARIE_INFORMEL
-    sect[inclassable & autres_produits] = SECT_CGU_COMMERCE_A
-    sect[inclassable & services] = SECT_CGU_COMMERCE_B
-
-    # recode e20 (1 2 5 = agriculture) (3 4 6/45 = industrie) (0 46/99 = services) ; autres valeurs recopiées.
-    branche_agregee = recoder(
-        e20,
-        [
-            (CALAGE_AGRICULTURE, e20.isin(BRANCHES_AGRICOLES)),
-            (CALAGE_INDUSTRIE, e20.isin([3, 4]) | ((e20 >= 6) & (e20 <= Branche.CONSTRUCTION))),
-            (
-                CALAGE_SERVICE,
-                (e20 == Branche.AUTRE) | ((e20 >= 46) & (e20 <= Branche.ORGANISATIONS_EXTRATERRITORIALES)),
-            ),
-        ],
-    )
-    non_agricole_classe = (sect >= SECT_SALARIE_FORMEL) & sect.notna()
-    calage = vide(individus.index)
-    calage[sect == SECT_AGRICOLE] = CALAGE_AGRICULTURE
-    calage[non_agricole_classe & (branche_agregee == CALAGE_INDUSTRIE)] = CALAGE_INDUSTRIE
-    calage[non_agricole_classe & (branche_agregee == CALAGE_SERVICE)] = CALAGE_SERVICE
-    return pd.DataFrame(
-        {"public": public, "public_prive": public_prive, "formel": formel, "sect": sect, "calage": calage}
-    )
-
-
-def revenus_hors_emploi(individus):
-    """fr2a (montant) ventilé selon fr1 (source) ; montants aberrants (> 10 millions) remplacés par la moyenne."""
-    source = individus.fr1
-    montant = individus.fr2a.where(~source.isin([Source.NON_CONCERNE, Source.NON_DECLARE]))
-    montant = montant.where(~((montant > REVENU_HORS_EMPLOI_PLAFOND) & montant.notna()), f32(montant.mean()))
-
-    def par_source(*sources):
-        return montant.where(source.isin(sources)).fillna(0)
-
-    return {
-        "commission": par_source(Source.COMMISSION_HONORAIRES),
-        "retraite": par_source(Source.RETRAITE),
-        "pension_invalidite": par_source(Source.PENSION_INVALIDITE),
-        "location_immobiliere": par_source(Source.LOCATION_IMMOBILIERE),
-        "location_vehicule": par_source(Source.LOCATION_VEHICULE),
-        "autre": par_source(Source.AUTRE_NON_MONETAIRE, Source.AUTRE_MONETAIRE),
-        "actions": par_source(Source.ACTIONS_OBLIGATIONS),
-        "interets": par_source(Source.INTERETS),
-    }
-
-
-def transferts_recus(individus):
-    """Transferts reçus (ftr2) selon l'expéditeur (ftr7) et sa résidence (ftr8)."""
-    montant, expediteur, residence = individus.ftr2, individus.ftr7, individus.ftr8
-    etranger = (residence > ResidenceExpediteur.RURAL) & residence.notna()
-    senegal = le(residence, ResidenceExpediteur.RURAL)
-    personne = expediteur.isin(EXPEDITEURS_PERSONNES)
-    organisation = expediteur.isin(EXPEDITEURS_ORGANISATIONS)
-    etat = expediteur == EXPEDITEUR_ETAT
-    non_renseigne = expediteur.isna()  # expéditeur non renseigné : une personne
-
-    def selon(condition):
-        return montant.where(condition).fillna(0)
-
-    # Reprise du do-file : pour un expéditeur non renseigné, le montant est réaffecté sans recodage des manquants
-    # (un ftr2 manquant reste manquant, sans effet sur les sommes).
-    return {
-        "personnes_etranger": selon(etranger & personne).where(~(etranger & non_renseigne), montant),
-        "personnes_senegal": selon(senegal & personne).where(~(senegal & non_renseigne), montant),
-        "organisations_etranger": selon(etranger & organisation),
-        "organisations_senegal": selon(senegal & organisation),
-        "etat_etranger": selon(etranger & etat),
-    }
 
 
 def recoder(serie, correspondances):
@@ -304,183 +136,740 @@ def recoder(serie, correspondances):
     return sortie
 
 
-def covariables_individu(individus):
-    lien_enquete, situation, classe_enquete, etablissement, csp_enquete = (
-        individus.b1,
-        individus.b4,
-        individus.c9,
-        individus.c10,
-        individus.e12,
+def corriger_individus(serie, a07b, a08, numpers, corrections):
+    """Corrections ponctuelles du do-file : ``corrections`` = [(a07b, a08, numpers, diviseur)]."""
+    sortie = serie.copy()
+    for menage, grappe, membre, diviseur in corrections:
+        cible = (a07b == menage) & (a08 == grappe) & (numpers == membre)
+        sortie.loc[cible] = f32(sortie[cible] / diviseur)
+    return sortie
+
+
+def au_menage(a07b, a08, menages, valeurs):
+    """Valeur du ménage (``valeurs``, alignée sur ``menages``) recopiée à chacun de ses membres."""
+    table = pd.DataFrame({"a07b": menages.a07b, "a08": menages.a08, "_valeur": valeurs})
+    individus = pd.DataFrame({"a07b": a07b, "a08": a08})
+    return pd.Series(individus.merge(table, on=["a07b", "a08"], how="left")._valeur.values, index=a07b.index)
+
+
+def corriger(serie, ordre_lignes, simple_precision=True):
+    """Correction des valeurs aberrantes, sur les lignes dans l'ordre du fichier produit (la moyenne en dépend au
+    dernier bit près), puis arrondi en simple précision (montants de revenus)."""
+    corrigee = corriger_aberrants(serie.loc[ordre_lignes], SEUIL_ABERRANTS)
+    return f32(corrigee) if simple_precision else corrigee
+
+
+# --- Entrées corrigées et identité ---
+# Entrées brutes (paramètres qu'aucune fonction ne calcule) : variables de l'ESPS, individus (b3, e12, ftr2…) ou
+# tables entières (``menages`` : fichier ménage ; ``consommation`` : produit de :mod:`consommation`).
+
+
+@variable
+def age(b3):
+    return b3
+
+
+@variable
+def transfert_recu(ftr2, a07b, a08, numpers):
+    """ftr2 : transfert reçu, un montant saisi avec un zéro de trop corrigé."""
+    return corriger_individus(ftr2, a07b, a08, numpers, [(771, 2, 12, 10)])
+
+
+@variable
+def source_hors_emploi(fr1, age):
+    """fr1 : source du revenu hors emploi ; moins de 10 ans : non concerné."""
+    sortie = fr1.copy()
+    sortie.loc[lt(age, 10)] = Source.NON_CONCERNE
+    return sortie
+
+
+@variable
+def revenu_activite(e11a, a07b, a08, numpers):
+    """e11a (revenu mensuel de l'activité principale) × 12, après les corrections ponctuelles du do-file."""
+    corrections = [(277, 11, 2, 100), (291, 11, 2, 10), (310, 10, 1, 10), (680, 2, 2, 10)]
+    return f32(corriger_individus(e11a, a07b, a08, numpers, corrections) * 12).fillna(0)
+
+
+@variable
+def hh_id(a07b, a08):
+    return chaine(a07b) + "0" + chaine(a08)
+
+
+@variable
+def pers_id(hh_id, numpers):
+    return hh_id + "0" + chaine(numpers)
+
+
+@variable
+def ordre_lignes(a07b, a08, hh_id, menages, consommation):
+    """Étiquettes des individus dans l'ordre du fichier produit : celui que donnent les fusions du do-file (ménages,
+    puis loyer imputé, qui trie par hh_id)."""
+    cles = pd.DataFrame({"a07b": a07b, "a08": a08, "hh_id": hh_id, "_ligne": a07b.index})
+    cles = cles.merge(menages[["a07b", "a08"]], on=["a07b", "a08"], how="inner")
+    loyer = consommation.loc[consommation.prod_id == PRODUIT_LOYER_IMPUTE, ["hh_id"]]
+    cles = cles.merge(loyer, on="hh_id", how="outer")
+    if cles._ligne.isna().any():
+        raise ValueError("loyer imputé d'un ménage sans individu : ligne sans personne")
+    return pd.Index(cles._ligne.astype(a07b.index.dtype))
+
+
+@variable
+def pond_i(poids3_a):
+    return poids3_a
+
+
+@variable
+def cov_m_region(reg):
+    return reg
+
+
+@variable
+def cov_i_age(age):
+    return age
+
+
+@variable
+def cov_i_sexe(b2):
+    return b2
+
+
+def _numero_parent(a07b, a08, numpers, numero, b9, b11):
+    """Numéro de membre de la personne quand elle est désignée comme parent (``numero`` = b10 ou b12) d'un membre
+    dont un parent vit dans le ménage."""
+    un_parent_present = (b9 == ResidenceParent.DANS_LE_MENAGE) | (b11 == ResidenceParent.DANS_LE_MENAGE)
+    retenus = numero.notna() & un_parent_present
+    parents = pd.DataFrame({"a07b": a07b, "a08": a08, "numpers": numero})[retenus].drop_duplicates()
+    parents["_numero"] = parents.numpers
+    individus = pd.DataFrame({"a07b": a07b, "a08": a08, "numpers": numpers})
+    resultat = individus.merge(parents, on=["a07b", "a08", "numpers"], how="left")
+    return pd.Series(resultat._numero.values, index=a07b.index)
+
+
+@variable
+def cov_i_no_pere(a07b, a08, numpers, b10, b9, b11):
+    return _numero_parent(a07b, a08, numpers, b10, b9, b11)
+
+
+@variable
+def cov_i_no_mere(a07b, a08, numpers, b12, b9, b11):
+    return _numero_parent(a07b, a08, numpers, b12, b9, b11)
+
+
+# --- Activité : statut, secteur, formalité ---
+
+
+@variable
+def age_actif(age):
+    return entre(age, AGE_ACTIF_MIN, AGE_ACTIF_MAX)
+
+
+@variable
+def profession_liberale(e19):
+    return e19.isin(PROFESSIONS_LIBERALES)
+
+
+@variable
+def statut_emploi(e12, e10, age_actif):
+    """1 salarié, 2 indépendant (e12 : catégorie socioprofessionnelle ; e10 : mode de paiement)."""
+    salarie_csp = le(e12, Csp.MANOEUVRE) | e12.isin([Csp.AIDE_FAMILIAL, Csp.APPRENTI])
+    statut = vide(e12.index)
+    statut[(salarie_csp | (e10 == ModePaiement.SALAIRE)) & age_actif] = 1
+    statut[e12.isin([Csp.EMPLOYEUR, Csp.COMPTE_PROPRE]) & age_actif] = 2
+    return statut
+
+
+@variable
+def salarie(statut_emploi):
+    return statut_emploi == 1
+
+
+@variable
+def independant(statut_emploi):
+    return statut_emploi == 2
+
+
+@variable
+def agricole(e20, e19):
+    return e20.isin(BRANCHES_AGRICOLES) | entre(e19, Profession.CULTIVATEUR, Profession.MARIN_PECHEUR)
+
+
+@variable
+def public(e18a, e19, e20, agricole, age_actif):
+    """1 employeur public, 0 entreprise publique, privée ou ménage (e18a : type d'entreprise ; non agricoles actifs)."""
+    non_agricole_actif = ~agricole & age_actif
+    sortie = vide(e18a.index)
+    employeur_public = (
+        (e18a == TypeEntreprise.ADMINISTRATION)
+        | (e20 == Branche.ADMINISTRATION_PUBLIQUE)
+        | (e19 == Profession.AGENT_DE_POLICE)
+        | entre(e19, Profession.MILITAIRE, Profession.AUTRE_PERSONNEL_ARMEE_SECURITE)
     )
-    lien = vide(individus.index)
-    for code in (LienParente.CHEF, LienParente.CONJOINT, LienParente.ENFANT, LienParente.PERE_MERE):
-        lien[lien_enquete == code] = code
-    lien[entre(lien_enquete, LienParente.FRERE_SOEUR, LienParente.AUTRE_PARENT)] = 5
-    lien[lien_enquete == LienParente.NON_APPARENTE] = 6
-    lien[lien_enquete == LienParente.DOMESTIQUE] = 7
+    sortie[employeur_public & non_agricole_actif] = 1
+    sortie[entre(e18a, TypeEntreprise.ENTREPRISE_PUBLIQUE, TypeEntreprise.MENAGE) & non_agricole_actif] = 0
+    return sortie
 
-    statut = vide(individus.index)
-    statut[
-        le(situation, SituationMatrimoniale.MARIE_4_EPOUSES_ET_PLUS) | (situation == SituationMatrimoniale.CONCUBINAGE)
-    ] = MARIE
-    statut[situation == SituationMatrimoniale.CELIBATAIRE] = CELIBATAIRE
-    statut[situation.isin([SituationMatrimoniale.VEUF, SituationMatrimoniale.DIVORCE])] = VEUF_DIVORCE
-    statut[situation.isna()] = NON_CONCERNE
 
-    classe = vide(individus.index)
-    classe[classe_enquete == Classe.MATERNELLE] = MATERNELLE
-    classe[entre(classe_enquete, Classe.CI, Classe.CM2)] = PRIMAIRE
-    classe[entre(classe_enquete, Classe.SIXIEME, Classe.TERMINALE)] = SECONDAIRE
-    classe[entre(classe_enquete, Classe.SUPERIEUR_1RE_ANNEE, Classe.SUPERIEUR_6E_ANNEE_ET_PLUS)] = SUPERIEUR
+@variable
+def affilie(e13_1, e13_2, e13_3, e13_4, e13_5):
+    """Affilié à une caisse (IPRES, CSS…)."""
+    return pd.concat([e13_1, e13_2, e13_3, e13_4, e13_5], axis=1).eq(1).any(axis=1)
 
-    return pd.DataFrame(
-        {
-            "cov_i_lien_cm": lien,
-            "cov_i_statut_matrimonial": statut,
-            "cov_i_classe_frequente": classe,
-            "cov_i_type_ecole": recoder(
-                etablissement,
-                [
-                    (ECOLE_PUBLIQUE, etablissement == Etablissement.PUBLIC),
-                    (
-                        ECOLE_PRIVEE,
-                        (etablissement >= Etablissement.FRANCO_ARABE) & (etablissement <= Etablissement.NON_DECLARE),
-                    ),
-                ],
+
+@variable
+def cov_i_secteur_publique_prive(salarie, affilie, public):
+    sortie = vide(salarie.index)
+    sortie[salarie & affilie & (public == 1)] = SECTEUR_PUBLIC
+    sortie[salarie & affilie & (public == 0)] = SECTEUR_PRIVE
+    return sortie
+
+
+@variable
+def cov_i_secteur_formel_informel(cov_i_secteur_publique_prive, salarie):
+    sortie = vide(salarie.index)
+    sortie[cov_i_secteur_publique_prive.notna()] = FORMEL
+    sortie[cov_i_secteur_publique_prive.isna() & salarie] = INFORMEL
+    return sortie
+
+
+@variable
+def branche_alimentaire(e20):
+    return e20 == Branche.INDUSTRIES_ALIMENTAIRES
+
+
+@variable
+def branche_autres_produits(e20):
+    return (e20 != Branche.INDUSTRIES_ALIMENTAIRES) & le(e20, Branche.COMMERCE_DE_DETAIL)
+
+
+@variable
+def branche_services(e20):
+    return (e20 > Branche.COMMERCE_DE_DETAIL) & e20.notna()
+
+
+@variable
+def sect(
+    agricole,
+    salarie,
+    independant,
+    cov_i_secteur_formel_informel,
+    profession_liberale,
+    branche_alimentaire,
+    branche_autres_produits,
+    branche_services,
+    age,
+):
+    """Secteur détaillé (« sect » du do-file)."""
+    formel = cov_i_secteur_formel_informel
+    sortie = vide(age.index)
+    sortie[~agricole & salarie & (formel == FORMEL)] = SECT_SALARIE_FORMEL
+    sortie[~agricole & salarie & (formel == INFORMEL)] = SECT_SALARIE_INFORMEL
+    sortie[~agricole & independant & ~profession_liberale & branche_alimentaire] = SECT_CGU_COMMERCE_A
+    sortie[~agricole & independant & ~profession_liberale & branche_autres_produits] = SECT_CGU_COMMERCE_B
+    sortie[~agricole & independant & ~profession_liberale & branche_services] = SECT_CGU_SERVICES
+    sortie[~agricole & independant & profession_liberale] = SECT_PROFESSION_LIBERALE
+    sortie[agricole] = SECT_AGRICOLE
+    sortie[lt(age, AGE_ACTIF_MIN)] = np.nan
+    # « Tous les inclassables sont des indépendants » : codes repris tels quels du do-file (3, 4, 5, décalés d'un
+    # cran par rapport aux indépendants classés : question ouverte).
+    inclassable = sortie.isna() & formel.isna() & (age > AGE_ACTIF_MIN) & age.notna() & ~profession_liberale
+    sortie[inclassable & branche_alimentaire] = SECT_SALARIE_INFORMEL
+    sortie[inclassable & branche_autres_produits] = SECT_CGU_COMMERCE_A
+    sortie[inclassable & branche_services] = SECT_CGU_COMMERCE_B
+    return sortie
+
+
+@variable
+def branche_agregee(e20):
+    """recode e20 (1 2 5 = agriculture) (3 4 6/45 = industrie) (0 46/99 = services) ; autres valeurs recopiées."""
+    return recoder(
+        e20,
+        [
+            (CALAGE_AGRICULTURE, e20.isin(BRANCHES_AGRICOLES)),
+            (CALAGE_INDUSTRIE, e20.isin([3, 4]) | ((e20 >= 6) & (e20 <= Branche.CONSTRUCTION))),
+            (
+                CALAGE_SERVICE,
+                (e20 == Branche.AUTRE) | ((e20 >= 46) & (e20 <= Branche.ORGANISATIONS_EXTRATERRITORIALES)),
             ),
-            "cov_i_cadre": recoder(
-                csp_enquete,
-                [
-                    (CADRE, csp_enquete.isin([Csp.CADRE_SUPERIEUR, Csp.CADRE_MOYEN])),
-                    (NON_CADRE, (csp_enquete >= Csp.EMPLOYE_QUALIFIE) & (csp_enquete <= 99)),
-                ],
-            ),
-            "cov_i_sexe": individus.b2,
-        }
+        ],
     )
 
 
-def donnees_menage(enquete):
-    menages = pd.read_stata(enquete / FICHIER_MENAGES, convert_categoricals=False)
-    return pd.DataFrame(
-        {
-            "a07b": menages.a07b,
-            "a08": menages.a08,
-            "cov_m_urbain_rural": menages.milieu,
-            # P2_1..P2_8 : montants reçus des programmes sociaux (nutrition, emploi des jeunes, bourses…).
-            "transferts_sociaux": rowtotal(*[menages[c] for c in menages.columns if c.startswith("P2_")]),
-            # I8_1..I8_3 : valeur des produits agricoles, d'élevage et de pêche autoconsommés.
-            "autoconsommation": rowtotal(*[menages[c] for c in menages.columns if c.startswith("I8_")]),
-        }
-    )
+@variable
+def cov_i_secteur_calage(sect, branche_agregee):
+    non_agricole_classe = (sect >= SECT_SALARIE_FORMEL) & sect.notna()
+    sortie = vide(sect.index)
+    sortie[sect == SECT_AGRICOLE] = CALAGE_AGRICULTURE
+    sortie[non_agricole_classe & (branche_agregee == CALAGE_INDUSTRIE)] = CALAGE_INDUSTRIE
+    sortie[non_agricole_classe & (branche_agregee == CALAGE_SERVICE)] = CALAGE_SERVICE
+    return sortie
 
 
-def construire_revenus(enquete, consommation):
-    """Table individuelle équivalente à TaxeIneq_inc_harm_SEN.dta (codes numériques ; étiquettes : ETIQUETTES)."""
-    individus = charges_annuelles(numeros_des_parents(lire_individus(enquete)))
-    impot_upi = individus.e24i_annuel  # e24i : impôts et taxes de l'unité de production
-    contribuable = ((impot_upi > 0) & impot_upi.notna()).astype(float)
-    revenu_activite = revenu_activite_annuel(individus)
-    s = secteurs(individus)
-    sect, public = s.sect, s.public
-    hors_emploi = revenus_hors_emploi(individus)
-    transferts = transferts_recus(individus)
+@variable
+def cov_i_secteur_activite(sect):
+    sortie = sect.where(sect <= SECT_SALARIE_INFORMEL)
+    sortie[sect.isin(SECTS_INDEPENDANTS)] = INDEPENDANT
+    return sortie
 
-    salaires_publics = f32(public * revenu_activite).where(sect == SECT_SALARIE_FORMEL).fillna(0)
-    salaires_prives = f32((1 - public) * revenu_activite).where(sect == SECT_SALARIE_FORMEL).fillna(0)
-    revenu_independant = revenu_activite.where(sect.isin(SECTS_INDEPENDANTS))
-    secteur_activite = sect.where(sect <= SECT_SALARIE_INFORMEL)
-    secteur_activite[sect.isin(SECTS_INDEPENDANTS)] = INDEPENDANT
-    categorie_cgu = vide(individus.index)
+
+@variable
+def impot_upi(e24i_1, e24i_2):
+    """e24i : impôts et taxes de l'unité de production, ramenés à l'année selon la périodicité déclarée."""
+    multiplicateurs = {Periodicite.AN: 1, Periodicite.JOUR: 52 * 5, Periodicite.SEMAINE: 52, Periodicite.MOIS: 12}
+    annuel = vide(e24i_1.index)
+    for periodicite, multiplicateur in multiplicateurs.items():
+        annuel = annuel.where(e24i_2 != periodicite, f32(e24i_1 * multiplicateur))
+    annuel = annuel.where(annuel != 1e9, f32(annuel / 1e3))  # « correction akim »
+    return annuel.fillna(0)
+
+
+@variable
+def contribuable(impot_upi):
+    return ((impot_upi > 0) & impot_upi.notna()).astype(float)
+
+
+@variable
+def cov_i_categorie_CGU(cov_i_secteur_activite, sect, contribuable):  # noqa: N802 (nom de la colonne du fichier livré)
+    sortie = vide(sect.index)
     for categorie, code_sect in (
         (CGU_COMMERCE_PRODUCTION_A, SECT_CGU_COMMERCE_A),
         (CGU_COMMERCE_PRODUCTION_B, SECT_CGU_COMMERCE_B),
         (CGU_SERVICES, SECT_CGU_SERVICES),
     ):
-        categorie_cgu[(secteur_activite == INDEPENDANT) & (sect == code_sect) & (contribuable == 1)] = categorie
+        sortie[(cov_i_secteur_activite == INDEPENDANT) & (sect == code_sect) & (contribuable == 1)] = categorie
+    return sortie
 
-    table = pd.concat(
+
+@variable
+def cov_i_taxe_Ntaxe(contribuable, cov_i_secteur_activite):  # noqa: N802 (nom de la colonne du fichier livré)
+    """« secteur 3 à 6 » : seuls les codes 3 (salarié informel) et 4 (indépendant) existent."""
+    concerne = entre(cov_i_secteur_activite, SALARIE_INFORMEL, 6)
+    valeurs = np.where((contribuable == 1) & concerne, 1, np.where((contribuable == 0) & concerne, 0, np.nan))
+    return pd.Series(valeurs, index=contribuable.index)
+
+
+# --- Revenus d'activité ---
+
+
+@variable
+def salaires_formels(public, revenu_activite, sect):
+    salaires_publics = f32(public * revenu_activite).where(sect == SECT_SALARIE_FORMEL).fillna(0)
+    salaires_prives = f32((1 - public) * revenu_activite).where(sect == SECT_SALARIE_FORMEL).fillna(0)
+    return rowtotal(salaires_prives, salaires_publics)
+
+
+@variable
+def salaires_informels(revenu_activite, sect):
+    return revenu_activite.where(sect == SECT_SALARIE_INFORMEL).fillna(0)
+
+
+@variable
+def revenu_independant(revenu_activite, sect):
+    return revenu_activite.where(sect.isin(SECTS_INDEPENDANTS))
+
+
+@variable
+def independants_taxes(revenu_independant, contribuable):
+    return revenu_independant.where(contribuable == 1).fillna(0)
+
+
+@variable
+def independants_non_taxes(revenu_independant, contribuable):
+    return revenu_independant.where(contribuable == 0).fillna(0)
+
+
+@variable
+def revenus_agricoles(revenu_activite, sect):
+    return revenu_activite.where(sect == SECT_AGRICOLE).fillna(0)
+
+
+# --- Revenus hors emploi (fr2a ventilé selon fr1) ---
+
+
+@variable
+def montant_hors_emploi(fr2a, source_hors_emploi):
+    """Montants aberrants (> 10 millions) remplacés par la moyenne."""
+    montant = fr2a.where(~source_hors_emploi.isin([Source.NON_CONCERNE, Source.NON_DECLARE]))
+    return montant.where(~((montant > REVENU_HORS_EMPLOI_PLAFOND) & montant.notna()), f32(montant.mean()))
+
+
+def _selon_source(montant, source, *sources):
+    return montant.where(source.isin(sources)).fillna(0)
+
+
+@variable
+def hors_emploi_commission(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.COMMISSION_HONORAIRES)
+
+
+@variable
+def hors_emploi_retraite(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.RETRAITE)
+
+
+@variable
+def pension_invalidite(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.PENSION_INVALIDITE)
+
+
+@variable
+def hors_emploi_location_immobiliere(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.LOCATION_IMMOBILIERE)
+
+
+@variable
+def hors_emploi_location_vehicule(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.LOCATION_VEHICULE)
+
+
+@variable
+def hors_emploi_autre(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.AUTRE_NON_MONETAIRE, Source.AUTRE_MONETAIRE)
+
+
+@variable
+def hors_emploi_actions(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.ACTIONS_OBLIGATIONS)
+
+
+@variable
+def hors_emploi_interets(montant_hors_emploi, source_hors_emploi):
+    return _selon_source(montant_hors_emploi, source_hors_emploi, Source.INTERETS)
+
+
+@variable
+def autres_revenus(hors_emploi_commission, hors_emploi_location_vehicule, hors_emploi_autre, e14b, d5):
+    """e14b : revenu de l'activité secondaire ; d5 : prestations d'assurance maladie."""
+    return rowtotal(rowtotal(hors_emploi_commission, hors_emploi_location_vehicule, hors_emploi_autre), e14b, d5)
+
+
+@variable
+def autres_revenus_capital(hors_emploi_actions, hors_emploi_interets):
+    return rowtotal(hors_emploi_actions, hors_emploi_interets)
+
+
+# --- Transferts reçus (ftr2) selon l'expéditeur (ftr7) et sa résidence (ftr8) ---
+
+
+@variable
+def expediteur_a_l_etranger(ftr8):
+    return (ftr8 > ResidenceExpediteur.RURAL) & ftr8.notna()
+
+
+@variable
+def expediteur_au_senegal(ftr8):
+    return le(ftr8, ResidenceExpediteur.RURAL)
+
+
+def _selon(montant, condition):
+    return montant.where(condition).fillna(0)
+
+
+# Reprise du do-file : pour un expéditeur non renseigné (une personne), le montant est réaffecté sans recodage des
+# manquants (un ftr2 manquant reste manquant, sans effet sur les sommes).
+
+
+@variable
+def transferts_personnes_etranger(transfert_recu, ftr7, expediteur_a_l_etranger):
+    personne = ftr7.isin(EXPEDITEURS_PERSONNES)
+    return _selon(transfert_recu, expediteur_a_l_etranger & personne).where(
+        ~(expediteur_a_l_etranger & ftr7.isna()), transfert_recu
+    )
+
+
+@variable
+def transferts_personnes_senegal(transfert_recu, ftr7, expediteur_au_senegal):
+    personne = ftr7.isin(EXPEDITEURS_PERSONNES)
+    return _selon(transfert_recu, expediteur_au_senegal & personne).where(
+        ~(expediteur_au_senegal & ftr7.isna()), transfert_recu
+    )
+
+
+@variable
+def transferts_organisations_etranger(transfert_recu, ftr7, expediteur_a_l_etranger):
+    return _selon(transfert_recu, expediteur_a_l_etranger & ftr7.isin(EXPEDITEURS_ORGANISATIONS))
+
+
+@variable
+def transferts_organisations_senegal(transfert_recu, ftr7, expediteur_au_senegal):
+    return _selon(transfert_recu, expediteur_au_senegal & ftr7.isin(EXPEDITEURS_ORGANISATIONS))
+
+
+@variable
+def transferts_etat_etranger(transfert_recu, ftr7, expediteur_a_l_etranger):
+    return _selon(transfert_recu, expediteur_a_l_etranger & (ftr7 == EXPEDITEUR_ETAT))
+
+
+@variable
+def autres_transferts(
+    transferts_personnes_senegal,
+    transferts_personnes_etranger,
+    transferts_organisations_senegal,
+    transferts_organisations_etranger,
+    transferts_etat_etranger,
+):
+    return rowtotal(
+        transferts_personnes_senegal,
+        transferts_personnes_etranger,
+        transferts_organisations_senegal,
+        transferts_organisations_etranger,
+        transferts_etat_etranger,
+    )
+
+
+# --- Covariables de l'individu ---
+
+
+@variable
+def cov_i_lien_cm(b1):
+    sortie = vide(b1.index)
+    for code in (LienParente.CHEF, LienParente.CONJOINT, LienParente.ENFANT, LienParente.PERE_MERE):
+        sortie[b1 == code] = code
+    sortie[entre(b1, LienParente.FRERE_SOEUR, LienParente.AUTRE_PARENT)] = 5
+    sortie[b1 == LienParente.NON_APPARENTE] = 6
+    sortie[b1 == LienParente.DOMESTIQUE] = 7
+    return sortie
+
+
+@variable
+def cov_i_statut_matrimonial(b4):
+    sortie = vide(b4.index)
+    sortie[le(b4, SituationMatrimoniale.MARIE_4_EPOUSES_ET_PLUS) | (b4 == SituationMatrimoniale.CONCUBINAGE)] = MARIE
+    sortie[b4 == SituationMatrimoniale.CELIBATAIRE] = CELIBATAIRE
+    sortie[b4.isin([SituationMatrimoniale.VEUF, SituationMatrimoniale.DIVORCE])] = VEUF_DIVORCE
+    sortie[b4.isna()] = NON_CONCERNE
+    return sortie
+
+
+@variable
+def cov_i_classe_frequente(c9):
+    sortie = vide(c9.index)
+    sortie[c9 == Classe.MATERNELLE] = MATERNELLE
+    sortie[entre(c9, Classe.CI, Classe.CM2)] = PRIMAIRE
+    sortie[entre(c9, Classe.SIXIEME, Classe.TERMINALE)] = SECONDAIRE
+    sortie[entre(c9, Classe.SUPERIEUR_1RE_ANNEE, Classe.SUPERIEUR_6E_ANNEE_ET_PLUS)] = SUPERIEUR
+    return sortie
+
+
+@variable
+def cov_i_type_ecole(c10):
+    return recoder(
+        c10,
         [
-            pd.DataFrame(
-                {
-                    "a07b": individus.a07b,
-                    "a08": individus.a08,
-                    "numpers": individus.numpers,
-                    "pond_i": individus.poids3_a,
-                    "cov_m_region": individus.reg,
-                    "cov_i_age": individus.age,
-                    "cov_i_no_pere": individus.cov_i_no_pere,
-                    "cov_i_no_mere": individus.cov_i_no_mere,
-                    "cov_i_secteur_publique_prive": s.public_prive,
-                    "cov_i_secteur_formel_informel": s.formel,
-                    "cov_i_secteur_calage": s.calage,
-                    "cov_i_secteur_activite": secteur_activite,
-                    "cov_i_categorie_CGU": categorie_cgu,
-                    "contribuable": contribuable,
-                    "rev_i_salaires_formels": rowtotal(salaires_prives, salaires_publics),
-                    "rev_i_salaires_informels": revenu_activite.where(sect == SECT_SALARIE_INFORMEL).fillna(0),
-                    "rev_i_independants_taxe": revenu_independant.where(contribuable == 1).fillna(0),
-                    "rev_i_independants_Ntaxe": revenu_independant.where(contribuable == 0).fillna(0),
-                    "rev_i_agricoles": revenu_activite.where(sect == SECT_AGRICOLE).fillna(0),
-                    "rev_i_locatifs": hors_emploi["location_immobiliere"],
-                    "rev_i_pensions": hors_emploi["retraite"],
-                    "rev_i_autres_revenus_capital": rowtotal(hors_emploi["actions"], hors_emploi["interets"]),
-                    "rev_i_autres": rowtotal(
-                        rowtotal(hors_emploi["commission"], hors_emploi["location_vehicule"], hors_emploi["autre"]),
-                        individus.e14b,  # revenu de l'activité secondaire
-                        individus.d5,  # prestations d'assurance maladie
-                    ),
-                    "rev_i_autres_transferts": rowtotal(
-                        transferts["personnes_senegal"],
-                        transferts["personnes_etranger"],
-                        transferts["organisations_senegal"],
-                        transferts["organisations_etranger"],
-                        transferts["etat_etranger"],
-                    ),
-                    "bourse": individus.c12,
-                    "pension_invalidite": hors_emploi["pension_invalidite"],
-                }
-            ),
-            covariables_individu(individus),
+            (ECOLE_PUBLIQUE, c10 == Etablissement.PUBLIC),
+            (ECOLE_PRIVEE, (c10 >= Etablissement.FRANCO_ARABE) & (c10 <= Etablissement.NON_DECLARE)),
         ],
-        axis=1,
-    )
-    table["cov_m_taille"] = table.groupby(["a07b", "a08"]).a07b.transform("size").astype(float)
-
-    table = table.merge(donnees_menage(enquete), on=["a07b", "a08"], how="inner")
-    table["hh_id"] = chaine(table.a07b) + "0" + chaine(table.a08)
-    table["pers_id"] = table.hh_id + "0" + chaine(table.numpers)
-
-    loyer = consommation.loc[consommation.prod_id == PRODUIT_LOYER_IMPUTE, ["hh_id", "depense"]]
-    # merge m:1 sans « keep » : un loyer sans individu donnerait une ligne sans personne (aucune en 2011).
-    table = table.merge(loyer.rename(columns={"depense": "loyer_impute"}), on="hh_id", how="outer")
-    par_durabilite = consommation.groupby(["hh_id", "durable"]).depense.sum().unstack("durable")
-    non_durables, durables = par_durabilite.get(0.0), par_durabilite.get(1.0)
-    conso = pd.DataFrame(
-        {
-            "cov_m_conso": non_durables,
-            "cov_m_conso_inclu_equipement": rowtotal(non_durables, durables),
-        }
-    )
-    table = table.merge(conso, left_on="hh_id", right_index=True, how="left")
-
-    # Grandeurs du ménage réparties également entre ses membres.
-    taille = table.cov_m_taille
-    table["rev_i_autoconsommation"] = f32(table.autoconsommation / taille)
-    table["rev_i_loyers_imputes"] = f32(table.loyer_impute / taille)
-    table["rev_i_transferts_publics"] = rowtotal(
-        table.bourse, table.pension_invalidite, f32(table.transferts_sociaux / taille)
-    )
-    # « secteur 3 à 6 » : seuls les codes 3 (salarié informel) et 4 (indépendant) existent.
-    concerne = entre(table.cov_i_secteur_activite, SALARIE_INFORMEL, 6)
-    table["cov_i_taxe_Ntaxe"] = np.where(
-        (table.contribuable == 1) & concerne, 1, np.where((table.contribuable == 0) & concerne, 0, np.nan)
     )
 
-    revenus = [c for c in table.columns if c.startswith("rev_i_")]
-    for variable in revenus + ["cov_m_conso"]:
-        table[variable] = corriger_aberrants(table[variable], SEUIL_ABERRANTS)
-    for variable in revenus:
-        table[variable] = f32(table[variable])
-    colonnes = ["hh_id", "pers_id", "pond_i"] + [c for c in table.columns if c.startswith(("rev_i_", "cov_"))]
-    return table[colonnes].reset_index(drop=True)
+
+@variable
+def cov_i_cadre(e12):
+    return recoder(
+        e12,
+        [
+            (CADRE, e12.isin([Csp.CADRE_SUPERIEUR, Csp.CADRE_MOYEN])),
+            (NON_CADRE, (e12 >= Csp.EMPLOYE_QUALIFIE) & (e12 <= 99)),
+        ],
+    )
+
+
+# --- Grandeurs du ménage (fichier ménage, consommation), recopiées ou réparties entre ses membres ---
+
+
+@variable
+def cov_m_taille(a07b, a08):
+    return pd.DataFrame({"a07b": a07b, "a08": a08}).groupby(["a07b", "a08"]).a07b.transform("size").astype(float)
+
+
+@variable
+def cov_m_urbain_rural(a07b, a08, menages):
+    return au_menage(a07b, a08, menages, menages.milieu)
+
+
+@variable
+def transferts_sociaux(a07b, a08, menages):
+    """P2_1..P2_8 : montants reçus des programmes sociaux (nutrition, emploi des jeunes, bourses…)."""
+    return au_menage(a07b, a08, menages, rowtotal(*[menages[c] for c in menages.columns if c.startswith("P2_")]))
+
+
+@variable
+def autoconsommation(a07b, a08, menages):
+    """I8_1..I8_3 : valeur des produits agricoles, d'élevage et de pêche autoconsommés."""
+    return au_menage(a07b, a08, menages, rowtotal(*[menages[c] for c in menages.columns if c.startswith("I8_")]))
+
+
+@variable
+def loyer_impute(hh_id, consommation):
+    loyer = consommation.loc[consommation.prod_id == PRODUIT_LOYER_IMPUTE].set_index("hh_id").depense
+    return hh_id.map(loyer)
+
+
+@variable
+def consommation_par_durabilite(consommation):
+    """Table du ménage (index hh_id) : colonnes 0.0 (non durables) et 1.0 (durables)."""
+    return consommation.groupby(["hh_id", "durable"]).depense.sum().unstack("durable")
+
+
+@variable
+def consommation_non_durable(hh_id, consommation_par_durabilite):
+    return hh_id.map(consommation_par_durabilite.get(0.0))
+
+
+@variable
+def cov_m_conso_inclu_equipement(hh_id, consommation_par_durabilite):
+    par_durabilite = consommation_par_durabilite
+    return hh_id.map(rowtotal(par_durabilite.get(0.0), par_durabilite.get(1.0)))
+
+
+@variable
+def autoconsommation_par_personne(autoconsommation, cov_m_taille):
+    return f32(autoconsommation / cov_m_taille)
+
+
+@variable
+def loyer_impute_par_personne(loyer_impute, cov_m_taille):
+    return f32(loyer_impute / cov_m_taille)
+
+
+@variable
+def transferts_publics(c12, pension_invalidite, transferts_sociaux, cov_m_taille):
+    """c12 : bourse ; transferts des programmes sociaux répartis entre les membres."""
+    return rowtotal(c12, pension_invalidite, f32(transferts_sociaux / cov_m_taille))
+
+
+# --- Colonnes produites : montants après correction des valeurs aberrantes, dans l'ordre du fichier produit ---
+
+
+@variable
+def rev_i_salaires_formels(salaires_formels, ordre_lignes):
+    return corriger(salaires_formels, ordre_lignes)
+
+
+@variable
+def rev_i_salaires_informels(salaires_informels, ordre_lignes):
+    return corriger(salaires_informels, ordre_lignes)
+
+
+@variable
+def rev_i_independants_taxe(independants_taxes, ordre_lignes):
+    return corriger(independants_taxes, ordre_lignes)
+
+
+@variable
+def rev_i_independants_Ntaxe(independants_non_taxes, ordre_lignes):  # noqa: N802 (nom de la colonne du fichier livré)
+    return corriger(independants_non_taxes, ordre_lignes)
+
+
+@variable
+def rev_i_agricoles(revenus_agricoles, ordre_lignes):
+    return corriger(revenus_agricoles, ordre_lignes)
+
+
+@variable
+def rev_i_locatifs(hors_emploi_location_immobiliere, ordre_lignes):
+    return corriger(hors_emploi_location_immobiliere, ordre_lignes)
+
+
+@variable
+def rev_i_pensions(hors_emploi_retraite, ordre_lignes):
+    return corriger(hors_emploi_retraite, ordre_lignes)
+
+
+@variable
+def rev_i_autres_revenus_capital(autres_revenus_capital, ordre_lignes):
+    return corriger(autres_revenus_capital, ordre_lignes)
+
+
+@variable
+def rev_i_autres(autres_revenus, ordre_lignes):
+    return corriger(autres_revenus, ordre_lignes)
+
+
+@variable
+def rev_i_autres_transferts(autres_transferts, ordre_lignes):
+    return corriger(autres_transferts, ordre_lignes)
+
+
+@variable
+def rev_i_autoconsommation(autoconsommation_par_personne, ordre_lignes):
+    return corriger(autoconsommation_par_personne, ordre_lignes)
+
+
+@variable
+def rev_i_loyers_imputes(loyer_impute_par_personne, ordre_lignes):
+    return corriger(loyer_impute_par_personne, ordre_lignes)
+
+
+@variable
+def rev_i_transferts_publics(transferts_publics, ordre_lignes):
+    return corriger(transferts_publics, ordre_lignes)
+
+
+@variable
+def cov_m_conso(consommation_non_durable, ordre_lignes):
+    return corriger(consommation_non_durable, ordre_lignes, simple_precision=False)
+
+
+# --- Assemblage ---
+
+COLONNES = [
+    "hh_id",
+    "pers_id",
+    "pond_i",
+    "cov_m_region",
+    "cov_i_age",
+    "cov_i_no_pere",
+    "cov_i_no_mere",
+    "cov_i_secteur_publique_prive",
+    "cov_i_secteur_formel_informel",
+    "cov_i_secteur_calage",
+    "cov_i_secteur_activite",
+    "cov_i_categorie_CGU",
+    "rev_i_salaires_formels",
+    "rev_i_salaires_informels",
+    "rev_i_independants_taxe",
+    "rev_i_independants_Ntaxe",
+    "rev_i_agricoles",
+    "rev_i_locatifs",
+    "rev_i_pensions",
+    "rev_i_autres_revenus_capital",
+    "rev_i_autres",
+    "rev_i_autres_transferts",
+    "cov_i_lien_cm",
+    "cov_i_statut_matrimonial",
+    "cov_i_classe_frequente",
+    "cov_i_type_ecole",
+    "cov_i_cadre",
+    "cov_i_sexe",
+    "cov_m_taille",
+    "cov_m_urbain_rural",
+    "cov_m_conso",
+    "cov_m_conso_inclu_equipement",
+    "rev_i_autoconsommation",
+    "rev_i_loyers_imputes",
+    "rev_i_transferts_publics",
+    "cov_i_taxe_Ntaxe",
+]
+
+GRAPHE = Graphe(sys.modules[__name__])
+
+
+def entrees(enquete, consommation):
+    """Entrées du graphe : variables du fichier individus, fichier ménage (``menages``), ``consommation``."""
+    individus = pd.read_stata(enquete / FICHIER_INDIVIDUS, convert_categoricals=False)
+    donnees = dict(individus.items())
+    donnees["menages"] = pd.read_stata(enquete / FICHIER_MENAGES, convert_categoricals=False)
+    donnees["consommation"] = consommation
+    return donnees
+
+
+def calculer(enquete, consommation, cibles=COLONNES, cache=None):
+    """Toutes les variables nécessaires aux ``cibles`` (``{nom: valeur}``, intermédiaires comprises)."""
+    return GRAPHE.calculer(list(cibles) + ["ordre_lignes"], entrees(enquete, consommation), cache)
+
+
+def construire_revenus(enquete, consommation):
+    """Table individuelle équivalente à TaxeIneq_inc_harm_SEN.dta (codes numériques ; étiquettes : ETIQUETTES)."""
+    valeurs = calculer(enquete, consommation)
+    lignes = valeurs["ordre_lignes"]
+    table = pd.DataFrame({c: valeurs[c].reindex(lignes) for c in COLONNES})
+    return table.reset_index(drop=True)
