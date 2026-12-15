@@ -22,7 +22,7 @@ from openfisca_senegal.data.consommation import GRAPHE as GRAPHE_CONSOMMATION
 from openfisca_senegal.data.consommation import construire_consommation
 from openfisca_senegal.data.esps_2011 import FICHIER_EQUIPEMENTS, FICHIER_INDIVIDUS, FICHIER_MENAGES
 from openfisca_senegal.data.lignage_esps_2011 import CONSOMMATION, LIGNAGE, REVENUS
-from openfisca_senegal.data.revenus import ETIQUETTES, GRAPHE, calculer, construire_revenus
+from openfisca_senegal.data.revenus import COLONNES, ETIQUETTES, GRAPHE, calculer, construire_revenus
 
 FICHIER_CONSOMMATION = "TaxeIneq_prdt_SEN.dta"
 FICHIER_REVENUS = "TaxeIneq_inc_harm_SEN.dta"
@@ -104,6 +104,7 @@ def main(argv=None):
     p = sous.add_parser("graphe", help="Graphe des variables des revenus (Mermaid), réduit transitivement")
     p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
     p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
+    p.add_argument("--contracter", action="store_true", help="Chaînes linéaires repliées dans le libellé des arêtes")
     p.add_argument("--consommation", action="store_true", help="Graphe des tables de la consommation")
     p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue (ex. ordre_lignes)")
     p = sous.add_parser("fiche", help="Fiche d'une variable des revenus (étape, dépendances, entrées brutes)")
@@ -118,7 +119,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.commande == "graphe":
         graphe = GRAPHE_CONSOMMATION if args.consommation else GRAPHE
-        print(graphe.mermaid(args.cibles or None, compact=not args.complet, sans=args.sans), end="")
+        garder = ["consommation"] if args.consommation else COLONNES
+        print(
+            graphe.mermaid(
+                args.cibles or None, compact=not args.complet, sans=args.sans, contracter=args.contracter, garder=garder
+            ),
+            end="",
+        )
         return
     if args.commande == "fiche":
         print((GRAPHE_CONSOMMATION if args.consommation else GRAPHE).fiche(args.variable, args.sans))

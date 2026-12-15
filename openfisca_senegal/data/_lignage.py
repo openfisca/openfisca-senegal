@@ -464,14 +464,50 @@ class Graphe:
                 garder.append((d, nom))
         return garder
 
-    def mermaid(self, cibles=None, compact=True, sans=()):
+    def contracter_chaines(self, aretes, garder=()):
+        """Arêtes ``(source, intermediaires, destination)`` où chaque chaîne de variables calculées à une seule arête
+        entrante et une seule sortante est repliée (``a -> b -> c -> d`` devient ``(a, (b, c), d)``). Les entrées et
+        les variables ``garder`` (ex. les cibles) ne sont jamais repliées."""
+        sortantes, entrantes = {}, {}
+        for d, n in aretes:
+            sortantes.setdefault(d, []).append(n)
+            entrantes.setdefault(n, []).append(d)
+
+        def repliable(n):
+            return (
+                n in self.noeuds
+                and n not in garder
+                and len(entrantes.get(n, [])) == 1
+                and len(sortantes.get(n, [])) == 1
+            )
+
+        sortie = []
+        for d, n in aretes:
+            if repliable(d):
+                continue  # arête interne d'une chaîne : émise depuis le début de la chaîne
+            milieu = []
+            while repliable(n):
+                milieu.append(n)
+                n = sortantes[n][0]
+            sortie.append((d, tuple(milieu), n))
+        return sortie
+
+    def mermaid(self, cibles=None, compact=True, sans=(), contracter=False, garder=()):
         """Diagramme Mermaid du graphe (de la tranche des ``cibles``), réduit transitivement si ``compact``, sans les
-        variables ``sans`` (voir :meth:`amont`)."""
+        variables ``sans`` (voir :meth:`amont`) ; chaînes repliées dans le libellé des arêtes si ``contracter`` (voir
+        :meth:`contracter_chaines` ; les ``cibles`` et les variables ``garder``, ex. les colonnes produites, restent
+        visibles)."""
         aretes = self.reduction_transitive(cibles, sans) if compact else self.aretes(cibles, sans)
         lignes = ["flowchart LR"]
         for e in sorted({d for d, _ in aretes} - set(self.noeuds)):
             lignes.append(f"  {e}[/{e}/]")
-        lignes += [f"  {d} --> {n}" for d, n in aretes]
+        if contracter:
+            chaines = self.contracter_chaines(aretes, garder=set(cibles or ()) | set(garder))
+            lignes += [
+                f"  {d} -->|{', '.join(milieu)}| {n}" if milieu else f"  {d} --> {n}" for d, milieu, n in chaines
+            ]
+        else:
+            lignes += [f"  {d} --> {n}" for d, n in aretes]
         return "\n".join(lignes) + "\n"
 
     def fiche(self, nom, sans=()):
