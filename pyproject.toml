@@ -59,6 +59,7 @@ line-length = 120
 target-version = "py39"
 
 exclude = ["notebooks"]
+force-exclude = true  # vaut aussi pour les fichiers passés par pre-commit
 
 [tool.ruff.lint]
 select = [
@@ -75,6 +76,7 @@ ignore = [
 ]
 
 [tool.ruff.format]
+exclude = ["openfisca_senegal/data/_lignage.py"]  # copie verbatim du socle (test_copie_conforme_du_socle)
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false

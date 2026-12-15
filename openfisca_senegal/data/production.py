@@ -105,27 +105,30 @@ def main(argv=None):
     p.add_argument("cibles", nargs="*", help="Tranche de ces variables (toutes par défaut)")
     p.add_argument("--complet", action="store_true", help="Sans réduction transitive")
     p.add_argument("--consommation", action="store_true", help="Graphe des tables de la consommation")
+    p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue (ex. ordre_lignes)")
     p = sous.add_parser("fiche", help="Fiche d'une variable des revenus (étape, dépendances, entrées brutes)")
     p.add_argument("variable")
     p.add_argument("--consommation", action="store_true", help="Table du graphe de la consommation")
+    p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue (ex. ordre_lignes)")
     p = sous.add_parser("expliquer", help="Valeurs de la tranche d'une variable des revenus pour un individu")
     p.add_argument("variable")
     p.add_argument("pers_id")
+    p.add_argument("--sans", action="append", default=[], help="Variable écartée de la vue (ex. ordre_lignes)")
     p.add_argument("--enquete", required=True, type=Path, help="Dossier DONNEES de l'ESPS 2011")
     args = parser.parse_args(argv)
     if args.commande == "graphe":
         graphe = GRAPHE_CONSOMMATION if args.consommation else GRAPHE
-        print(graphe.mermaid(args.cibles or None, compact=not args.complet), end="")
+        print(graphe.mermaid(args.cibles or None, compact=not args.complet, sans=args.sans), end="")
         return
     if args.commande == "fiche":
-        print((GRAPHE_CONSOMMATION if args.consommation else GRAPHE).fiche(args.variable))
+        print((GRAPHE_CONSOMMATION if args.consommation else GRAPHE).fiche(args.variable, args.sans))
         return
     if args.commande == "expliquer":
         valeurs = calculer(args.enquete, construire_consommation(args.enquete), [args.variable, "pers_id"])
         lignes = valeurs["pers_id"].index[valeurs["pers_id"] == args.pers_id]
         if len(lignes) != 1:
             raise SystemExit(f"pers_id {args.pers_id} : {len(lignes)} individu(s)")
-        print(GRAPHE.expliquer(valeurs, args.variable, lignes[0]))
+        print(GRAPHE.expliquer(valeurs, args.variable, lignes[0], args.sans))
         return
     if args.commande == "lignage":
         print(

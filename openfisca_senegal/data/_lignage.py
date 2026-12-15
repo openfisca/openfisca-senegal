@@ -81,7 +81,9 @@ class Colonne:
 
     def __post_init__(self):
         if self.statut not in STATUTS:
-            raise ValueError(f"{self.nom} : statut inconnu {self.statut!r} (attendu : {sorted(STATUTS)})")
+            raise ValueError(
+                f"{self.nom} : statut inconnu {self.statut!r} (attendu : {sorted(STATUTS)})"
+            )
         if self.statut == "arrondi" and not self.tolerance:
             raise ValueError(f"{self.nom} : statut « arrondi » sans tolérance")
         if self.statut == "conditionnelle" and not self.condition:
@@ -115,8 +117,12 @@ class Lignage:
         """Colonnes produites sans déclaration, et déclarations sans colonne produite."""
         declarees = set(self.fichier(fichier))
         produites = set(colonnes_produites)
-        return [f"{fichier} : colonne produite non déclarée : {c}" for c in sorted(produites - declarees)] + [
-            f"{fichier} : colonne déclarée non produite : {c}" for c in sorted(declarees - produites)
+        return [
+            f"{fichier} : colonne produite non déclarée : {c}"
+            for c in sorted(produites - declarees)
+        ] + [
+            f"{fichier} : colonne déclarée non produite : {c}"
+            for c in sorted(declarees - produites)
         ]
 
     def verifier_etapes(self):
@@ -166,7 +172,9 @@ class Lignage:
             numero = int(ligne)
             if not (1 <= numero <= len(lignes)) or c.motif not in lignes[numero - 1]:
                 trouvees = [i + 1 for i, texte in enumerate(lignes) if c.motif in texte]
-                problemes.append(f"{c.nom} : motif {c.motif!r} absent de {c.reference} (présent lignes {trouvees[:5]})")
+                problemes.append(
+                    f"{c.nom} : motif {c.motif!r} absent de {c.reference} (présent lignes {trouvees[:5]})"
+                )
         return problemes
 
     def verifier_cibles(self, modele, correspondance):
@@ -183,9 +191,13 @@ class Lignage:
             attendue = correspondance.get(colonne)
             declaree = declarees.get(colonne, set())
             if attendue is None:
-                problemes.append(f"{colonne} : cible déclarée {sorted(declaree)} absente de la correspondance")
+                problemes.append(
+                    f"{colonne} : cible déclarée {sorted(declaree)} absente de la correspondance"
+                )
             elif {attendue} != declaree:
-                problemes.append(f"{colonne} : cible déclarée {sorted(declaree)}, correspondance {attendue}")
+                problemes.append(
+                    f"{colonne} : cible déclarée {sorted(declaree)}, correspondance {attendue}"
+                )
         return problemes
 
     # --- comparaison à l'oracle ---
@@ -327,10 +339,13 @@ class Graphe:
                 dependances = tuple(
                     p.name
                     for p in inspect.signature(f).parameters.values()
-                    if p.default is inspect.Parameter.empty and p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
+                    if p.default is inspect.Parameter.empty
+                    and p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
                 )
                 ligne = inspect.getsourcelines(f)[1]
-                self.noeuds[nom] = Noeud(nom, dependances, f"{f.__module__}:{f.__qualname__}", ligne)
+                self.noeuds[nom] = Noeud(
+                    nom, dependances, f"{f.__module__}:{f.__qualname__}", ligne
+                )
                 self.fonctions[nom] = f
         self.ordre()  # refuse les cycles dès la construction
 
@@ -343,9 +358,10 @@ class Graphe:
                     vues.setdefault(d, None)
         return list(vues)
 
-    def entrees_de(self, nom):
-        """Entrées du graphe dont dépend ``nom`` (sa tranche amont), dans l'ordre de :meth:`entrees`."""
-        amont = self.amont([nom])
+    def entrees_de(self, nom, sans=()):
+        """Entrées du graphe dont dépend ``nom`` (sa tranche amont), dans l'ordre de :meth:`entrees`. ``sans`` : voir
+        :meth:`amont`."""
+        amont = self.amont([nom], sans)
         return [e for e in self.entrees() if e in amont]
 
     def dependants(self, nom):
@@ -400,13 +416,14 @@ class Graphe:
                 cache[c] = entrees[c]
         return cache
 
-    def amont(self, cibles):
+    def amont(self, cibles, sans=()):
         """Tout ce dont dépendent les ``cibles`` (elles comprises), entrées comprises : la tranche à relire pour
-        comprendre une cible."""
+        comprendre une cible. ``sans`` : variables écartées de la VUE avec tout ce qu'elles seules apportent (ex. un
+        nœud technique qui fixe l'ordre des lignes) ; le calcul et le lignage déclaré, eux, gardent tout."""
         vues, pile = set(), list(cibles)
         while pile:
             nom = pile.pop()
-            if nom in vues:
+            if nom in vues or nom in sans:
                 continue
             vues.add(nom)
             if nom in self.noeuds:
@@ -430,51 +447,56 @@ class Graphe:
             rang[nom] = 1 + max((rang[d] for d in self.noeuds[nom].dependances), default=-1)
         return rang
 
-    def aretes(self, cibles=None):
-        garder = self.amont(cibles) if cibles is not None else None
-        return [(d, n.nom) for n in self.noeuds.values() if garder is None or n.nom in garder for d in n.dependances]
+    def aretes(self, cibles=None, sans=()):
+        garder = self.amont(cibles if cibles is not None else list(self.noeuds), sans)
+        return [(d, n.nom) for n in self.noeuds.values() if n.nom in garder for d in n.dependances if d in garder]
 
-    def reduction_transitive(self, cibles=None):
+    def reduction_transitive(self, cibles=None, sans=()):
         """Arêtes sans celles qu'un autre chemin implique (``a -> c`` retirée si ``a -> b -> c``) : vue compacte. Les
         lectures d'une entrée sont toutes gardées (ce qu'une fonction lit dans les données brutes ne se cache pas)."""
         garder = []
-        for d, nom in self.aretes(cibles):
+        for d, nom in self.aretes(cibles, sans):
             if d not in self.noeuds:
                 garder.append((d, nom))
                 continue
             autres = [e for e in self.noeuds[nom].dependances if e != d]
-            if not any(d in self.amont([e]) for e in autres):
+            if not any(d in self.amont([e], sans) for e in autres):
                 garder.append((d, nom))
         return garder
 
-    def mermaid(self, cibles=None, compact=True):
-        """Diagramme Mermaid du graphe (de la tranche des ``cibles``), réduit transitivement si ``compact``."""
-        aretes = self.reduction_transitive(cibles) if compact else self.aretes(cibles)
+    def mermaid(self, cibles=None, compact=True, sans=()):
+        """Diagramme Mermaid du graphe (de la tranche des ``cibles``), réduit transitivement si ``compact``, sans les
+        variables ``sans`` (voir :meth:`amont`)."""
+        aretes = self.reduction_transitive(cibles, sans) if compact else self.aretes(cibles, sans)
         lignes = ["flowchart LR"]
         for e in sorted({d for d, _ in aretes} - set(self.noeuds)):
             lignes.append(f"  {e}[/{e}/]")
         lignes += [f"  {d} --> {n}" for d, n in aretes]
         return "\n".join(lignes) + "\n"
 
-    def fiche(self, nom):
-        """Texte court sur une variable : étape, dépendances, dépendants, entrées brutes de sa tranche."""
+    def fiche(self, nom, sans=()):
+        """Texte court sur une variable : étape, dépendances, dépendants, entrées brutes de sa tranche (hors
+        ``sans``, signalées : voir :meth:`amont`)."""
         if nom not in self.noeuds:
             return f"{nom} : entrée ; lue par {', '.join(self.dependants(nom))}"
         n = self.noeuds[nom]
-        brutes = sorted(self.amont([nom]) - set(self.noeuds))
+        brutes = sorted(self.amont([nom], sans) - set(self.noeuds))
+        ecartees = [s for s in sans if s in self.amont([nom]) and s != nom]
         return (
             f"{nom} ({n.etape}, ligne {n.ligne})\n"
             f"  dépend de : {', '.join(n.dependances) or '-'}\n"
             f"  lue par : {', '.join(self.dependants(nom)) or '-'}\n"
             f"  entrées brutes : {', '.join(brutes) or '-'}"
+            + (f"\n  hors vue : {', '.join(ecartees)} (et ce qu'elles seules apportent)" if ecartees else "")
         )
 
-    def expliquer(self, valeurs, nom, ligne):
+    def expliquer(self, valeurs, nom, ligne, sans=()):
         """Provenance de ``nom`` pour une ligne : chaque variable de sa tranche (entrées puis calculées, dans l'ordre
         de calcul) avec sa valeur à l'étiquette ``ligne``. ``valeurs`` : cache rendu par :meth:`calculer`. Les
-        valeurs non indexées par ligne (tables entières, scalaires) sont signalées sans être affichées."""
-        tranche = self.amont([nom])
-        noms = [e for e in self.entrees() if e in tranche] + self.ordre([nom])
+        valeurs non indexées par ligne (tables entières, scalaires) sont signalées sans être affichées. ``sans`` :
+        voir :meth:`amont`."""
+        tranche = self.amont([nom], sans)
+        noms = [e for e in self.entrees() if e in tranche] + [n for n in self.ordre([nom]) if n in tranche]
         rang = self.couches()
         lignes = []
         for n in noms:
@@ -485,7 +507,9 @@ class Graphe:
                 valeur = valeur.item() if hasattr(valeur, "item") else valeur  # scalaire numpy
             elif index is not None:
                 valeur = f"(table {type(valeur).__name__})"
-            sorte = "entrée" if n not in self.noeuds else f"<- {', '.join(self.noeuds[n].dependances)}"
+            sorte = (
+                "entrée" if n not in self.noeuds else f"<- {', '.join(self.noeuds[n].dependances)}"
+            )
             lignes.append(f"{'  ' * rang[n]}{n} = {valeur!r}  [{sorte}]")
         return "\n".join(lignes)
 
@@ -495,7 +519,9 @@ class Graphe:
         côtés sont comparées ; ``egal(a, b)`` dit si deux valeurs concordent."""
         comparees = [n for n in list(self.entrees()) + self.ordre() if n in valeurs and n in oracle]
         divergentes = {n for n in comparees if not egal(valeurs[n], oracle[n])}
-        return [n for n in comparees if n in divergentes and not (self.amont([n]) - {n}) & divergentes]
+        return [
+            n for n in comparees if n in divergentes and not (self.amont([n]) - {n}) & divergentes
+        ]
 
 
 def empreinte_module():
@@ -519,7 +545,9 @@ def main(argv=None):
 
     parser = argparse.ArgumentParser(prog="socle-lignage")
     sous = parser.add_subparsers(dest="commande", required=True)
-    p = sous.add_parser("copie", help="Vérifie qu'une copie du module (dans un paquet) est conforme")
+    p = sous.add_parser(
+        "copie", help="Vérifie qu'une copie du module (dans un paquet) est conforme"
+    )
     p.add_argument("chemins", nargs="+", type=Path)
     args = parser.parse_args(argv)
     ecarts = [str(c) for c in args.chemins if not verifier_copie(c)]
