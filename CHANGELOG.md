@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.20.0
+
+Préparation des données d'enquête en Python ; retrait des anciens modules d'enquête (aucun changement du modèle).
+
+* Nouveau module `openfisca_senegal.data` (extra `data`) : produit, à partir des fichiers bruts de l'ESPS 2011
+  (ANSD), la consommation par ménage et produit et les revenus harmonisés par individu lus par
+  openfisca-ceq-afrique-ouest (`TaxeIneq_prdt_SEN.dta`, `TaxeIneq_inc_harm_SEN.dta`). Réplique des do-files Stata
+  TaxIneq (AFD, 2020) `3a-gen-cons-data.do` et `3b-gen-inc-data.do`. Commande :
+  `python -m openfisca_senegal.data produire --enquete <DONNEES> --sortie <dossier>`.
+* Comparaison aux fichiers Stata livrés : consommation, 281 395 lignes appariées, montants égaux sauf 409 au bruit de
+  la simple précision (<= 0,0625 FCFA) ; revenus, 55 016 individus, 33 colonnes sur 35 strictement égales, les deux
+  colonnes de consommation du ménage au bruit d'arrondi (<= 1 FCFA). Données finales de
+  `openfisca_ceq_afrique_ouest.survey_scenario.build_ceq_data("senegal", 2011)` : 25/25 colonnes individuelles et
+  169/170 colonnes ménage strictement égales (la dernière, `direct_transfers`, à 0,03 FCFA près sur 2 ménages),
+  après appariement sur `pers_id` (l'ordre des individus dans le ménage dépend du tri non stable de Stata).
+* Retrait de `input_data_builder`, `survey_scenarios`, de leurs tests et du carnet `Fake-data-Senegal` : ils lisaient
+  des fichiers intermédiaires (`TaxeIneq_prep_inc_*`) introuvables et n'étaient utilisés ni par
+  openfisca-ceq-afrique-ouest ni par les labs. Extra `survey` remplacé par `data` ; plus de dépendance à
+  OpenFisca-Survey-Manager.
+
 ## 0.19.1
 
 Publication PyPI par éditeur de confiance (OIDC) au lieu d'un jeton ; aucun changement du modèle.

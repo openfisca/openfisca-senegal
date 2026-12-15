@@ -1,0 +1,169 @@
+prod_id,label,poste
+1,Insc./scolarite 09/10,Education
+2,Livres 09/10,Education
+3,Transp. scolaire 09/10,Education
+4,Uniformes 09/10,Education
+5,Autre education 09/10,Education
+28,Tel. mobile orange,Info & Communication
+29,Tel. mobile tigo,Info & Communication
+30,Tel. mobile expresso,Info & Communication
+31,Depenses cybercafe,Info & Communication
+32,Consultation menage,Sante
+33,Medicaments/Pharm. men,Sante
+34,Hospitalisation men.,Sante
+35,Examens med. men.,Sante
+36,Soins medic. men.,Sante
+37,Lunettes/proth. men.,Sante
+38,Materiel trait. men.,Sante
+39,Transp. sante men.,Sante
+40,Autr. sante men.,Sante
+46,Mil,Alimentation
+47,Sorgho,Alimentation
+48,Mais,Alimentation
+49,Fonio,Alimentation
+50,S/prod. mil/mais/sorgho,Alimentation
+51,Riz entier importe,Alimentation
+52,Riz brise importe,Alimentation
+53,Riz local (paddy),Alimentation
+54,Arachide decortiquee,Alimentation
+55,Pate d'arachide,Alimentation
+56,Autres s/p arachide,Alimentation
+57,Huiles de palme,Alimentation
+58,Huiles vegetales,Alimentation
+59,Huiles arachide,Alimentation
+60,Autres huiles,Alimentation
+61,Pate de tomate,Alimentation
+62,Choux,Alimentation
+63,Petites tomates,Alimentation
+64,Oignons,Alimentation
+65,Niebe sec,Alimentation
+66,Manioc frais,Alimentation
+67,Autres legumes,Alimentation
+68,Bouillon,Alimentation
+69,Fruits,Alimentation
+70,Repas hors domicile,Alimentation
+71,Aut. condiments,Alimentation
+72,Poissons frais,Alimentation
+73,Poissons fumes,Alimentation
+74,Poissons seches,Alimentation
+75,Viande de boeuf,Alimentation
+76,Autres viandes,Alimentation
+77,Mouton sur pied,Alimentation
+78,Aut. animaux sur pied,Alimentation
+79,Volaille,Alimentation
+80,Sucre en morceaux,Alimentation
+81,Sucre granule,Alimentation
+82,Cafe en grains,Alimentation
+83,Cafe moulu,Alimentation
+84,The vert,Alimentation
+85,Autres thes/quinqueliba,Alimentation
+86,Boissons non alcoolisees,Alimentation
+87,Jus fruits locaux,Alimentation
+88,Boissons alcoolisees,Alimentation
+89,Pain de ble,Alimentation
+90,Autres pains,Alimentation
+91,Gateaux/biscuits,Alimentation
+92,Lait caille en vrac,Alimentation
+93,Lait poudre en vrac,Alimentation
+94,Lait (concentre ou frais),Alimentation
+95,Autres prod. laitiers,Alimentation
+97,Savon/produits entretien,Logement et charges
+98,Gaz,Combustible
+99,Charbon de bois,Combustible
+100,Bois,Combustible
+101,Loyer,Logement et charges
+102,Bougie,Combustible
+103,Petrole,Combustible
+104,Hygiene/soin corporel,Autres
+105,Cigarette-tabac,Autres
+106,Loisirs,Autres
+107,Domestique,Logement et charges
+108,Petit equip. de maison,Equipement
+109,Vetements,Textile/chaussures/bijoux
+110,Tissus,Textile/chaussures/bijoux
+111,Confection,Textile/chaussures/bijoux
+112,Chaussures,Textile/chaussures/bijoux
+113,Produits cosmetiques,Autres
+114,Carburant,Transport
+115,Aut. dep. entret. vehicules,Transport
+116,Frais de transport,Transport
+117,Rep/entret./modif. logement,Logement et charges
+118,Frais mouture cereales,Alimentation
+120,Const. logement/Terrain,Logement et charges
+121,Ceremonies,Fetes/ceremonies
+122,Fetes,Fetes/ceremonies
+123,Impots/amendes,Autres
+124,Bijoux,Textile/chaussures/bijoux
+125,Biens durables,Equipement
+126,Achat moyen transport,Exclu
+127,Grosses reparation maison,Logement et charges
+129,Eau sur facture,Water/Light
+130,Eau chez voisin,Water/Light
+131,Eau robinet public,Water/Light
+133,Electricite facture,Water/Light
+134,Electricite voisin,Water/Light
+136,Depense vidange,Transport
+137,Depense ordures,Logement et charges
+140,Internet facture,Info & Communication
+141,Cable facture,Info & Communication
+143,Loyer impute,Logement et charges
+201,Autoc. prod. agric.,Alimentation
+202,Autoc. prod. elev.,Alimentation
+203,Autoc. prod. peche,Alimentation
+1001,ventilateur,Equipement
+1002,climatiseur,Equipement
+1003,matelas eponge,Equipement
+1004,matelas ressort,Equipement
+1005,lit,Equipement
+1006,table,Equipement
+1007,chaise,Equipement
+1008,armoire,Equipement
+1009,bibliotheque salon,Equipement
+1010,malle,Equipement
+1011,fauteuil/canape,Equipement
+1012,tapis,Equipement
+1013,moquette,Equipement
+1014,television,Equipement
+1015,Radio,Equipement
+1016,montre/reveil,Equipement
+1017,telephone fixe,Equipement
+1018,telephone portable,Equipement
+1019,ordinateur,Equipement
+1020,lecteur multimedia,Equipement
+1021,parabole,Equipement
+1022,onduleur,Equipement
+1023,fer electrique,Equipement
+1024,cuisiniere moderne,Equipement
+1025,fourneau malgache,Equipement
+1026,fourneau ameliore,Equipement
+1027,machine a laver,Equipement
+1028,chauffe-eau,Equipement
+1029,robot multi-usage,Equipement
+1030,machine a coudre,Equipement
+1031,refrigerateur/Congel,Equipement
+1032,"bouteille gaz 2,7kg",Equipement
+1033,bouteille gaz 6kg,Equipement
+1034,bouteille gaz 12kg,Equipement
+1035,groupe electro.,Equipement
+1036,lampe torche,Equipement
+1037,panneau solaire,Equipement
+1038,bicyclette,Equipement
+1039,motocyclette,Equipement
+1040,voiture,Equipement
+1041,camion,Equipement
+1042,tracteur,Equipement
+1043,charrue,Equipement
+1044,decortiqueuse,Equipement
+1045,charette,Equipement
+1046,pirogue,Equipement
+1047,filet a tourner,Equipement
+1048,"hache, houe",Equipement
+1049,brouette,Equipement
+1050,semoir,Equipement
+1051,pulverisateur,Equipement
+1052,fut d'eau,Equipement
+1053,reservoir eau/Barge,Equipement
+1054,Autres a preciser,Autres
+1055,salon,Equipement
+1056,chambre coucher,Equipement
+1057,transferts versés par le ménage,

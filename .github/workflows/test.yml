@@ -25,7 +25,7 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --extra dev --extra survey --extra notebook
+        run: uv sync --extra dev --extra data --extra notebook
 
       - name: Lint with Ruff
         run: |
