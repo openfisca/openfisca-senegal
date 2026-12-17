@@ -38,24 +38,14 @@ class impot_avant_reduction_famille(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
+    label = "Impôt sur le revenu avant réduction pour charges de famille (revenus de 2013 et après)"
 
-    def formula(individu, period, legislation):
-        salaire = individu("salaire", period, options=[ADD])
-        salaire_abattement = min_(0.3 * salaire, 900000)
-        salaire_imposable = salaire - salaire_abattement
-
-        pension_retraite = individu("pension_retraite", period, options=[ADD])
-        pension_abbattement = max_(pension_retraite * 0.4, 1800000) * (pension_retraite > 0)
-        retraite_imposable = pension_retraite - pension_abbattement
-        benefices_non_salarie = individu("benefices_non_salarie", period, options=[ADD])
-        benefice_abattement = benefices_non_salarie * 0.15
-        benefices_imposable = benefices_non_salarie - benefice_abattement
-
-        revenus_arrondis = floor_divide(salaire_imposable + retraite_imposable + benefices_imposable, 1000) * 1000
-        revenus_imposable = max_(0, revenus_arrondis)
-
-        bareme_impot_progressif = legislation(period).prelevements_obligatoires.impots_directs.bareme_impot_progressif
-        return bareme_impot_progressif.calc(revenus_imposable)
+    # Revenus de 2013 et après : droit progressif du CGI 2012 (art. 168 b, 164.1, 172), calculé sur
+    # salaire_imposable (brut moins cotisations salariales) et pension_retraite_brut, comme le reste de la cascade.
+    # Jusqu'à 0.20, cette variable lisait les montants d'enquête salaire et pension_retraite avec des abattements
+    # écrits en dur (mêmes valeurs que les paramètres, mais abattement de pension non borné à la pension).
+    def formula_2013_01_01(individu, period):
+        return individu("droit_progressif", period)
 
 
 class reduction_impots_pour_charge_famille(Variable):
