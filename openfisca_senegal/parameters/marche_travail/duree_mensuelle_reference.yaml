@@ -1,0 +1,11 @@
+description: Durée mensuelle de référence du SMIG (40 heures par semaine × 52 / 12)
+metadata:
+  unit: hour
+  reference:
+  - "Loi n° 97-17 du 1er décembre 1997 portant Code du travail, art. L.135 (durée légale de 40 heures par semaine)"
+values:
+  1996-01-01:
+    value: 173.33
+    metadata:
+      statut: date_conventionnelle
+      note: "173,33 h = 40 h × 52 / 12, base mensuelle usuelle du SMIG (209,10 F/h × 173,33 h = 36 243 F/mois). Date conventionnelle alignée sur smig_horaire."

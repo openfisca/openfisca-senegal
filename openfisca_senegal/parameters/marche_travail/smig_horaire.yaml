@@ -1,0 +1,21 @@
+description: Salaire minimum interprofessionnel garanti (SMIG) horaire
+metadata:
+  unit: currency
+  reference:
+  - "Décret n° 96-154 de 1996 fixant le SMIG (valeur de 209,10 F l'heure)"
+  - "Décret n° 2019-103 du 16 janvier 2019 relevant le salaire minimum interprofessionnel garanti (SMIG) et le salaire minimum agricole garanti (SMAG), https://senlii.org/en/akn/sn/act/decree/2019/2019-103/fra@2019-01-16"
+  documentation: |
+    SMIG horaire du régime de 40 heures par semaine. Le SMIG mensuel est ce taux multiplié par la durée
+    mensuelle de référence (marche_travail.duree_mensuelle_reference, 173,33 heures).
+values:
+  1996-01-01:
+    value: 209.10
+    metadata:
+      statut: date_conventionnelle
+      note: "Valeur établie par la presse (Jeune Afrique, Agence Ecofin, 2018 : 209,10 F inchangé depuis 1996) et WageIndicator (décret n° 96-154). Texte du décret et date d'effet exacte non lus : 1996-01-01 est conventionnel."
+  2018-06-01:
+    value: 302.890
+  2019-01-01:
+    value: 317.313
+  2019-12-01:
+    value: 333.808
