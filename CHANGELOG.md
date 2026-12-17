@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.20.0
+
+Ajouts, sans changement des résultats existants.
+
+* SMIG : paramètres `marche_travail.smig_horaire` (209,10 F jusqu'au 31/05/2018, décret n° 96-154 ; 302,890 F au
+  01/06/2018, 317,313 F au 01/01/2019 et 333,808 F au 01/12/2019, décret n° 2019-103 du 16/01/2019) et
+  `marche_travail.duree_mensuelle_reference` (173,33 h = 40 h × 52 / 12). Date d'effet de 1996 conventionnelle
+  (texte du décret n° 96-154 non lu).
+* Cas types canoniques : module `openfisca_senegal.cas_types` (`canoniques.yaml`, `definitions()`,
+  `situation(nom, annee, **modifications)`), salaires bruts et pension brute en multiples du SMIG, statut
+  marital, enfants, qualité de cadre ; tests `tests/test_cas_types.py` (impôt de 2011 vérifié à la main).
+* Limite documentée : à partir de 2013, `impot_revenus` lit `salaire` et `pension_retraite` (montants
+  d'enquête) et non `salaire_imposable` ; l'impôt des cas types y est nul.
+
 ## 0.19.1
 
 Publication PyPI par éditeur de confiance (OIDC) au lieu d'un jeton ; aucun changement du modèle.

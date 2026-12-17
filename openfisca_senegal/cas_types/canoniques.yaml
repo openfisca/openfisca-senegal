@@ -1,0 +1,40 @@
+# Cas types canoniques : ménages fictifs définis par leurs seuls attributs législatifs.
+#
+# Montants : multiples du SMIG mensuel au 1er janvier de l'année simulée (marche_travail.smig_horaire
+# × marche_travail.duree_mensuelle_reference), versés chaque mois de l'année : montants annuels = 12 × SMIG.
+# Salaires et pension sont BRUTS (variables salaire_brut et pension_retraite_brut, entrées du modèle).
+# Le constructeur est openfisca_senegal.cas_types.situation(nom, annee, **modifications) ; les valeurs
+# attendues sont dans tests/test_cas_types.py.
+#
+# Conventions (voir openfisca_senegal/cas_types/__init__.py) :
+# - personne de référence : homme de 40 ans (67 ans s'il est retraité) ; conjoint : femme de 38 ans ;
+#   un ménage à deux salaires (même nul) est un couple marié ; sinon le statut est celui du champ « statut » ;
+# - enfants : membres du ménage au rôle d'enfant (nombre_enfants, d'où les parts) ;
+# - cadre : la personne de référence cotise au régime des cadres de l'IPRES ;
+# - conjoint_a_des_revenus : posé d'après le salaire de l'autre membre du couple.
+
+celibataire_smig:
+  libelle: Célibataire au SMIG
+  salaires_smig: [1]
+
+couple_2_enfants:
+  libelle: Couple marié, 2 enfants, un salaire de 3 SMIG
+  salaires_smig: [3, 0]
+  nombre_enfants: 2
+
+bi_actifs_cadre:
+  libelle: Couple bi-actif, 1 enfant, cadre à 6 SMIG et conjoint à 2 SMIG
+  salaires_smig: [6, 2]
+  nombre_enfants: 1
+  cadre: true
+
+famille_nombreuse:
+  libelle: Couple marié, 6 enfants, un salaire de 2 SMIG
+  salaires_smig: [2, 0]
+  nombre_enfants: 6
+
+retraite:
+  libelle: Retraité veuf, pension de 2 SMIG
+  salaires_smig: [0]
+  pension_smig: 2
+  statut: veuf_divorce
