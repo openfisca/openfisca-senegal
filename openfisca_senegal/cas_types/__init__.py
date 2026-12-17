@@ -10,10 +10,8 @@ impôt) est calculé par le modèle.
 Un cas amendé est un cas de base plus des modifications explicites :
 ``situation("couple_2_enfants", 2011, salaires_smig=[3, 1])``.
 
-Limite connue (0.19) : à partir de 2013, ``impot_revenus`` lit ``impot_avant_reduction_famille``, qui prend
-``salaire`` et ``pension_retraite`` (montants de l'enquête) et non ``salaire_imposable`` : l'impôt des cas
-types (qui ne posent que les montants bruts) y est nul. Les cas types valent pour les revenus d'avant 2013
-(droit proportionnel + droit progressif) tant que cette formule n'est pas reprise.
+À partir de 2013 (0.21), l'impôt se calcule sur ``salaire_imposable`` et ``pension_retraite_brut`` : les cas
+types valent pour toutes les années de législation.
 """
 
 from __future__ import annotations

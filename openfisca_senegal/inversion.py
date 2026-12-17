@@ -75,11 +75,15 @@ class pension_retraite_brut(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    # L'inversion ne vaut que pour les revenus d'avant 2013. Sur la branche ceq, la formule s'appliquait aussi
-    # après 2013, où elle échoue (barème à 6 tranches) ; elle rend désormais 0 (valeur par défaut).
-    end = "2012-12-31"
 
-    def formula(individu, period, parameters):
+    # L'inversion ne vaut que pour les revenus d'avant 2013. Sur la branche ceq, la formule s'appliquait aussi
+    # après 2013, où elle échoue (barème à 6 tranches) : à partir de 2013, elle rend 0 et la pension brute se
+    # saisit. Pas de `end` : OpenFisca rendrait alors 0 même pour une valeur saisie (pension brute des cas types
+    # nulle à partir de 2013 jusqu'à 0.20).
+    def formula_2013_01_01(individu, period, parameters):
+        return individu.empty_array()
+
+    def formula_2007_01_01(individu, period, parameters):
         # Valable entre 20007 et avant la réforme de 2013
         nombre_de_parts = individu("nombre_de_parts", period)
         pension_retraite = individu("pension_retraite", period)

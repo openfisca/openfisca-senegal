@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.21.0
+
+Changement des résultats pour les revenus de 2013 et après (avant 2013 : inchangés).
+
+* Impôt sur le revenu (revenus de 2013 et après) : `impot_avant_reduction_famille` vaut `droit_progressif`, calculé
+  sur `salaire_imposable` (salaire brut moins cotisations salariales) et `pension_retraite_brut`, avec les
+  paramètres du CGI 2012 (art. 164.1, 168 b, 172). Jusqu'ici, la variable lisait les montants d'enquête `salaire`
+  et `pension_retraite` avec des abattements écrits en dur (mêmes valeurs, mais abattement de pension non borné à
+  la pension) ; l'impôt des situations décrites par leurs montants bruts (cas types) y était nul. Les tests YAML
+  de 2016 saisissent désormais `salaire_imposable` (mêmes montants, mêmes résultats).
+* `pension_retraite_brut` (inversion) : plus de fin de validité au 2012-12-31, qui annulait aussi une pension brute
+  saisie à partir de 2013 ; la formule d'inversion rend 0 à partir de 2013.
+* Tests : impôt de 2020 d'un cadre à 6 SMIG (vérifié à la main) et pension d'un retraité en 2020.
+
 ## 0.20.0
 
 Ajouts, sans changement des résultats existants.

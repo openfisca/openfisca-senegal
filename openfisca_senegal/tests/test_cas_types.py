@@ -80,3 +80,23 @@ def test_retraite(tbs):
     calcul = calculer(tbs, "retraite")
     assert calcul("pension_retraite_brut")[0] == pytest.approx(2 * 12 * 209.10 * 173.33)
     assert calcul("salaire_brut")[0] == 0
+
+
+def test_impot_2020(tbs):
+    # Revenus de 2013 et après : impôt calculé sur salaire_imposable (brut moins cotisations salariales).
+    calcul = calculer(tbs, "bi_actifs_cadre", 2020)
+    imposable = calcul("salaire_imposable")[0]
+    assert imposable == pytest.approx(3_772_576, abs=1)
+    # à la main : abattement de 30 % plafonné à 900 000 F → 2 872 576, arrondi au millier inférieur 2 872 000 ;
+    # barème 2013 : 20 % × (1 500 000 − 630 000) + 30 % × (2 872 000 − 1 500 000) = 174 000 + 411 600 = 585 600 ;
+    # 2 parts (marié, conjoint salarié, 1 enfant) : réduction de 200 000 → 385 600
+    assert calcul("impot_avant_reduction_famille")[0] == pytest.approx(585_600)
+    assert calcul("impot_revenu")[0] == pytest.approx(385_600)
+
+
+def test_retraite_2020(tbs):
+    calcul = calculer(tbs, "retraite", 2020)
+    # pension brute saisie gardée après 2013 (pas de fin de validité sur la variable)
+    assert calcul("pension_retraite_brut")[0] == pytest.approx(2 * 12 * 333.808 * 173.33)
+    # abattement d'au moins 1 800 000 F (CGI 2012, art. 164.1) : pension de 1 388 614 F non imposable
+    assert calcul("impot_revenu")[0] == 0
