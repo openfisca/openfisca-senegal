@@ -1,6 +1,6 @@
-import configparser
 import logging
 import os
+import warnings
 
 from openfisca_core.taxbenefitsystems import TaxBenefitSystem
 
@@ -19,7 +19,7 @@ COUNTRY_DIR = os.path.dirname(os.path.abspath(__file__))
 class CountryTaxBenefitSystem(TaxBenefitSystem):
     CURRENCY = "FCFA"
 
-    def __init__(self, coicop=True, inversion=True):
+    def __init__(self, coicop=False, inversion=True):
         # We initialize our tax and benefit system with the general constructor
         super(CountryTaxBenefitSystem, self).__init__(entities.entities)
 
@@ -31,16 +31,14 @@ class CountryTaxBenefitSystem(TaxBenefitSystem):
         self.load_parameters(param_path)
         self.legislation_country = "senegal"
         if coicop:
-            try:
-                from openfisca_ceq.tests.test_indirect_tax_variables_generator import (
-                    add_coicop_item_to_tax_benefit_system,
-                )
-
-                add_coicop_item_to_tax_benefit_system(self, country="senegal")
-            except (configparser.NoSectionError, ModuleNotFoundError) as e:
-                log.info("No ceq baecause:")
-                log.info(e)
-                log.info("Passing")
+            # Le crochet qui ajoutait les variables de consommation COICOP via openfisca-ceq (module retiré
+            # d'openfisca-ceq >= 3) ne faisait plus rien ; ces variables sont ajoutées par openfisca-ceq-afrique-ouest.
+            warnings.warn(
+                "Le paramètre coicop est sans effet et sera retiré ; les variables COICOP sont ajoutées par "
+                "openfisca-ceq-afrique-ouest.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
         if inversion:
             # Variables de revenus bruts reconstitués à partir des revenus nets de l'enquête (branche ceq).
             from openfisca_senegal.inversion import (
