@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.22.0
+
+Évolution technique (incompatible pour les utilisateurs des modules d'enquête).
+
+* Le modèle ne charge plus de données d'enquête : retrait de `input_data_builder`, `survey_scenarios`, des tests
+  d'enquête (`test_add_ceq_framework`, `test_survey_scenario_from_stata_data`,
+  `test_survey_scenario_marginal_tax_rate`), du notebook `Fake-data-Senegal` et de l'extra `survey`
+  (Survey-Manager retiré aussi de l'extra `notebook`).
+* La préparation des données d'enquête (ESPS 2011, EHCVM 2021) vit dans
+  [openfisca-ceq-afrique-ouest](https://github.com/openfisca/openfisca-ceq-afrique-ouest).
+* Paramètre `coicop` de `CountryTaxBenefitSystem` sans effet (défaut `False`, avertissement de dépréciation si `True`) : le crochet importait un module retiré d'openfisca-ceq >= 3 et ne faisait plus rien ; les variables COICOP sont ajoutées par openfisca-ceq-afrique-ouest.
+
 ## 0.21.0
 
 Changement des résultats pour les revenus de 2013 et après (avant 2013 : inchangés).

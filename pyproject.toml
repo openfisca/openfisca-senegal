@@ -25,16 +25,11 @@ dynamic = ["version"]
 notebook = [
     "matplotlib",
     "notebook",
-    "OpenFisca-Survey-Manager >= 5.0.1",
     "openpyxl",
     "pandas",
     "scipy",
     "xlrd",
     "xlwt",
-]
-survey = [
-    "OpenFisca-Survey-Manager >= 5.0.1",
-    "scipy",
 ]
 dev = [
     "pre-commit",
