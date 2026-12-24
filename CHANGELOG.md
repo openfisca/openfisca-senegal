@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.23.0
+
+Évolution technique (incompatible pour qui lit les paramètres `reductions_pour_charge_de_famille.*`) et ajout de
+paramètres ; résultats inchangés.
+
+* Réduction d'impôt pour charge de famille (CGI 2012, art. 174.1) : les 27 feuilles à plat `taux_1` … `max_9`
+  deviennent trois nœuds `taux`, `minimum` et `maximum`, chacun avec une feuille par nombre de parts
+  (`parts_1`, `parts_1_5`, …, `parts_5`). Valeurs, dates et références inchangées ; formule de
+  `reduction_impots_pour_charge_famille` simplifiée ; test YAML `reduction_charge_famille.yaml` (minimum,
+  maximum, taux, une part).
+* Nouveau nœud `prelevements_obligatoires.impots_indirects.droits_enregistrement` : sept droits proportionnels
+  (art. 472) et deux droits fixes (art. 471), d'après le CGI de 2012, la loi n° 2015-06 et la loi de finances
+  pour 2020 (CGI consolidé de la DGID). Paramètres seuls, sans variable.
+
 ## 0.22.0
 
 Évolution technique (incompatible pour les utilisateurs des modules d'enquête).
