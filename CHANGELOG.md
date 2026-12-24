@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0
+
+Ajout de paramètres ; résultats inchangés.
+
+* `train_de_vie.bateaux_voiles` : bateaux de plaisance à voiles (CGI 2012, art. 169, J.O. n° 6706, p. 1484 ;
+  correspondance tranches/montants d'après le CGI mis à jour par la DGID, janvier 2025).
+
 ## 0.27.0
 
 Changement de structure de paramètres ; résultats inchangés hors droits d'enregistrement du 31-12-2012 au 03-01-2013.
