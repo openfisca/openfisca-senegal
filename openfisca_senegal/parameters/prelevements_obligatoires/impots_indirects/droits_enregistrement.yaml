@@ -1,0 +1,95 @@
+description: Droits d'enregistrement (livre III du CGI) — droits proportionnels (art. 472) et droits fixes (art. 471)
+documentation: |
+  Valeurs et dates d'après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
+  d'enregistrement »).
+  Datation : le CGI de 2012 ne fixe aucune date d'effet particulière pour le livre III (art. 718-723) ;
+  ses valeurs sont datées du 31 décembre 2012, jour de la loi n° 2012-31 (J.O. n° 6706). La loi
+  n° 2015-06 du 23 mars 2015 (art. 59, nouvel art. 472) est datée de sa promulgation ; le numéro du J.O.
+  de publication n'est pas identifié (texte lu dans le dossier législatif). Le droit fixe de 10 000 F
+  sur les sociétés vient de la loi de finances pour 2020 (n° 2019-17), lue dans le CGI consolidé de la
+  DGID (janvier 2025) : texte au J.O. non lu.
+  Le taux de 15 % des mutations d'immeubles d'avant 2013 (CGI de 1992) n'est pas saisi.
+metadata:
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 471 et 472 (J.O. n° 6706 du 31-12-2012, p. 1550-1552) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+  - "Loi n° 2015-06 du 23 mars 2015 modifiant certaines dispositions du Code général des impôts, art. 59 (nouvel art. 472), dossier législatif, pdf p. 28-29 - https://www.vie-publique.sn/docs/c6583e77-52d4-4781-b916-27f5b3be6837/loi-n-2015-06-modifiant-certaines-dispositions-du-code-general-des-impots-7024.pdf"
+  - "Code général des impôts mis à jour (janvier 2025), DGID, art. 471-II (loi n° 2019-17 du 20 décembre 2019), pdf p. 234-237 - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
+mutation_immeubles:
+  description: Mutations à titre onéreux d'immeubles, de droits réels immobiliers, de droit au bail et de fonds de commerce (art. 472)
+  values:
+    2012-12-31:
+      value: 0.10
+    2015-03-23:
+      value: 0.05
+  metadata:
+    unit: /1
+ventes_meubles:
+  description: Ventes de meubles, échanges d'immeubles, cessions de terrains domaniaux à usage d'habitation (art. 472)
+  values:
+    2012-12-31:
+      value: 0.05
+    2015-03-23:
+      value: 0.03
+  metadata:
+    unit: /1
+baux:
+  description: Baux, sous-baux et prorogations à durée limitée (art. 472)
+  values:
+    2012-12-31:
+      value: 0.02
+    2015-03-23:
+      value: 0.02
+  metadata:
+    unit: /1
+gratuit_ligne_directe:
+  description: Mutations à titre gratuit entre époux et en ligne directe (art. 472)
+  values:
+    2012-12-31:
+      value: 0.03
+    2015-03-23:
+      value: 0.02
+  metadata:
+    unit: /1
+donations_autres:
+  description: Donations hors époux et ligne directe (art. 472)
+  values:
+    2012-12-31:
+      value: 0.10
+    2015-03-23:
+      value: 0.10
+  metadata:
+    unit: /1
+deces_autres:
+  description: Mutations par décès hors époux et ligne directe (art. 472)
+  values:
+    2012-12-31:
+      value: 0.10
+    2015-03-23:
+      value: 0.05
+  metadata:
+    unit: /1
+societes_titres:
+  description: Actes de sociétés et GIE au capital supérieur à 100 millions FCFA, cessions d'actions, de parts et d'obligations, logement social (art. 472)
+  values:
+    2012-12-31:
+      value: 0.01
+    2015-03-23:
+      value: 0.01
+  metadata:
+    unit: /1
+droit_fixe_societes:
+  description: Droit fixe sur la constitution et la prorogation de sociétés au capital au plus égal à 100 millions FCFA (art. 471)
+  values:
+    2012-12-31:
+      value: 25000
+    2020-01-01:
+      value: 10000
+  metadata:
+    unit: currency
+droit_fixe_general:
+  description: Droit fixe sur les actes non tarifés (résiliations de baux, transformations, dissolutions sans transmission…) (art. 471)
+  values:
+    2012-12-31:
+      value: 5000
+  metadata:
+    unit: currency

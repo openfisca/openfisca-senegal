@@ -7,6 +7,19 @@ from openfisca_core.model_api import *
 from openfisca_senegal.cgu import contribution_globale_unique_2013
 from openfisca_senegal.entities import *
 
+# Nombre de parts → suffixe des feuilles de reductions_pour_charge_de_famille.{taux,minimum,maximum}.
+PARTS_REDUCTION_FAMILLE = [
+    (1, "1"),
+    (1.5, "1_5"),
+    (2, "2"),
+    (2.5, "2_5"),
+    (3, "3"),
+    (3.5, "3_5"),
+    (4, "4"),
+    (4.5, "4_5"),
+    (5, "5"),
+]
+
 
 class nombre_de_parts(Variable):
     value_type = float
@@ -61,39 +74,16 @@ class reduction_impots_pour_charge_famille(Variable):
             period
         ).prelevements_obligatoires.impots_directs.reductions_pour_charge_de_famille
 
-        taux = (
-            (nombre_de_parts == 1) * reductions_pour_charge_de_famille.taux_1
-            + (nombre_de_parts == 1.5) * reductions_pour_charge_de_famille.taux_2
-            + (nombre_de_parts == 2) * reductions_pour_charge_de_famille.taux_3
-            + (nombre_de_parts == 2.5) * reductions_pour_charge_de_famille.taux_4
-            + (nombre_de_parts == 3) * reductions_pour_charge_de_famille.taux_5
-            + (nombre_de_parts == 3.5) * reductions_pour_charge_de_famille.taux_6
-            + (nombre_de_parts == 4) * reductions_pour_charge_de_famille.taux_7
-            + (nombre_de_parts == 4.5) * reductions_pour_charge_de_famille.taux_8
-            + (nombre_de_parts == 5) * reductions_pour_charge_de_famille.taux_9
-        )
-        minimum = (
-            (nombre_de_parts == 1) * reductions_pour_charge_de_famille.min_1
-            + (nombre_de_parts == 1.5) * reductions_pour_charge_de_famille.min_2
-            + (nombre_de_parts == 2) * reductions_pour_charge_de_famille.min_3
-            + (nombre_de_parts == 2.5) * reductions_pour_charge_de_famille.min_4
-            + (nombre_de_parts == 3) * reductions_pour_charge_de_famille.min_5
-            + (nombre_de_parts == 3.5) * reductions_pour_charge_de_famille.min_6
-            + (nombre_de_parts == 4) * reductions_pour_charge_de_famille.min_7
-            + (nombre_de_parts == 4.5) * reductions_pour_charge_de_famille.min_8
-            + (nombre_de_parts == 5) * reductions_pour_charge_de_famille.min_9
-        )
-        maximum = (
-            (nombre_de_parts == 1) * reductions_pour_charge_de_famille.max_1
-            + (nombre_de_parts == 1.5) * reductions_pour_charge_de_famille.max_2
-            + (nombre_de_parts == 2) * reductions_pour_charge_de_famille.max_3
-            + (nombre_de_parts == 2.5) * reductions_pour_charge_de_famille.max_4
-            + (nombre_de_parts == 3) * reductions_pour_charge_de_famille.max_5
-            + (nombre_de_parts == 3.5) * reductions_pour_charge_de_famille.max_6
-            + (nombre_de_parts == 4) * reductions_pour_charge_de_famille.max_7
-            + (nombre_de_parts == 4.5) * reductions_pour_charge_de_famille.max_8
-            + (nombre_de_parts == 5) * reductions_pour_charge_de_famille.max_9
-        )
+        # Une feuille par nombre de parts (1 à 5, par demi-part) dans chacun des nœuds taux,
+        # minimum et maximum ; un nombre de parts hors de cette liste ne donne aucune réduction.
+        def selon_parts(noeud):
+            return sum(
+                (nombre_de_parts == parts) * getattr(noeud, f"parts_{cle}") for parts, cle in PARTS_REDUCTION_FAMILLE
+            )
+
+        taux = selon_parts(reductions_pour_charge_de_famille.taux)
+        minimum = selon_parts(reductions_pour_charge_de_famille.minimum)
+        maximum = selon_parts(reductions_pour_charge_de_famille.maximum)
 
         reduction_impot = clip(impot_avant_reduction_famille * taux, a_min=minimum, a_max=maximum)
         return reduction_impot

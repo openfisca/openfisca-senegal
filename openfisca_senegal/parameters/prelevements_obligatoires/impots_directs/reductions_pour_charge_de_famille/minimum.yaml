@@ -1,0 +1,109 @@
+description: Minimum de la réduction d'impôt pour charge de famille (FCFA), selon le nombre de parts
+parts_1:
+  description: 1 part
+  values:
+    2013-01-01:
+      value: 0.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_1_5:
+  description: 1,5 parts
+  values:
+    2013-01-01:
+      value: 100000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_2:
+  description: 2 parts
+  values:
+    2013-01-01:
+      value: 200000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_2_5:
+  description: 2,5 parts
+  values:
+    2013-01-01:
+      value: 300000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_3:
+  description: 3 parts
+  values:
+    2013-01-01:
+      value: 400000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_3_5:
+  description: 3,5 parts
+  values:
+    2013-01-01:
+      value: 500000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_4:
+  description: 4 parts
+  values:
+    2013-01-01:
+      value: 600000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_4_5:
+  description: 4,5 parts
+  values:
+    2013-01-01:
+      value: 700000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
+parts_5:
+  description: 5 parts
+  values:
+    2013-01-01:
+      value: 800000.0
+  metadata:
+    unit: currency
+    reference:
+    - 'Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.1 (réduction d''impôt
+      pour charge de famille : taux, minimum et maximum selon le nombre de parts ; plafond à 43 % du revenu
+      imposable, Loi n° 2022-19 du 27 mai 2022 (loi de finances rectificative 2022), J.O. n° 7533) (J.O.
+      n° 6706 du 31-12-2012)'
