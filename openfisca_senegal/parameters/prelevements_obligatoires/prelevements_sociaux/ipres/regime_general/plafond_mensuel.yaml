@@ -10,20 +10,21 @@ metadata:
     Le J.O. n° 7279 du 07-03-2020 (p. 473-474, note sous une convention collective) date le plafond de
     300 000 / 900 000 FCFA du 1er janvier 2016 ; la note de service IPRES n° 006 montre qu'il s'applique
     au 2e trimestre 2016 seulement. Le 1er janvier 2016 vaut pour la valeur du point.
+  notes:
+    1950-01-01:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Valeur d'avant 2008 (guide IPRES) ; date de début inconnue, 1950-01-01 conventionnel."
+    2017-01-01:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Valeur annoncée pour 2017 (guide de l'employeur IPRES, presse de décembre 2016), non lue sur texte ; date déduite du plafond annuel 2016."
 values:
   1950-01-01:
     value: 246000
-    metadata:
-      statut: date_conventionnelle
-      note: "Valeur d'avant 2008 (guide IPRES) ; date de début inconnue, 1950-01-01 conventionnel."
   2008-01-01:
     value: 256000
   2016-04-01:
     value: 300000
   2017-01-01:
     value: 360000
-    metadata:
-      statut: date_conventionnelle
-      note: "Valeur annoncée pour 2017 (guide de l'employeur IPRES, presse de décembre 2016), non lue sur texte ; date déduite du plafond annuel 2016."
   2022-06-01:
     value: 432000

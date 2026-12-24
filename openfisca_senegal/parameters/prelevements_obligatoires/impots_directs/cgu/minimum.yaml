@@ -1,9 +1,10 @@
 description: Minimum de perception de la contribution globale unique (CGU), revenus de 2013 et après
 metadata:
-  note: "CGI 2012, art. 141-II : minimum de 30 000 F pour les prestataires de services et de 25 000 F pour les commerçants et producteurs (les revendeurs de ciment et de denrées alimentaires, commerçants, suivent ce dernier, par déduction). Article non modifié par la loi n° 2019-17 (LF 2020). Le modèle applique le minimum dès que le revenu non salarial brut est positif."
   reference:
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012, p. 1478), art. 141-II"
   - "Code général des impôts, version consolidée de la DGID, janvier 2025, art. 141-II"
+  notes:
+  - note: "CGI 2012, art. 141-II : minimum de 30 000 F pour les prestataires de services et de 25 000 F pour les commerçants et producteurs (les revendeurs de ciment et de denrées alimentaires, commerçants, suivent ce dernier, par déduction). Article non modifié par la loi n° 2019-17 (LF 2020). Le modèle applique le minimum dès que le revenu non salarial brut est positif."
 prestataires_service:
   description: Minimum de perception de la CGU des prestataires de services
   metadata:

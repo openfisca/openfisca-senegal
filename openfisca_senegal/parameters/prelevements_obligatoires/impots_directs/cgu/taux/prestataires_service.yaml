@@ -3,11 +3,12 @@ metadata:
   type: marginal_rate
   rate_unit: /1
   threshold_unit: currency
-  note: "Taux 2013 : CGI 2012, art. 141-I (J.O. n° 6706, p. 1478 ; 1re tranche à 4 % vérifiée sur l'image du J.O.). Depuis la LF 2020 : 5 %. De 2013 à 2019, barème marginal (art. 141-I : somme des parts du chiffre d'affaires comprises dans chaque tranche multipliées par le taux de la tranche) ; à partir de 2020, taux unique, toutes les tranches au même taux. Loi n° 2019-17 (LF 2020) : J.O. n° 7247 du 23-12-2019 ; aucune clause d'entrée en vigueur propre, date d'effet 2020-01-01 déduite de l'année de la loi de finances. Plafond de 50 000 000 F (art. 135) : au-delà, la CGU ne s'applique pas (régime du réel, non modélisé) ; le modèle prolonge le dernier taux comme approximation. Minimum de perception (art. 141-II) : paramètre cgu.minimum. Le modèle applique le barème au revenu non salarial brut, pas au chiffre d'affaires."
   reference:
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 141"
   - "Loi n° 2019-17 du 20 décembre 2019 portant loi de finances pour 2020 (J.O. n° 7247 du 23-12-2019, p. 3300), art. 22 (abroge l'art. 142) et 27 (nouvel art. 141-I)"
   - "Code général des impôts, version consolidée de la DGID, janvier 2025, art. 135, 141"
+  notes:
+  - note: "Taux 2013 : CGI 2012, art. 141-I (J.O. n° 6706, p. 1478 ; 1re tranche à 4 % vérifiée sur l'image du J.O.). Depuis la LF 2020 : 5 %. De 2013 à 2019, barème marginal (art. 141-I : somme des parts du chiffre d'affaires comprises dans chaque tranche multipliées par le taux de la tranche) ; à partir de 2020, taux unique, toutes les tranches au même taux. Loi n° 2019-17 (LF 2020) : J.O. n° 7247 du 23-12-2019 ; aucune clause d'entrée en vigueur propre, date d'effet 2020-01-01 déduite de l'année de la loi de finances. Plafond de 50 000 000 F (art. 135) : au-delà, la CGU ne s'applique pas (régime du réel, non modélisé) ; le modèle prolonge le dernier taux comme approximation. Minimum de perception (art. 141-II) : paramètre cgu.minimum. Le modèle applique le barème au revenu non salarial brut, pas au chiffre d'affaires."
 brackets:
 - rate:
     2013-01-01:

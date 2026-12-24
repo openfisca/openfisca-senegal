@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.29.1
+
+Métadonnées seulement ; valeurs et résultats inchangés. Rend les paramètres lisibles par l'explorateur de
+législation de LexImpact (openfisca-json-model), en vue de parameters.sn.tax-benefit.org.
+
+* `units.yaml` : unités des paramètres (`/1`, `currency` en francs CFA, `hour`, et `year`, `month`, `day`).
+* `index.yaml` : un titre pour chacun des 16 dossiers de paramètres.
+* Les `statut` et `note` posés sur les valeurs (`values.<date>.metadata`) et sur les paramètres passent dans
+  `metadata.notes`, au format de json-model : datés par la valeur qu'ils qualifient (`notes: {<date>: [{title,
+  note}]}`), non datés quand ils portent sur tout le paramètre. Le titre reprend le statut :
+  `date_conventionnelle` devient « Date d'effet conventionnelle (valeur établie, date non vérifiée) »,
+  `conventionnel` « Valeur conventionnelle (non établie) ». Les notes identiques des tranches d'un barème sont
+  fusionnées. Aucun texte n'est perdu.
+* `droits_douane` : le `href` du nœud devient `reference` (deux adresses).
+
 ## 0.29.0
 
 Ajout de valeurs ; résultats inchangés à partir de 2007.

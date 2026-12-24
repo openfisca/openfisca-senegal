@@ -6,10 +6,11 @@ seuil_imposabilite:
       value: 700000
   metadata:
     unit: currency
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-1 (loi n° 2004-39, effet 2005 non vérifié). Supprimé par le CGI 2012 (pas de droit proportionnel à l'art. 173). Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-1 (loi n° 2004-39, effet 2005 non vérifié). Supprimé par le CGI 2012 (pas de droit proportionnel à l'art. 173). Date de début : celle de la branche ceq."
 salaires_imposables:
   description: Taux pour les salaires supérieurs à 700 000 CFA
   values:
@@ -17,10 +18,11 @@ salaires_imposables:
       value: 0.11
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-1 (loi n° 2004-39, effet 2005 non vérifié). Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-1 (loi n° 2004-39, effet 2005 non vérifié). Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
 revenus_fonciers:
   description: Taux pour les revenus fonciers
   values:
@@ -28,10 +30,11 @@ revenus_fonciers:
       value: 0.2
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-2. Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-2. Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
 actions_interets:
   description: Taux pour les produits des actions, parts sociales et parts d’intérêts des sociétés civiles
   values:
@@ -39,10 +42,11 @@ actions_interets:
       value: 0.1
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
 obligations:
   description: Taux pour les obligations
   values:
@@ -50,10 +54,11 @@ obligations:
       value: 0.13
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
 lots:
   description: Taux pour les lots
   values:
@@ -61,10 +66,11 @@ lots:
       value: 0.15
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
 jetons_et_autres_remunerations:
   description: Taux pour les autres revenus notamment les jetons de présence et autres rémunérations
   values:
@@ -72,10 +78,11 @@ jetons_et_autres_remunerations:
       value: 0.16
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
 produits_des_comptes:
   description: Taux pour les intérêts, arrérages et autres produits des comptes de dépôts et des comptes courants
   values:
@@ -83,7 +90,8 @@ produits_des_comptes:
       value: 0.08
   metadata:
     unit: /1
-    statut: date_conventionnelle
-    note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    notes:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."

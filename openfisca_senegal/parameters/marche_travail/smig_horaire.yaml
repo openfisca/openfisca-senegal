@@ -7,12 +7,13 @@ metadata:
   documentation: |
     SMIG horaire du régime de 40 heures par semaine. Le SMIG mensuel est ce taux multiplié par la durée
     mensuelle de référence (marche_travail.duree_mensuelle_reference, 173,33 heures).
+  notes:
+    1996-01-01:
+    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+      note: "Valeur établie par la presse (Jeune Afrique, Agence Ecofin, 2018 : 209,10 F inchangé depuis 1996) et WageIndicator (décret n° 96-154). Texte du décret et date d'effet exacte non lus : 1996-01-01 est conventionnel."
 values:
   1996-01-01:
     value: 209.10
-    metadata:
-      statut: date_conventionnelle
-      note: "Valeur établie par la presse (Jeune Afrique, Agence Ecofin, 2018 : 209,10 F inchangé depuis 1996) et WageIndicator (décret n° 96-154). Texte du décret et date d'effet exacte non lus : 1996-01-01 est conventionnel."
   2018-06-01:
     value: 302.890
   2019-01-01:

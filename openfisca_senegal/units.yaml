@@ -1,0 +1,34 @@
+# Unités des paramètres, lues par l'explorateur de législation
+# (legislation-parameters-explorer, variable UNITS_FILE_PATH).
+- name: /1
+  label:
+    one: pourcent
+    other: pourcents
+  ratio: true
+  short_label: "%"
+- name: currency
+  label:
+    one: franc CFA
+    other: francs CFA
+  short_label: FCFA
+- name: hour
+  label:
+    one: heure
+    other: heures
+  short_label: h
+- name: year
+  label:
+    one: année
+    other: années
+  short_label:
+    one: an
+    other: ans
+- name: month
+  label: mois
+- name: day
+  label:
+    one: jour
+    other: jours
+  short_label:
+    one: j
+    other: j
