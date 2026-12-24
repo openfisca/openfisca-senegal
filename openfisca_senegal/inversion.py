@@ -103,7 +103,8 @@ class pension_retraite_brut(Variable):
 
 def compute_bareme_retraite(parameters, period, nombre_de_parts_value):
     impots_directs = parameters(period).prelevements_obligatoires.impots_directs
-    bareme = impots_directs.bareme_impot_progressif.copy()
+    # Appelée par la formule d'avant 2013 : barème par part de l'ancien CGI (art. 112).
+    bareme = impots_directs.bareme_impot_progressif_par_part.copy()
     abattement_retraite = impots_directs.abattement_proportionnel.abattement_retraite
     abattement_retraite_min = impots_directs.abattement_retraite_min / nombre_de_parts_value
     # abattement_retraite_min matches first threshold
@@ -163,7 +164,12 @@ class salaire_brut(Variable):
         salaire = individu("salaire", period)
         est_cadre = individu("est_cadre", period)
         impots_directs = parameters(period).prelevements_obligatoires.impots_directs
-        bareme = impots_directs.bareme_impot_progressif.copy()
+        # Barème par part de l'ancien CGI (art. 112) avant 2013, barème de l'art. 173 ensuite.
+        bareme = (
+            impots_directs.bareme_impot_progressif_par_part
+            if period.start.year < 2013
+            else impots_directs.bareme_impot_progressif
+        ).copy()
         abattements = impots_directs.abattement_proportionnel
         # On suppose qu'on est au régime de la retenue à la source
         facteur_abattements = (1 - abattements.abattement_salaire) * (1 - abattements.abattement_forfaitaire)

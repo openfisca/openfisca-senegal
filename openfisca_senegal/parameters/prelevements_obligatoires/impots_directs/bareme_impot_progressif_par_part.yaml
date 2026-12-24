@@ -1,0 +1,177 @@
+metadata:
+  description: >-
+    Barème du droit progressif de l'impôt sur le revenu appliqué PAR PART de quotient familial (ancien CGI,
+    art. 112, rédaction de la loi n° 98-52 du 31-12-1998). Les dates sont des ANNÉES DE REVENU. Remplacé
+    à compter des revenus de 2013 par le barème de l'art. 173 du CGI 2012 (bareme_impot_progressif), qui
+    ne s'applique plus par part.
+  reference:
+  - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 104 et 112"
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin du droit progressif par part — revenus 2013"
+  documentation: >-
+    Valeurs de l'ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), lues dans le CGI annoté 2008
+    (compilation DGID) ; impôt plafonné à 50 % du revenu (art. 104). Date 1999-01-01 : revenus de
+    l'année suivant la loi, clause d'effet non lue au J.O. (date conventionnelle). Barème 1992-1998
+    inconnu ; lois 2009-2012 modifiant l'art. 112 non vérifiées. Les formules d'avant 2013 commencent
+    au 2007-01-01 (branche ceq).
+brackets:
+- rate:
+    1999-01-01:
+      value: 0.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 0.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.18
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 600000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.22
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 890000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.25
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 1010000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.28
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 1410000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.3
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 2475000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.35
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 3540000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.4
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 7650000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.45
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 9650000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+- rate:
+    1999-01-01:
+      value: 0.5
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+  threshold:
+    1999-01-01:
+      value: 12650000.0
+      metadata:
+        statut: date_conventionnelle
+        note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    2013-01-01:
+      value: null
+unit: currency
