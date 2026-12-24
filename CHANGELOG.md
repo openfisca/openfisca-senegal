@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.0
+
+Ajout de paramètres ; résultats inchangés.
+
+* Nouveau nœud `prelevements_obligatoires.impots_directs.abattement_special_diplomatique` : abattement spécial
+  de 10 % (20 % hors zone CFA) des agents de l'État en poste diplomatique ou consulaire (CGI 2012, art. 168 a,
+  J.O. n° 6706, p. 1483), revenus 2013 et après. Paramètres seuls, sans variable.
+
 ## 0.24.0
 
 Ajout de paramètres ; résultats inchangés.

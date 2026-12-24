@@ -4,7 +4,7 @@ import warnings
 
 from openfisca_core.taxbenefitsystems import TaxBenefitSystem
 
-__version__ = "0.24.0"
+__version__ = "0.25.0"
 from openfisca_senegal import entities
 
 log = logging.getLogger(__name__)
