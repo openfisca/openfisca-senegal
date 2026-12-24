@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.24.0
+
+Ajout de paramètres ; résultats inchangés.
+
+* Nouveau nœud `prelevements_obligatoires.impots_directs.retenue_capitaux_mobiliers` : huit taux de retenue à la
+  source sur les revenus de capitaux mobiliers (CGI 2012, art. 173-2, J.O. n° 6706, p. 1485 ; taux inchangés par la
+  LFR 2022, art. 52, J.O. n° 7533, p. 599), revenus 2013 et après.
+* Nouveau nœud `prelevements_obligatoires.impots_directs.charges_deductibles` : limites chiffrées des charges
+  déductibles du revenu global (CGI 2012, art. 55, J.O. n° 6706, p. 1464) : pensions alimentaires, versements
+  volontaires de retraite, assurance sur la vie, dons.
+* `droits_enregistrement` : le droit fixe de 10 000 F (art. 471-II) cite désormais le J.O. de la loi de finances
+  pour 2020 (loi n° 2019-17, art. 28, J.O. n° 7247 du 23-12-2019, p. 3300-3301).
+
+Paramètres seuls, sans variable.
+
 ## 0.23.0
 
 Évolution technique (incompatible pour qui lit les paramètres `reductions_pour_charge_de_famille.*`) et ajout de
