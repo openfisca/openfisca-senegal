@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.27.0
+
+Changement de structure de paramètres ; résultats inchangés hors droits d'enregistrement du 31-12-2012 au 03-01-2013.
+
+* Nouveau paramètre `prelevements_obligatoires.impots_directs.bareme_impot_progressif_par_part` : barème du
+  droit progressif appliqué par part (ancien CGI, art. 112, loi n° 98-52, lu dans le CGI annoté DGID 2008),
+  daté des revenus 1999 (date conventionnelle, clause d'effet non lue), éteint au 2013-01-01.
+* `bareme_impot_progressif` ne porte plus que le barème du CGI 2012 (art. 173) : branche 2007-01-01 et
+  tranches 35 %-50 % retirées. Les formules d'avant 2013 (`droit_progressif*`, inversion `pension_retraite_brut`,
+  `salaire_brut`) lisent le barème par part ; résultats identiques (test de non-régression revenus 2011).
+* Droits d'enregistrement du CGI 2012 redatés du 2012-12-31 au 2013-01-04 (entrée en vigueur de droit commun,
+  loi n° 70-14, art. 2, comme les droits d'accises) ; `official_journal_date` ajoutée.
+
 ## 0.26.0
 
 Ajout de paramètres ; résultats inchangés.

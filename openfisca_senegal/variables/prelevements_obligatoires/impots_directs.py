@@ -206,7 +206,9 @@ class droit_progressif(Variable):
         #     ) * 1000
 
         revenus_arrondis = salaire_imposable + retraite_imposable
-        bareme_impot_progressif = parameters(period).prelevements_obligatoires.impots_directs.bareme_impot_progressif
+        bareme_impot_progressif = parameters(
+            period
+        ).prelevements_obligatoires.impots_directs.bareme_impot_progressif_par_part
         return nombre_de_parts * bareme_impot_progressif.calc(revenus_arrondis / nombre_de_parts)
 
 
@@ -239,7 +241,9 @@ class droit_progressif_salaire(Variable):
         #     1000
         #     ) * 1000
         revenus_arrondis = salaire_imposable
-        bareme_impot_progressif = parameters(period).prelevements_obligatoires.impots_directs.bareme_impot_progressif
+        bareme_impot_progressif = parameters(
+            period
+        ).prelevements_obligatoires.impots_directs.bareme_impot_progressif_par_part
         return nombre_de_parts * bareme_impot_progressif.calc(revenus_arrondis / nombre_de_parts)
 
 
@@ -272,7 +276,9 @@ class droit_progressif_pension_retraite(Variable):
         #     1000
         #     ) * 1000
         revenus_arrondis = retraite_imposable
-        bareme_impot_progressif = parameters(period).prelevements_obligatoires.impots_directs.bareme_impot_progressif
+        bareme_impot_progressif = parameters(
+            period
+        ).prelevements_obligatoires.impots_directs.bareme_impot_progressif_par_part
         return nombre_de_parts * bareme_impot_progressif.calc(revenus_arrondis / nombre_de_parts)
 
 

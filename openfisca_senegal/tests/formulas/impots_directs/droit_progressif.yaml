@@ -148,3 +148,13 @@
     eligible_reduction_artisan: false
   output:
     droit_progressif: (1500000 - 630000) * .2 + (2000000 - 1500000) * .3
+
+- name: "Revenus 2011 : barème par part de l'ancien CGI (art. 112), 2 parts"
+  description: "Non-régression du passage au paramètre bareme_impot_progressif_par_part (valeur identique à 0.26.0)"
+  period: 2011
+  absolute_error_margin: 1
+  input:
+    salaire_imposable: 3000000
+    nombre_de_parts: 2
+  output:
+    droit_progressif_salaire: 205550

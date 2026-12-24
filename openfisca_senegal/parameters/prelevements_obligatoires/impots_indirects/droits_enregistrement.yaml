@@ -2,8 +2,12 @@ description: Droits d'enregistrement (livre III du CGI) — droits proportionnel
 documentation: |
   Valeurs et dates d'après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
   d'enregistrement »).
-  Datation : le CGI de 2012 ne fixe aucune date d'effet particulière pour le livre III (art. 718-723) ;
-  ses valeurs sont datées du 31 décembre 2012, jour de la loi n° 2012-31 (J.O. n° 6706). La loi
+  Datation : le CGI de 2012 (loi n° 2012-31, J.O. n° 6706 du lundi 31 décembre 2012) ne porte de
+  clause d'effet (art. 718) qu'au titre premier du livre I (IR, IS) et aux traitements et salaires ; le
+  livre III n'en bénéficie pas. Entrée en vigueur de droit commun (loi n° 70-14 du 6 février 1970,
+  art. 2) : troisième jour suivant le dépôt du J.O., soit le 3 janvier 2013, prorogé d'un jour pour le
+  jour férié du 1er janvier qui le précède, d'où le 4 janvier 2013 (même règle que les droits
+  d'accises ; official_journal_date garde la date du J.O.). La loi
   n° 2015-06 du 23 mars 2015 (art. 59, nouvel art. 472) est datée de sa promulgation ; le numéro du J.O.
   de publication n'est pas identifié (texte lu dans le dossier législatif). Le droit fixe de 10 000 F
   sur les sociétés vient de la loi de finances pour 2020 (n° 2019-17, art. 28), lue au J.O. n° 7247
@@ -18,79 +22,98 @@ metadata:
 mutation_immeubles:
   description: Mutations à titre onéreux d'immeubles, de droits réels immobiliers, de droit au bail et de fonds de commerce (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.10
     2015-03-23:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 ventes_meubles:
   description: Ventes de meubles, échanges d'immeubles, cessions de terrains domaniaux à usage d'habitation (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.05
     2015-03-23:
       value: 0.03
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 baux:
   description: Baux, sous-baux et prorogations à durée limitée (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.02
     2015-03-23:
       value: 0.02
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 gratuit_ligne_directe:
   description: Mutations à titre gratuit entre époux et en ligne directe (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.03
     2015-03-23:
       value: 0.02
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 donations_autres:
   description: Donations hors époux et ligne directe (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.10
     2015-03-23:
       value: 0.10
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 deces_autres:
   description: Mutations par décès hors époux et ligne directe (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.10
     2015-03-23:
       value: 0.05
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 societes_titres:
   description: Actes de sociétés et GIE au capital supérieur à 100 millions FCFA, cessions d'actions, de parts et d'obligations, logement social (art. 472)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 0.01
     2015-03-23:
       value: 0.01
   metadata:
     unit: /1
+    official_journal_date:
+      2013-01-04: "2012-12-31"
 droit_fixe_societes:
   description: Droit fixe sur la constitution et la prorogation de sociétés au capital au plus égal à 100 millions FCFA (art. 471)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 25000
     2020-01-01:
       value: 10000
   metadata:
     unit: currency
+    official_journal_date:
+      2013-01-04: "2012-12-31"
+      2020-01-01: "2019-12-23"
 droit_fixe_general:
   description: Droit fixe sur les actes non tarifés (résiliations de baux, transformations, dissolutions sans transmission…) (art. 471)
   values:
-    2012-12-31:
+    2013-01-04:
       value: 5000
   metadata:
     unit: currency
+    official_journal_date:
+      2013-01-04: "2012-12-31"
