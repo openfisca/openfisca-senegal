@@ -4,216 +4,304 @@ metadata:
   amount_unit: currency
   threshold_unit: currency
   statut: date_conventionnelle
-  note: "Tarifs confirmés : ancien CGI, art. 77 ter (CGU instituée par la loi n° 2004-12 du 06-02-2004 ; tarifs probablement de la loi n° 2006-17 du 30-06-2006, J.O. n° 6291 du 05-08-2006, non lue). Date 2007-01-01 de la branche ceq, plausible non prouvée."
+  note: "Date 2007-01-01 conventionnelle : loi n° 2006-17 sans clause d'effet, tarif daté de la CGU de 2007 (art. 78)."
+  documentation: >-
+    Tarif de 2004 : loi n° 2004-12, qui institue la CGU (art. 74 à 83 du CGI de 1992), applicable à compter du 1er janvier 2004 (art. 6) ; deux tarifs, prestataires de services et commerçants (les deux catégories de commerçants du modèle reçoivent le tarif unique des commerçants). Tarif de 2007 : loi n° 2006-17, art. 77 ter (trois tarifs : prestataires ; commerçants, tarif A produits alimentaires et ciment ; tarif B autres produits ; art. 77 quater : tarif B pour les revendeurs mixtes), valeurs vérifiées sur le texte du J.O. Cette loi ne porte pas de clause d'effet ; la CGU d'une année étant établie sur le chiffre d'affaires de l'année précédente (art. 78), le tarif est daté de la CGU de 2007, première année établie après la loi (date conventionnelle, celle de la branche ceq).
   reference:
+  - "Loi n° 2004-12 du 6 février 2004 modifiant certaines dispositions du Code général des impôts, art. 4 (art. 77 du CGI : tarif) et art. 6 (CGU applicable à compter du 1er janvier 2004) (J.O. n° 6149 du 23-02-2004) - http://www.jo.gouv.sn/spip.php?article496 (transcription du J.O., lue via https://web.archive.org/web/20220820195906/http://www.jo.gouv.sn/spip.php?article496)"
+  - "Loi n° 2006-17 du 30 juin 2006 modifiant certaines dispositions du Code général des impôts, art. 77 ter et 77 quater (J.O. n° 6291 du 05-08-2006) - http://www.jo.gouv.sn/spip.php?article4921 (transcription du J.O., lue via web.archive.org)"
   - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 77 ter"
 brackets:
 - amount:
+    2004-01-01:
+      value: 5000
     2007-01-01:
       value: 5000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 0
     2007-01-01:
       value: 0
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 15000
     2007-01-01:
       value: 12500
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 330000
     2007-01-01:
       value: 330000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 30000
     2007-01-01:
       value: 25250
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 500000
     2007-01-01:
       value: 500000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 50000
     2007-01-01:
       value: 50000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 1000000
     2007-01-01:
       value: 1000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 75000
     2007-01-01:
       value: 75000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 2000000
     2007-01-01:
       value: 2000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 100000
     2007-01-01:
       value: 100000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 3000000
     2007-01-01:
       value: 3000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 150000
     2007-01-01:
       value: 125000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 4000000
     2007-01-01:
       value: 4000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 300000
     2007-01-01:
       value: 187500
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 5000000
     2007-01-01:
       value: 5000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 600000
     2007-01-01:
       value: 250000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 7500000
     2007-01-01:
       value: 7500000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 900000
     2007-01-01:
       value: 375000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 10000000
     2007-01-01:
       value: 10000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 1200000
     2007-01-01:
       value: 500000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 15000000
     2007-01-01:
       value: 15000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 1500000
     2007-01-01:
       value: 625000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 20000000
     2007-01-01:
       value: 20000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 1800000
     2007-01-01:
       value: 700000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 25000000
     2007-01-01:
       value: 25000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 2200000
     2007-01-01:
       value: 775000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 28000000
     2007-01-01:
       value: 28000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 2500000
     2007-01-01:
       value: 850000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 31000000
     2007-01-01:
       value: 31000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 2800000
     2007-01-01:
       value: 925000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 34000000
     2007-01-01:
       value: 34000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 3000000
     2007-01-01:
       value: 1025000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 37000000
     2007-01-01:
       value: 37000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 3200000
     2007-01-01:
       value: 1100000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 41000000
     2007-01-01:
       value: 41000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 3600000
     2007-01-01:
       value: 1175000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 44000000
     2007-01-01:
       value: 44000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: 4200000
     2007-01-01:
       value: 1250000
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 47000000
     2007-01-01:
       value: 47000000
     2013-01-01:
       value: null
 - amount:
+    2004-01-01:
+      value: null
     2007-01-01:
       value: null
     2013-01-01:
       value: null
   threshold:
+    2004-01-01:
+      value: 50000000
     2007-01-01:
       value: 50000000
     2013-01-01:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.0
+
+Ajout de valeurs ; résultats inchangés à partir de 2007.
+
+* `cgu.montants` : tarif de 2004 de la contribution globale unique (loi n° 2004-12, art. 4 et 6, J.O. n° 6149 du
+  23-02-2004 : art. 77 du CGI, applicable au 1er janvier 2004). Tarif de 2007 rattaché à sa source, la loi
+  n° 2006-17 (art. 77 ter, J.O. n° 6291 du 05-08-2006), valeurs vérifiées ; date 2007-01-01 conservée
+  (conventionnelle, documentée).
+
 ## 0.28.0
 
 Ajout de paramètres ; résultats inchangés.
