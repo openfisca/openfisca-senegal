@@ -1,0 +1,69 @@
+description: Retenue à la source sur les revenus de capitaux mobiliers, revenus de 2013 et après (art. 173-2 du CGI)
+documentation: |
+  Par dérogation au barème de l'art. 173-1, les revenus de capitaux mobiliers subissent une retenue à
+  la source à taux proportionnel (CGI 2012, art. 173-2, J.O. n° 6706, p. 1485). La loi n° 2022-19
+  (LFR 2022, art. 52) réécrit l'art. 173 sans changer ces taux ; elle limite le taux de 25 % sur les
+  plus-values aux profits réalisés par l'intermédiaire d'une société ou d'un organisme de gestion des
+  capitaux mobiliers domicilié au Sénégal (les autres plus-values sont déclarées par le bénéficiaire).
+  Datation : revenus 2013 (art. 718). Les taux d'avant 2013 (ancien CGI, art. 111-I-3) restent dans
+  `bareme_impot_proportionnel`. Paramètres seuls, sans variable.
+metadata:
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 173-2 (J.O. n° 6706 du 31-12-2012, p. 1485) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+  - "Loi n° 2022-19 du 27 mai 2022 portant loi de finances rectificative pour 2022, art. 52 (CGI art. 173-2, taux inchangés) (J.O. n° 7533 du 27-05-2022, p. 599)"
+plus_values:
+  description: Plus-values sur valeurs mobilières (art. 259-2 ; depuis 2022, profits réalisés par un intermédiaire domicilié au Sénégal)
+  values:
+    2013-01-01:
+      value: 0.25
+  metadata:
+    unit: /1
+dividendes:
+  description: Produits des actions, parts sociales et parts d'intérêts des sociétés passibles de l'impôt sur les sociétés
+  values:
+    2013-01-01:
+      value: 0.10
+  metadata:
+    unit: /1
+obligations:
+  description: Revenus d'obligations
+  values:
+    2013-01-01:
+      value: 0.13
+  metadata:
+    unit: /1
+obligations_long_terme_senegal:
+  description: Revenus des obligations émises au Sénégal, à échéance d'au moins cinq ans
+  values:
+    2013-01-01:
+      value: 0.06
+  metadata:
+    unit: /1
+lots:
+  description: Lots
+  values:
+    2013-01-01:
+      value: 0.15
+  metadata:
+    unit: /1
+autres_revenus:
+  description: Autres revenus de capitaux mobiliers (jetons de présence et rémunérations d'administrateurs, revenus des créances, dépôts et cautionnements)
+  values:
+    2013-01-01:
+      value: 0.16
+  metadata:
+    unit: /1
+comptes_de_depot:
+  description: Intérêts, arrérages et produits des comptes de dépôts et comptes courants (art. 101) ouverts auprès d'une banque ou d'un établissement assimilé
+  values:
+    2013-01-01:
+      value: 0.08
+  metadata:
+    unit: /1
+bons_de_caisse:
+  description: Intérêts des bons de caisse, nominatifs ou au porteur (retenue libératoire de tous impôts)
+  values:
+    2013-01-01:
+      value: 0.20
+  metadata:
+    unit: /1
