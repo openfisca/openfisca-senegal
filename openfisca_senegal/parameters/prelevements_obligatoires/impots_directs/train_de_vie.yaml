@@ -2,13 +2,17 @@ description: Revenu forfaitaire minimum d'après les éléments du train de vie,
 documentation: |
   Sauf justification contraire, le revenu imposable ne peut être inférieur à une somme forfaitaire
   obtenue en appliquant aux éléments du train de vie du contribuable le barème de l'art. 169 (CGI 2012,
-  J.O. n° 6706, p. 1483-1484, tableau lu sur l'image). Non saisis : bateaux de plaisance à voiles
-  (correspondance entre tranches de tonnage et montants illisible à la mise en page), vergers (revenu
-  cadastral moyen à l'hectare), coût réel des voyages. Datation : revenus 2013 (art. 718). Paramètres
+  J.O. n° 6706, p. 1483-1484, tableau lu sur l'image). Bateaux de plaisance à voiles : au J.O., les
+  montants sont décalés d'une ligne par rapport aux tranches de tonnage (200 000 F en face du titre,
+  rien en face de « au-dessus de 10 ») ; la correspondance retenue est celle du CGI mis à jour par la
+  DGID (janvier 2025, art. 169) : 200 000 F jusqu'à 3 tonneaux, 5 000 F par tonneau de 3 à 10,
+  100 000 F au-dessus de 10 tonneaux (le texte ne dit pas si ce dernier montant est par tonneau ou
+  forfaitaire). Non saisis : vergers (revenu cadastral moyen à l'hectare), coût réel des voyages. Datation : revenus 2013 (art. 718). Paramètres
   seuls, sans variable.
 metadata:
   reference:
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+  - "Code général des impôts mis à jour (janvier 2025), DGID, art. 169 (bateaux de plaisance à voiles) - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
 residences:
   description: Résidences principales et secondaires, au Sénégal ou hors du Sénégal
   multiple_valeur_locative:
@@ -62,6 +66,29 @@ voitures:
         value: 0.5
     metadata:
       unit: /1
+bateaux_voiles:
+  description: Bateaux de plaisance à voiles
+  jusqu_a_3_tonneaux:
+    description: Jusqu'à 3 tonneaux
+    values:
+      2013-01-01:
+        value: 200000
+    metadata:
+      unit: currency
+  par_tonneau_3_a_10:
+    description: Par tonneau au-dessus de 3, jusqu'à 10
+    values:
+      2013-01-01:
+        value: 5000
+    metadata:
+      unit: currency
+  au_dessus_de_10_tonneaux:
+    description: Au-dessus de 10 tonneaux (par tonneau ou forfait, non précisé par le texte)
+    values:
+      2013-01-01:
+        value: 100000
+    metadata:
+      unit: currency
 bateaux_moteur:
   description: Bateaux de plaisance à moteur fixe ou hors-bord
   vingt_premiers_cv:
