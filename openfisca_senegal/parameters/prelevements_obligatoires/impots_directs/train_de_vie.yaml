@@ -1,0 +1,117 @@
+description: Revenu forfaitaire minimum d'après les éléments du train de vie, revenus de 2013 et après (art. 169 du CGI)
+documentation: |
+  Sauf justification contraire, le revenu imposable ne peut être inférieur à une somme forfaitaire
+  obtenue en appliquant aux éléments du train de vie du contribuable le barème de l'art. 169 (CGI 2012,
+  J.O. n° 6706, p. 1483-1484, tableau lu sur l'image). Non saisis : bateaux de plaisance à voiles
+  (correspondance entre tranches de tonnage et montants illisible à la mise en page), vergers (revenu
+  cadastral moyen à l'hectare), coût réel des voyages. Datation : revenus 2013 (art. 718). Paramètres
+  seuls, sans variable.
+metadata:
+  reference:
+  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+residences:
+  description: Résidences principales et secondaires, au Sénégal ou hors du Sénégal
+  multiple_valeur_locative:
+    description: Revenu forfaitaire en multiple de la valeur locative réelle
+    values:
+      2013-01-01:
+        value: 3
+    metadata:
+      unit: /1
+  piscine:
+    description: Majoration par piscine
+    values:
+      2013-01-01:
+        value: 500000
+    metadata:
+      unit: currency
+employe_de_maison:
+  description: Gardien, cuisinier, jardinier et autres employés de maison, par personne
+  values:
+    2013-01-01:
+      value: 400000
+  metadata:
+    unit: currency
+voitures:
+  description: Voitures automobiles de tourisme, par voiture
+  plus_de_20_cv:
+    description: Puissance supérieure à 20 CV
+    values:
+      2013-01-01:
+        value: 3000000
+    metadata:
+      unit: currency
+  de_15_a_20_cv:
+    description: Puissance comprise entre 15 et 20 CV
+    values:
+      2013-01-01:
+        value: 2500000
+    metadata:
+      unit: currency
+  moins_de_15_cv:
+    description: Puissance inférieure à 15 CV
+    values:
+      2013-01-01:
+        value: 2000000
+    metadata:
+      unit: currency
+  reduction_usage_professionnel:
+    description: Réduction de la base pour une voiture affectée à titre principal à un usage professionnel (un seul véhicule)
+    values:
+      2013-01-01:
+        value: 0.5
+    metadata:
+      unit: /1
+bateaux_moteur:
+  description: Bateaux de plaisance à moteur fixe ou hors-bord
+  vingt_premiers_cv:
+    description: Pour les 20 premiers CV
+    values:
+      2013-01-01:
+        value: 300000
+    metadata:
+      unit: currency
+  par_cv_supplementaire:
+    description: Par cheval-vapeur supplémentaire
+    values:
+      2013-01-01:
+        value: 20000
+    metadata:
+      unit: currency
+chevaux_de_course:
+  description: Chevaux de course, par cheval
+  pur_sang:
+    description: Cheval pur-sang
+    values:
+      2013-01-01:
+        value: 1500000
+    metadata:
+      unit: currency
+  demi_sang:
+    description: Cheval demi-sang
+    values:
+      2013-01-01:
+        value: 1000000
+    metadata:
+      unit: currency
+  local:
+    description: Cheval local
+    values:
+      2013-01-01:
+        value: 500000
+    metadata:
+      unit: currency
+avion_de_tourisme:
+  description: Avion de tourisme
+  values:
+    2013-01-01:
+      value: 20000000
+  metadata:
+    unit: currency
+sejour_etranger_par_jour:
+  description: Voyages à l'étranger, frais de séjour par jour (en plus du coût réel du voyage)
+  values:
+    2013-01-01:
+      value: 75000
+  metadata:
+    unit: currency

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0
+
+Ajout de paramètres ; résultats inchangés.
+
+* Nouveau nœud `prelevements_obligatoires.impots_directs.train_de_vie` : barème du revenu forfaitaire minimum
+  d'après les éléments du train de vie (CGI 2012, art. 169, J.O. n° 6706, p. 1483-1484) : résidences, piscines,
+  employés de maison, voitures, bateaux à moteur, chevaux de course, avions, frais de séjour à l'étranger.
+  Bateaux à voiles et vergers non saisis. Paramètres seuls, sans variable.
+
 ## 0.25.0
 
 Ajout de paramètres ; résultats inchangés.
