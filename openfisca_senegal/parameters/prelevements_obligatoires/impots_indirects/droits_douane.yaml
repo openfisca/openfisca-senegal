@@ -102,7 +102,6 @@ prelevement_communautaire_de_solidarite:
     unit: /1
 
 metadata:
-  href: https://www.douanes.sn/fr/node/722, https://www.douanes.sn/sites/default/files/fichiers/doc_51.pdf
   order:
   - exonere
   - equipements
@@ -111,3 +110,6 @@ metadata:
   - biens_specifiques
   - redevance_statistique
   - prelevement_communautaire_de_solidarite
+  reference:
+  - https://www.douanes.sn/fr/node/722
+  - https://www.douanes.sn/sites/default/files/fichiers/doc_51.pdf

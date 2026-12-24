@@ -3,14 +3,15 @@ metadata:
   type: single_amount
   amount_unit: currency
   threshold_unit: currency
-  statut: date_conventionnelle
-  note: "Date 2007-01-01 conventionnelle : loi n° 2006-17 sans clause d'effet, tarif daté de la CGU de 2007 (art. 78)."
   documentation: >-
     Tarif de 2004 : loi n° 2004-12, qui institue la CGU (art. 74 à 83 du CGI de 1992), applicable à compter du 1er janvier 2004 (art. 6) ; deux tarifs, prestataires de services et commerçants (les deux catégories de commerçants du modèle reçoivent le tarif unique des commerçants). Tarif de 2007 : loi n° 2006-17, art. 77 ter (trois tarifs : prestataires ; commerçants, tarif A produits alimentaires et ciment ; tarif B autres produits ; art. 77 quater : tarif B pour les revendeurs mixtes), valeurs vérifiées sur le texte du J.O. Cette loi ne porte pas de clause d'effet ; la CGU d'une année étant établie sur le chiffre d'affaires de l'année précédente (art. 78), le tarif est daté de la CGU de 2007, première année établie après la loi (date conventionnelle, celle de la branche ceq).
   reference:
   - "Loi n° 2004-12 du 6 février 2004 modifiant certaines dispositions du Code général des impôts, art. 4 (art. 77 du CGI : tarif) et art. 6 (CGU applicable à compter du 1er janvier 2004) (J.O. n° 6149 du 23-02-2004) - http://www.jo.gouv.sn/spip.php?article496 (transcription du J.O., lue via https://web.archive.org/web/20220820195906/http://www.jo.gouv.sn/spip.php?article496)"
   - "Loi n° 2006-17 du 30 juin 2006 modifiant certaines dispositions du Code général des impôts, art. 77 ter et 77 quater (J.O. n° 6291 du 05-08-2006) - http://www.jo.gouv.sn/spip.php?article4921 (transcription du J.O., lue via web.archive.org)"
   - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 77 ter"
+  notes:
+  - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
+    note: "Date 2007-01-01 conventionnelle : loi n° 2006-17 sans clause d'effet, tarif daté de la CGU de 2007 (art. 78)."
 brackets:
 - amount:
     2004-01-01:
