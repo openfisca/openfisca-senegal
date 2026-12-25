@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.8
+
+Références seulement : la loi n° 2012-31 (CGI de 2012) est citée pour la fin du droit proportionnel sur les
+salaires au 2013-01-01 (`bareme_impot_proportionnel.seuil_imposabilite` et `salaires_imposables`).
+
 ## 0.29.7
 
 Dates d'effet et références ; résultats inchangés (les formules d'avant 2013 commencent en 2007). Droit
