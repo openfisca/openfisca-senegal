@@ -1,6 +1,8 @@
 abattement_salaire:
   description: Abattement proportionnel pour le salaire
   values:
+    1995-01-01:
+      value: 0.1
     2005-01-01:
       value: 0.132
     2013-01-01:
@@ -8,11 +10,12 @@ abattement_salaire:
   metadata:
     unit: /1
     reference:
+    - "Loi n° 95-06 du 5 janvier 1995 modifiant les dispositions des articles 99 a, 100, 114, 166, 167, 207, 308 et 490 du Code général des impôts (J.O. n° 5619 du 04-02-1995), art. 1er et 3, p. 77-78"
     - "Loi n° 2004-39 du 28 décembre 2004 portant loi de finances pour l'année 2005 (J.O. n° 6203 du 29-01-2005), art. 22, p. 74"
     - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
     notes:
     - title: Dates d'effet vérifiées au J.O.
-      note: "13,2 % : ancien CGI, art. 114, 2e tiret, réécrit par la loi n° 2004-39, art. 22, « applicable aux revenus perçus à compter du 1er janvier 2005 » (J.O. n° 6203, p. 74, scan vie-publique.sn lu par OCR) ; 30 % : CGI 2012, art. 168 b (J.O. n° 6706, p. 1484)."
+      note: "10 % : ancien CGI, art. 114, 2e tiret, dans la rédaction de la loi n° 95-06, art. 1er (J.O. n° 5619, p. 77, scan lu par OCR, chiffre vérifié sur l'image) ; la loi ne fixe de date d'effet (revenus perçus à partir du 1er janvier 1994) que pour l'alinéa 3 de l'art. 114 : date retenue, revenus 1995 (date conventionnelle, au plus tard ; rédaction antérieure du CGI de 1992 non lue). 13,2 % : ancien CGI, art. 114, 2e tiret, réécrit par la loi n° 2004-39, art. 22, « applicable aux revenus perçus à compter du 1er janvier 2005 » (J.O. n° 6203, p. 74, scan vie-publique.sn lu par OCR) ; 30 % : CGI 2012, art. 168 b (J.O. n° 6706, p. 1484)."
 abattement_frais_professionnels:
   description: Abattement proportionnel sur le salaire pour frais professionnels (hors retenue à la source)
   values:
@@ -30,17 +33,18 @@ abattement_frais_professionnels:
 abattement_forfaitaire:
   description: Abattement proportionnel sur les salaires en cas de retenue à la source
   values:
-    2007-01-01:
+    1995-01-01:
       value: 0.15
     2013-01-01:
       value: null
   metadata:
     unit: /1
     reference:
+    - "Loi n° 95-06 du 5 janvier 1995 modifiant les dispositions des articles 99 a, 100, 114, 166, 167, 207, 308 et 490 du Code général des impôts (J.O. n° 5619 du 04-02-1995), art. 1er et 3, p. 77-78"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "15 % : ancien CGI, art. 114 (droit progressif en retenue à la source ; origine probable loi n° 95-06 du 05-01-1995, non vérifiée) ; supprimé au 2013-01-01. Date de début : celle de la branche ceq."
+    - title: Date d'effet conventionnelle (valeur lue au J.O., date au plus tard)
+      note: "15 % : ancien CGI, art. 114, 3e tiret (« abattement forfaitaire de 15 % pour le calcul du droit progressif prévu à l'article 104 »), dans la rédaction de la loi n° 95-06, art. 1er (J.O. n° 5619, p. 77, scan lu par OCR, chiffre vérifié sur l'image) ; la loi ne fixe de date d'effet (revenus perçus à partir du 1er janvier 1994) que pour l'alinéa 3 de l'art. 114 : date retenue, revenus 1995 (au plus tard ; rédaction antérieure du CGI de 1992 non lue). Supprimé au 2013-01-01."
 abattement_retraite:
   description: Abattement pour les retraites
   values:

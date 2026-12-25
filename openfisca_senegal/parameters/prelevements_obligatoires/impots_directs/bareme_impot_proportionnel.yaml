@@ -44,64 +44,74 @@ revenus_fonciers:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
     - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-2. Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
+      note: "Ancien CGI, art. 111-I-2. Alinéa que ne modifient ni la loi n° 95-06 (J.O. n° 5619), ni les lois n° 97-11 (J.O. n° 5742) et 97-19 (J.O. n° 5778), qui réécrivent l'art. 111-3°, ni la loi n° 98-52 (J.O. n° 5838, art. 111-I-1° et 4°), ni la LF 2005 (J.O. n° 6203, art. 111-I-1°) : vraisemblablement la rédaction du CGI de 1992 (J.O. n° 5476, non lu). Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
 actions_interets:
   description: Taux pour les produits des actions, parts sociales et parts d’intérêts des sociétés civiles
   values:
-    2007-01-01:
+    1997-01-01:
       value: 0.1
   metadata:
     unit: /1
     reference:
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
+    - "Loi n° 97-19 du 12 décembre 1997 portant loi de finances rectificative pour l'année 1997 (J.O. n° 5778 du 27-12-1997), art. 4 et 5, p. 571"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Ancien CGI, art. 111-3° : 10 % (actions, parts sociales), 13 % (obligations), 15 % (lots), 16 % (créances, dépôts et cautionnements ; la loi n° 97-19 y ajoute les jetons de présence et autres rémunérations d'administrateurs), ramené à 8 % pour les produits visés au 2e alinéa de l'art. 143. Loi n° 97-11, art. 3, applicable à compter du 1er janvier 1997 (art. 4, al. 2) ; texte repris par la loi n° 97-19, art. 4, applicable à compter du 1er janvier 1997 (art. 5). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012."
 obligations:
   description: Taux pour les obligations
   values:
-    2007-01-01:
+    1997-01-01:
       value: 0.13
   metadata:
     unit: /1
     reference:
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
+    - "Loi n° 97-19 du 12 décembre 1997 portant loi de finances rectificative pour l'année 1997 (J.O. n° 5778 du 27-12-1997), art. 4 et 5, p. 571"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Ancien CGI, art. 111-3° : 10 % (actions, parts sociales), 13 % (obligations), 15 % (lots), 16 % (créances, dépôts et cautionnements ; la loi n° 97-19 y ajoute les jetons de présence et autres rémunérations d'administrateurs), ramené à 8 % pour les produits visés au 2e alinéa de l'art. 143. Loi n° 97-11, art. 3, applicable à compter du 1er janvier 1997 (art. 4, al. 2) ; texte repris par la loi n° 97-19, art. 4, applicable à compter du 1er janvier 1997 (art. 5). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012."
 lots:
   description: Taux pour les lots
   values:
-    2007-01-01:
+    1997-01-01:
       value: 0.15
   metadata:
     unit: /1
     reference:
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
+    - "Loi n° 97-19 du 12 décembre 1997 portant loi de finances rectificative pour l'année 1997 (J.O. n° 5778 du 27-12-1997), art. 4 et 5, p. 571"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Ancien CGI, art. 111-3° : 10 % (actions, parts sociales), 13 % (obligations), 15 % (lots), 16 % (créances, dépôts et cautionnements ; la loi n° 97-19 y ajoute les jetons de présence et autres rémunérations d'administrateurs), ramené à 8 % pour les produits visés au 2e alinéa de l'art. 143. Loi n° 97-11, art. 3, applicable à compter du 1er janvier 1997 (art. 4, al. 2) ; texte repris par la loi n° 97-19, art. 4, applicable à compter du 1er janvier 1997 (art. 5). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012."
 jetons_et_autres_remunerations:
   description: Taux pour les autres revenus notamment les jetons de présence et autres rémunérations
   values:
-    2007-01-01:
+    1997-01-01:
       value: 0.16
   metadata:
     unit: /1
     reference:
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
+    - "Loi n° 97-19 du 12 décembre 1997 portant loi de finances rectificative pour l'année 1997 (J.O. n° 5778 du 27-12-1997), art. 4 et 5, p. 571"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Ancien CGI, art. 111-3° : 10 % (actions, parts sociales), 13 % (obligations), 15 % (lots), 16 % (créances, dépôts et cautionnements ; la loi n° 97-19 y ajoute les jetons de présence et autres rémunérations d'administrateurs), ramené à 8 % pour les produits visés au 2e alinéa de l'art. 143. Loi n° 97-11, art. 3, applicable à compter du 1er janvier 1997 (art. 4, al. 2) ; texte repris par la loi n° 97-19, art. 4, applicable à compter du 1er janvier 1997 (art. 5). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012."
 produits_des_comptes:
   description: Taux pour les intérêts, arrérages et autres produits des comptes de dépôts et des comptes courants
   values:
-    2007-01-01:
+    1997-01-01:
       value: 0.08
   metadata:
     unit: /1
     reference:
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
+    - "Loi n° 97-19 du 12 décembre 1997 portant loi de finances rectificative pour l'année 1997 (J.O. n° 5778 du 27-12-1997), art. 4 et 5, p. 571"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-3 (loi n° 97-19 du 12-12-1997). Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012. Date de début : celle de la branche ceq."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Ancien CGI, art. 111-3° : 10 % (actions, parts sociales), 13 % (obligations), 15 % (lots), 16 % (créances, dépôts et cautionnements ; la loi n° 97-19 y ajoute les jetons de présence et autres rémunérations d'administrateurs), ramené à 8 % pour les produits visés au 2e alinéa de l'art. 143. Loi n° 97-11, art. 3, applicable à compter du 1er janvier 1997 (art. 4, al. 2) ; texte repris par la loi n° 97-19, art. 4, applicable à compter du 1er janvier 1997 (art. 5). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Ces taux continuent après 2013 (CGI 2012, art. 173.2, J.O. n° 6706 p. 1485) mais le modèle ne calcule le droit proportionnel que jusqu'en 2012."
