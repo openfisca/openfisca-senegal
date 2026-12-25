@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.29.4
+
+Dates d'effet et références ; résultats inchangés à partir de 2007 sauf le prélèvement communautaire de solidarité
+(PCS), qui n'entre dans aucune formule.
+
+- Droits de douane : la redevance statistique (1 %) et le PCS (1 %) commencent au 2000-01-01 au lieu de la date
+  bouche-trou 2007-01-01 (règlement n° 02/97/CM/UEMOA, art. 8 et 14 ; acte additionnel n° 07/99, art. 1er et 2) ;
+  le PCS passe à 0,8 % au 2017-07-01 (acte additionnel n° 03/2017/CCEG/UEMOA, art. 1er ; maintenu par les actes
+  n° 01/2018 et n° 01/2019). Références posées sur les feuilles.
+- Impôt sur le revenu, ancien CGI : abattement d'un tiers sur les pensions et son minimum de 1 800 000 F datés des
+  revenus 1997 (loi n° 97-11 du 6 mai 1997, art. 96-I) ; abattement de 13,2 % sur les salaires daté des revenus
+  2005 (loi n° 2004-39 portant loi de finances pour 2005, art. 114), au lieu de la date 2007-01-01 de la branche ceq.
+- Réduction de 15 % des artisans (CGI 2012, art. 172) : commence au 2013-01-01 ; le CGI de 1992 ne la connaît pas
+  (son art. 111 réduit de moitié le taux du droit proportionnel). Le modèle ne l'utilisait qu'à partir de 2013.
+
 ## 0.29.3
 
 Métadonnées seulement ; valeurs et résultats inchangés. Les montants forfaitaires de la contribution globale unique

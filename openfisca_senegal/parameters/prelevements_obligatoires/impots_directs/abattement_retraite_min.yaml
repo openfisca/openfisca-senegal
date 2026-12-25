@@ -6,9 +6,9 @@ metadata:
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 164.1"
   notes:
   - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-    note: "1 800 000 F avant et après 2013 : ancien CGI, art. 96 ; CGI 2012, art. 164.1. Date de début : celle de la branche ceq."
+    note: "1 800 000 F avant et après 2013 : ancien CGI, art. 96-I (loi n° 97-11 du 06-05-1997 ; CGI annoté 2008, p. 95 du PDF) ; CGI 2012, art. 164.1. Date 1997-01-01 : revenus 1997, année de la loi n° 97-11 (clause d'effet non lue au J.O.)."
 values:
-  2007-01-01:
+  1997-01-01:
     value: 1800000.0
   2013-01-01:
     value: 1800000.0
