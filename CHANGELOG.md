@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.12
+
+`marche_travail.smig_horaire` : 370,526 F l'heure au 2023-07-01 (décret n° 2023-1710 du 7 août 2023, art. 1er et 6,
+J.O. n° 7653 du 19-08-2023, p. 1026-1027) ; date du 1996-01-01 vérifiée au J.O. (décret n° 96-154, art. 6, J.O.
+n° 5676) ; références datées. Paramètre utilisé par aucune formule : résultats inchangés.
+
 ## 0.29.11
 
 Dates d'effet ; résultats inchangés (les formules d'avant 2013 commencent en 2007). Ancien CGI, art. 111-I-2
