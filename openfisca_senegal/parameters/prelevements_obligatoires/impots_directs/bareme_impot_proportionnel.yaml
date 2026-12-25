@@ -36,15 +36,15 @@ salaires_imposables:
 revenus_fonciers:
   description: Taux pour les revenus fonciers
   values:
-    2007-01-01:
+    1992-01-01:
       value: 0.2
   metadata:
     unit: /1
     reference:
-    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111"
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 111-I-2, p. PDF 111"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 111-I-2. Alinéa que ne modifient ni la loi n° 95-06 (J.O. n° 5619), ni les lois n° 97-11 (J.O. n° 5742) et 97-19 (J.O. n° 5778), qui réécrivent l'art. 111-3°, ni la loi n° 98-52 (J.O. n° 5838, art. 111-I-1° et 4°), ni la LF 2005 (J.O. n° 6203, art. 111-I-1°) : vraisemblablement la rédaction du CGI de 1992 (J.O. n° 5476, non lu). Supprimé par le CGI 2012. Date de début : celle de la branche ceq."
+    - title: Date d'effet conventionnelle (rédaction de 1992 attestée, clause d'effet non lue)
+      note: "Ancien CGI, art. 111-I-2 : « Le revenu net foncier est imposé au taux de 20 % ». La version consolidée annotée de la DGID (2008), qui signale par « (Loi …) » chaque disposition modifiée (art. 111-I-1° : LF 2005 ; 111-3° : loi n° 97-19 ; 111-I-4° : loi n° 2008-01), n'en signale aucune pour cet alinéa ; aucune des lois n° 95-06 (J.O. n° 5619), 97-11 (J.O. n° 5742), 97-19 (J.O. n° 5778), 98-52 (J.O. n° 5838) et 2004-39 (J.O. n° 6203) ne le modifie : rédaction d'origine de la loi n° 92-40 du 9 juillet 1992 (J.O. n° 5476 du 11-07-1992, non lu). Date conventionnelle : revenus 1992. Supprimé par le CGI 2012."
 actions_interets:
   description: Taux pour les produits des actions, parts sociales et parts d’intérêts des sociétés civiles
   values:
