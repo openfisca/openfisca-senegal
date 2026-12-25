@@ -1,14 +1,15 @@
 description: "Limite du nombre de part maximal"
 metadata:
   reference:
+  - "Loi n° 2008-01 du 8 janvier 2008 portant modification de certaines dispositions du Code général des impôts, art. 2 et 3 (J.O. n° 6387 du 21-01-2008, p. 57-60)"
   - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 105"
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.4 (nombre de parts plafonné à 5) (J.O. n° 6706 du 31-12-2012)"
   notes:
-    2007-01-01:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Valeur établie : ancien CGI, art. 105-IV (rédaction de la loi n° 2008-01 du 08-01-2008), lu dans le CGI annoté 2008 (référence). Rédaction d'avant 2008 non lue ; la date 2007-01-01 reste celle de la branche ceq."
+    2008-01-01:
+    - title: Date d'effet vérifiée au J.O.
+      note: "Loi n° 2008-01 du 08-01-2008, art. 2 (CGI de 1992, art. 105-III) et art. 3 (applicable à compter du 1er janvier 2008), J.O. n° 6387 du 21-01-2008, p. 58-60 (scan lu par OCR). La rédaction antérieure réservait au seul époux exerçant la puissance paternelle les parts attribuées pour les enfants : elle n'est pas modélisée."
 values:
-  2007-01-01:
+  2008-01-01:
     value: 5
   2013-01-01:
     value: 5

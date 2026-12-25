@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.5
+
+Dates d'effet et références ; résultats inchangés à partir de 2008. Les parts de quotient familial (plafond de 5,
+demi-part par enfant, répartition entre les parents, demi-part du veuf avec enfant) commencent au 2008-01-01 au
+lieu de la date 2007-01-01 de la branche ceq : loi n° 2008-01 du 8 janvier 2008, art. 2 (CGI de 1992, art. 105-II
+et III) et art. 3 (applicable à compter du 1er janvier 2008), J.O. n° 6387 du 21-01-2008, p. 57-60. La rédaction
+antérieure réservait au seul époux exerçant la puissance paternelle les parts dues aux enfants ; elle n'est pas
+modélisée, et le nombre de parts n'est plus défini avant 2008.
+
 ## 0.29.4
 
 Dates d'effet et références ; résultats inchangés à partir de 2007 sauf le prélèvement communautaire de solidarité
