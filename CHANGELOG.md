@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.2
+
+Métadonnées seulement ; valeurs et résultats inchangés. La référence légale (`metadata.reference`) des droits
+d'enregistrement, des charges déductibles et du train de vie, posée jusqu'ici sur le nœud, est portée par chaque
+paramètre feuille (33 paramètres), là où la lisent les outils qui comparent le modèle à la loi (accord guide ↔
+modèle de public-policy-guides/senegal). Chaque feuille reçoit les seuls textes qui fixent ses valeurs : CGI 2012
+(art. 471-472, 55 ou 169), loi n° 2015-06 pour les taux réécrits de l'art. 472, loi n° 2019-17 et CGI consolidé
+DGID pour le droit fixe des sociétés, CGI consolidé DGID pour les bateaux à voiles.
+
 ## 0.29.1
 
 Métadonnées seulement ; valeurs et résultats inchangés. Rend les paramètres lisibles par l'explorateur de
