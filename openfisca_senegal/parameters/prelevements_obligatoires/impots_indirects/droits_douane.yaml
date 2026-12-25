@@ -86,20 +86,28 @@ biens_specifiques:
 redevance_statistique:
   description: Redevance Statistique (RS)
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0.01
   metadata:
     unit: /1
+    reference:
+    - "Règlement n° 02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 8 (taux de 1 %) et 14 (art. 7 et 8 en vigueur le 1er janvier 2000), https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)
   values:
-    # TODO corriger date si nécessaire
-    2007-01-01:
+    2000-01-01:
       value: 0.01
+    2017-07-01:
+      value: 0.008
   metadata:
     unit: /1
+    reference:
+      2000-01-01:
+      - "Acte additionnel n° 07/99 du 8 décembre 1999 (UEMOA), art. 1er (PCS porté à 1 %) et 2 (à compter du 1er janvier 2000), https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B0%2007-%2099%20portant%20pr%C3%A9levement...pdf"
+      2017-07-01:
+      - "Acte additionnel n° 03/2017/CCEG/UEMOA du 10 avril 2017, art. 1er (PCS fixé à 0,8 % pour compter du 1er juillet 2017), https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B003-2017--CCEG-UEMOA%20portant%20r%C3%A9duction%20du%20pr%C3%A9l%C3%A8vement%20communautaire%20de%20solidarit%C3%A9%20(PCS).pdf"
+      - "Actes additionnels n° 01/2018/CCEG/UEMOA (maintien à 0,8 % en 2019) et n° 01/2019/CCEG/UEMOA du 12 juillet 2019 (maintien à 0,80 % à compter du 1er janvier 2020, sans terme ; Bulletin officiel de l'UEMOA n° 105)"
 
 metadata:
   order:
