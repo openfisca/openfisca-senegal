@@ -7,7 +7,8 @@ proportionnel sur les salaires de l'ancien CGI (art. 111-I-1°, `bareme_impot_pr
 `salaires_imposables`) : 0 % jusqu'à 600 000 F et 11 % au-delà pour les revenus perçus à compter du 1er janvier
 1999 (loi n° 98-52, art. 2 et 3, J.O. n° 5838 du 02-01-1999, p. 737-738), seuil porté à 700 000 F pour les revenus
 perçus à compter du 1er janvier 2005 (loi n° 2004-39, art. 22, J.O. n° 6203 du 29-01-2005, p. 74). Les valeurs
-commençaient au 2007-01-01 (branche ceq) sur la foi du CGI annoté de 2008.
+commençaient au 2007-01-01 (branche ceq) sur la foi du CGI annoté de 2008 ; elles s'arrêtent désormais au
+2013-01-01 (CGI de 2012, plus de droit proportionnel sur les salaires ; la variable s'arrêtait déjà en 2012).
 
 ## 0.29.6
 
