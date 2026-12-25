@@ -1,0 +1,20 @@
+- name: Revenu foncier brut avant 2013 (droit proportionnel de 20 %)
+  period: 2012
+  input:
+    revenu_locatif: 800000
+  output:
+    revenu_foncier_brut: 1000000
+
+- name: Revenu foncier brut depuis le CGI 2012 (plus de droit proportionnel)
+  period: 2023
+  input:
+    revenu_locatif: 800000
+  output:
+    revenu_foncier_brut: 800000
+
+- name: Sans revenu locatif, pas d'erreur de paramètre en 2023
+  period: 2023
+  input:
+    salaire: 0
+  output:
+    revenu_foncier_brut: 0

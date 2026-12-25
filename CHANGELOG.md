@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.14
+
+`revenu_foncier_brut` : formule à partir du 2013-01-01 qui renvoie le revenu locatif tel quel. Le CGI 2012 (loi
+n° 2012-31) supprime le droit proportionnel de 20 % sur les revenus fonciers (paramètre `revenus_fonciers` nul au
+2013-01-01) ; l'ancienne inversion divisait par ce paramètre et levait `ParameterNotFoundError` pour toute année
+≥ 2013, même sans revenu locatif (cadre CEQ, cas types 2023, EHCVM 2018/2021). Résultats inchangés avant 2013.
+
 ## 0.29.13
 
 Paramètres CSS : valeurs du 2013-01-01 retirées (doublons sans texte, même valeur que la précédente) ;

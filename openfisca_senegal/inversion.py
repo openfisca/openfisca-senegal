@@ -29,13 +29,19 @@ class revenu_foncier_brut(Variable):
     definition_period = YEAR
     label = "Revenu locatif (foncier) brut"
 
-    # Pas valable après 2013
     def formula(individu, period, parameters):
+        # Ancien CGI, art. 111-I-2 : droit proportionnel de 20 % sur le revenu net foncier.
         revenu_locatif = individu("revenu_locatif", period)
         bareme_impot_proportionnel = parameters(
             period
         ).prelevements_obligatoires.impots_directs.bareme_impot_proportionnel
         return revenu_locatif / (1 - bareme_impot_proportionnel.revenus_fonciers)
+
+    def formula_2013_01_01(individu, period, parameters):
+        # CGI 2012 (loi n° 2012-31) : plus de droit proportionnel sur les revenus fonciers
+        # (paramètre revenus_fonciers nul au 2013-01-01) ; rien n'est retenu à la source, le
+        # revenu locatif observé est le revenu brut.
+        return individu("revenu_locatif", period)
 
 
 class revenu_non_salarie_brut(Variable):
