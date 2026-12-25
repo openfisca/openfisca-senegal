@@ -5,9 +5,6 @@ documentation: |
   par le ministre, intérêts d'emprunt pour l'habitation principale) ne sont pas saisies. Aucune
   modification de l'art. 55 relevée dans les lois de finances 2020-2026 (corpus 2013-2019 incomplet).
   Datation : revenus 2013 (art. 718). Paramètres seuls, sans variable.
-metadata:
-  reference:
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
 pensions_alimentaires:
   description: Pensions et arrérages de rentes payés à titre obligatoire et gratuit (art. 55-1 ; limites inapplicables sur décision de justice ou preuve d'un montant supérieur)
   taux:
@@ -16,6 +13,8 @@ pensions_alimentaires:
       2013-01-01:
         value: 0.05
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
   plafond:
     description: Maximum de la déduction
@@ -23,6 +22,8 @@ pensions_alimentaires:
       2013-01-01:
         value: 300000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 versements_retraite:
   description: Versements volontaires pour la constitution de retraite (art. 55-3)
@@ -32,6 +33,8 @@ versements_retraite:
       2013-01-01:
         value: 0.10
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
 assurance_vie:
   description: Primes d'assurance sur la vie (art. 55-4)
@@ -41,6 +44,8 @@ assurance_vie:
       2013-01-01:
         value: 0.05
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
   plafond:
     description: Maximum de la déduction (avant majoration pour enfants)
@@ -48,6 +53,8 @@ assurance_vie:
       2013-01-01:
         value: 200000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   majoration_par_enfant:
     description: Majoration du maximum par enfant à charge
@@ -55,6 +62,8 @@ assurance_vie:
       2013-01-01:
         value: 20000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 dons:
   description: Versements aux œuvres et organismes prévus au e) de l'art. 9 (art. 55-5)
@@ -64,4 +73,6 @@ dons:
       2013-01-01:
         value: 0.005
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1

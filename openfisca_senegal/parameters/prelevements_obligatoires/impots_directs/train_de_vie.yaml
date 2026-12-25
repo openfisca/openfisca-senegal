@@ -9,10 +9,6 @@ documentation: |
   100 000 F au-dessus de 10 tonneaux (le texte ne dit pas si ce dernier montant est par tonneau ou
   forfaitaire). Non saisis : vergers (revenu cadastral moyen à l'hectare), coût réel des voyages. Datation : revenus 2013 (art. 718). Paramètres
   seuls, sans variable.
-metadata:
-  reference:
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
-  - "Code général des impôts mis à jour (janvier 2025), DGID, art. 169 (bateaux de plaisance à voiles) - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
 residences:
   description: Résidences principales et secondaires, au Sénégal ou hors du Sénégal
   multiple_valeur_locative:
@@ -21,6 +17,8 @@ residences:
       2013-01-01:
         value: 3
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
   piscine:
     description: Majoration par piscine
@@ -28,6 +26,8 @@ residences:
       2013-01-01:
         value: 500000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 employe_de_maison:
   description: Gardien, cuisinier, jardinier et autres employés de maison, par personne
@@ -35,6 +35,8 @@ employe_de_maison:
     2013-01-01:
       value: 400000
   metadata:
+    reference:
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
     unit: currency
 voitures:
   description: Voitures automobiles de tourisme, par voiture
@@ -44,6 +46,8 @@ voitures:
       2013-01-01:
         value: 3000000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   de_15_a_20_cv:
     description: Puissance comprise entre 15 et 20 CV
@@ -51,6 +55,8 @@ voitures:
       2013-01-01:
         value: 2500000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   moins_de_15_cv:
     description: Puissance inférieure à 15 CV
@@ -58,6 +64,8 @@ voitures:
       2013-01-01:
         value: 2000000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   reduction_usage_professionnel:
     description: Réduction de la base pour une voiture affectée à titre principal à un usage professionnel (un seul véhicule)
@@ -65,6 +73,8 @@ voitures:
       2013-01-01:
         value: 0.5
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
 bateaux_voiles:
   description: Bateaux de plaisance à voiles
@@ -74,6 +84,9 @@ bateaux_voiles:
       2013-01-01:
         value: 200000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+      - "Code général des impôts mis à jour (janvier 2025), DGID, art. 169 (bateaux de plaisance à voiles) - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
       unit: currency
   par_tonneau_3_a_10:
     description: Par tonneau au-dessus de 3, jusqu'à 10
@@ -81,6 +94,9 @@ bateaux_voiles:
       2013-01-01:
         value: 5000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+      - "Code général des impôts mis à jour (janvier 2025), DGID, art. 169 (bateaux de plaisance à voiles) - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
       unit: currency
   au_dessus_de_10_tonneaux:
     description: Au-dessus de 10 tonneaux (par tonneau ou forfait, non précisé par le texte)
@@ -88,6 +104,9 @@ bateaux_voiles:
       2013-01-01:
         value: 100000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+      - "Code général des impôts mis à jour (janvier 2025), DGID, art. 169 (bateaux de plaisance à voiles) - https://www.dgid.sn/storage/docs/CGI-2025.pdf"
       unit: currency
 bateaux_moteur:
   description: Bateaux de plaisance à moteur fixe ou hors-bord
@@ -97,6 +116,8 @@ bateaux_moteur:
       2013-01-01:
         value: 300000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   par_cv_supplementaire:
     description: Par cheval-vapeur supplémentaire
@@ -104,6 +125,8 @@ bateaux_moteur:
       2013-01-01:
         value: 20000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 chevaux_de_course:
   description: Chevaux de course, par cheval
@@ -113,6 +136,8 @@ chevaux_de_course:
       2013-01-01:
         value: 1500000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   demi_sang:
     description: Cheval demi-sang
@@ -120,6 +145,8 @@ chevaux_de_course:
       2013-01-01:
         value: 1000000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   local:
     description: Cheval local
@@ -127,6 +154,8 @@ chevaux_de_course:
       2013-01-01:
         value: 500000
     metadata:
+      reference:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 avion_de_tourisme:
   description: Avion de tourisme
@@ -134,6 +163,8 @@ avion_de_tourisme:
     2013-01-01:
       value: 20000000
   metadata:
+    reference:
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
     unit: currency
 sejour_etranger_par_jour:
   description: Voyages à l'étranger, frais de séjour par jour (en plus du coût réel du voyage)
@@ -141,4 +172,6 @@ sejour_etranger_par_jour:
     2013-01-01:
       value: 75000
   metadata:
+    reference:
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 169 (J.O. n° 6706 du 31-12-2012, p. 1483-1484) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
     unit: currency
