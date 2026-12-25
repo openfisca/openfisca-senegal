@@ -8,7 +8,9 @@ les pensions et son minimum de 1 800 000 F (`abattement_proportionnel.abattement
 (CGI de 1992, art. 96-I alinéa 2) et art. 4 (applicable aux pensions imposables à compter du 1er janvier 1996),
 J.O. n° 5742 du 10-05-1997, p. 192 et 195. L'abattement de 13,2 % sur les salaires (`abattement_salaire`, 2005)
 est confirmé : loi n° 2004-39 du 28 décembre 2004 (LF 2005), art. 22, applicable aux revenus perçus à compter du
-1er janvier 2005, J.O. n° 6203 du 29-01-2005, p. 74.
+1er janvier 2005, J.O. n° 6203 du 29-01-2005, p. 74. Le barème par part de 1999 (`bareme_impot_progressif_par_part`)
+est vérifié sur le J.O. n° 5838 du 02-01-1999, p. 738 (loi n° 98-52, art. 2) ; sa date reste conventionnelle, la
+clause d'effet (art. 3) ne nommant pas l'art. 112.
 
 ## 0.29.5
 

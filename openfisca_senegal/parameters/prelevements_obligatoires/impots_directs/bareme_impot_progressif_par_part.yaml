@@ -5,18 +5,21 @@ metadata:
     à compter des revenus de 2013 par le barème de l'art. 173 du CGI 2012 (bareme_impot_progressif), qui
     ne s'applique plus par part.
   reference:
+  - "Loi n° 98-52 du 31 décembre 1998 modifiant les articles 104, 111-I-1°, 111-I-4° alinéa 2 et 112 du Code général des impôts (J.O. n° 5838 du 02-01-1999), art. 1 à 3, p. 737-738"
   - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 104 et 112"
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin du droit progressif par part — revenus 2013"
   documentation: >-
-    Valeurs de l'ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), lues dans le CGI annoté 2008
-    (compilation DGID) ; impôt plafonné à 50 % du revenu (art. 104). Date 1999-01-01 : revenus de
-    l'année suivant la loi, clause d'effet non lue au J.O. (date conventionnelle). Barème 1992-1998
+    Valeurs de l'ancien CGI, art. 112, réécrit par la loi n° 98-52 du 31-12-1998, art. 2, lues sur le
+    scan du J.O. n° 5838 du 02-01-1999, p. 738 (identiques au CGI annoté 2008) ; impôt plafonné à 50 %
+    du revenu (art. 104, art. 1 de la loi). Date 1999-01-01 : l'art. 3 rend les art. 104, 111-I-1° et
+    111-I-4° alinéa 2 applicables aux revenus perçus à compter du 1er janvier 1999 sans nommer
+    l'art. 112 ; le barème est daté comme le plafond de l'art. 104 qui l'accompagne (date conventionnelle). Barème 1992-1998
     inconnu ; lois 2009-2012 modifiant l'art. 112 non vérifiées. Les formules d'avant 2013 commencent
     au 2007-01-01 (branche ceq).
   notes:
     1999-01-01:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998), CGI annoté DGID 2008 ; revenus 1999, clause d'effet non lue."
+    - title: Date d'effet conventionnelle (valeur vérifiée au J.O., clause d'effet muette sur l'art. 112)
+      note: "Ancien CGI, art. 112 (loi n° 98-52 du 31-12-1998, art. 2), J.O. n° 5838 du 02-01-1999, p. 738 ; art. 3 : art. 104, 111-I-1° et 111-I-4° al. 2 applicables aux revenus perçus à compter du 1er janvier 1999, art. 112 non nommé."
 brackets:
 - rate:
     1999-01-01:
