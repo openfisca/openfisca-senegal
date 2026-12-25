@@ -19,18 +19,19 @@ abattement_salaire:
 abattement_frais_professionnels:
   description: Abattement proportionnel sur le salaire pour frais professionnels (hors retenue à la source)
   values:
-    2007-01-01:
+    1993-01-01:
       value: 0.1
     2013-01-01:
       value: null
   metadata:
     unit: /1
     reference:
-    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 99 c, p. PDF 102"
+    - "Loi n° 92-40 du 9 juillet 1992 portant Code général des impôts (J.O. n° 5476 du 11-07-1992, non lu), art. 99 c"
     - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin de l'abattement — revenus 2013"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "10 % : ancien CGI, art. 99 c) ; supprimé au 2013-01-01 (fondu dans les 30 % de l'art. 168 b du CGI 2012). Date de début : celle de la branche ceq."
+    - title: Date d'effet conventionnelle (rédaction de 1992 attestée, clause d'effet non lue)
+      note: "10 % : ancien CGI, art. 99 c (« Cette déduction est forfaitairement fixée à 10 % du revenu brut salarial après défalcation de l'abattement pour cotisation de retraite visé au b »). La version consolidée annotée de la DGID (2008) signale la loi n° 95-06 pour l'art. 99 a et aucune loi pour le c : rédaction d'origine de la loi n° 92-40 du 9 juillet 1992 (J.O. n° 5476 du 11-07-1992, non lu). Date conventionnelle, au plus tard : revenus 1993 (loi promulguée le 9 juillet 1992). Supprimé au 2013-01-01 (fondu dans les 30 % de l'art. 168 b du CGI 2012)."
 abattement_forfaitaire:
   description: Abattement proportionnel sur les salaires en cas de retenue à la source
   values:
