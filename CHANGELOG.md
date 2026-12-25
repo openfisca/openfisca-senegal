@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.15
+
+Libellés : `bareme_impot_progressif` et `bareme_impot_progressif_par_part` reçoivent une `description` à la racine
+(elle n'était que dans `metadata`, que les interfaces ne lisent pas : le lab affichait le nom brut du paramètre).
+Aucune valeur changée.
+
 ## 0.29.14
 
 `revenu_foncier_brut` : formule à partir du 2013-01-01 qui renvoie le revenu locatif tel quel. Le CGI 2012 (loi
