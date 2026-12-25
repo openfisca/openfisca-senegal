@@ -2,15 +2,16 @@ description: Salaire minimum interprofessionnel garanti (SMIG) horaire
 metadata:
   unit: currency
   reference:
-  - "Décret n° 96-154 de 1996 fixant le SMIG (valeur de 209,10 F l'heure)"
-  - "Décret n° 2019-103 du 16 janvier 2019 relevant le salaire minimum interprofessionnel garanti (SMIG) et le salaire minimum agricole garanti (SMAG), https://senlii.org/en/akn/sn/act/decree/2019/2019-103/fra@2019-01-16"
+  - "Décret n° 96-154 du 19 février 1996 fixant les salaires minima interprofessionnels et agricoles garantis, art. 1er et 6 (effet au 1er janvier 1996), J.O. n° 5676 du 24-02-1996, p. 99-100, https://www.vie-publique.sn/docs/ca138c47-3bc5-49b8-b457-4c1fb66cb0f6/JO-5676.pdf"
+  - "Décret n° 2019-103 du 16 janvier 2019 relevant le salaire minimum interprofessionnel garanti (SMIG) et le salaire minimum agricole garanti (SMAG), https://senlii.org/en/akn/sn/act/decree/2019/2019-103/fra@2019-01-16 ; art. 1er et 6 (effet au 1er juin 2018), J.O. n° 7183 du 01-06-2019, p. 965-966"
+  - "Décret n° 2023-1710 du 7 août 2023 fixant le SMIG et le SMAG, art. 1er (370,526 F) et 6 (effet au 1er juillet 2023), J.O. n° 7653 du 19-08-2023, p. 1026-1027, https://www.vie-publique.sn/docs/415116f6-662a-470c-8d17-011222e59ac9/JO-7653-du-19-aout-2023.pdf"
   documentation: |
     SMIG horaire du régime de 40 heures par semaine. Le SMIG mensuel est ce taux multiplié par la durée
     mensuelle de référence (marche_travail.duree_mensuelle_reference, 173,33 heures).
   notes:
     1996-01-01:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Valeur établie par la presse (Jeune Afrique, Agence Ecofin, 2018 : 209,10 F inchangé depuis 1996) et WageIndicator (décret n° 96-154). Texte du décret et date d'effet exacte non lus : 1996-01-01 est conventionnel."
+    - title: Date d'effet vérifiée au J.O.
+      note: "Décret n° 96-154, art. 1er (209,10 F l'heure, régime de 40 heures) et art. 6 (effet au 1er janvier 1996), J.O. n° 5676, p. 99-100."
 values:
   1996-01-01:
     value: 209.10
@@ -20,3 +21,5 @@ values:
     value: 317.313
   2019-12-01:
     value: 333.808
+  2023-07-01:
+    value: 370.526
