@@ -8,11 +8,11 @@ abattement_salaire:
   metadata:
     unit: /1
     reference:
-    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 2004-39 du 28 décembre 2004 portant loi de finances pour l'année 2005 (J.O. n° 6203 du 29-01-2005), art. 22, p. 74"
     - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "13,2 % : ancien CGI, art. 114 (abattement forfaitaire de la retenue à la source, loi n° 2004-39 du 28-12-2004 portant loi de finances pour 2005 ; CGI annoté 2008, p. 114 du PDF) ; 30 % : CGI 2012, art. 168 b (J.O. n° 6706, p. 1484). Date 2005-01-01 : revenus 2005, première année de la loi de finances pour 2005 (clause d'effet non lue au J.O.)."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "13,2 % : ancien CGI, art. 114, 2e tiret, réécrit par la loi n° 2004-39, art. 22, « applicable aux revenus perçus à compter du 1er janvier 2005 » (J.O. n° 6203, p. 74, scan vie-publique.sn lu par OCR) ; 30 % : CGI 2012, art. 168 b (J.O. n° 6706, p. 1484)."
 abattement_frais_professionnels:
   description: Abattement proportionnel sur le salaire pour frais professionnels (hors retenue à la source)
   values:
@@ -44,18 +44,18 @@ abattement_forfaitaire:
 abattement_retraite:
   description: Abattement pour les retraites
   values:
-    1997-01-01:
+    1996-01-01:
       value: 0.33333333333
     2013-01-01:
       value: 0.4
   metadata:
     unit: /1
     reference:
-    - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
     - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
     notes:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Un tiers : ancien CGI, art. 96-I (loi n° 97-11 du 06-05-1997 ; CGI annoté 2008, p. 95 du PDF) ; 40 % : CGI 2012, art. 164.1 (J.O. n° 6706, p. 1482). Date 1997-01-01 : revenus 1997, année de la loi n° 97-11 (clause d'effet non lue au J.O.)."
+    - title: Dates d'effet vérifiées au J.O.
+      note: "Un tiers : ancien CGI, art. 96-I alinéa 2, réécrit par la loi n° 97-11, art. 3 ; art. 4 : « applicables aux pensions imposables à compter du 1er janvier 1996 » (J.O. n° 5742, p. 195, scan vie-publique.sn lu par OCR) ; 40 % : CGI 2012, art. 164.1 (J.O. n° 6706, p. 1482)."
 abattement_benefice:
   description: Réduction du revenu imposable des artisans, ouvriers à façon et adhérents d'un centre de gestion agréé
   values:
