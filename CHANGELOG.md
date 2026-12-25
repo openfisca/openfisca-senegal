@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.10
+
+Références seulement : la loi n° 2012-31 (CGI de 2012) est citée pour la fin des abattements de 10 % et 15 % de
+l'ancien CGI au 2013-01-01 (`abattement_proportionnel.abattement_frais_professionnels` et `abattement_forfaitaire`).
+
 ## 0.29.9
 
 Dates d'effet et références vérifiées au J.O. ; résultats inchangés (les formules d'avant 2013 commencent en 2007).
