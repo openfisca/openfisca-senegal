@@ -27,6 +27,7 @@ abattement_frais_professionnels:
     unit: /1
     reference:
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin de l'abattement — revenus 2013"
     notes:
     - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
       note: "10 % : ancien CGI, art. 99 c) ; supprimé au 2013-01-01 (fondu dans les 30 % de l'art. 168 b du CGI 2012). Date de début : celle de la branche ceq."
@@ -42,6 +43,7 @@ abattement_forfaitaire:
     reference:
     - "Loi n° 95-06 du 5 janvier 1995 modifiant les dispositions des articles 99 a, 100, 114, 166, 167, 207, 308 et 490 du Code général des impôts (J.O. n° 5619 du 04-02-1995), art. 1er et 3, p. 77-78"
     - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin de l'abattement — revenus 2013"
     notes:
     - title: Date d'effet conventionnelle (valeur lue au J.O., date au plus tard)
       note: "15 % : ancien CGI, art. 114, 3e tiret (« abattement forfaitaire de 15 % pour le calcul du droit progressif prévu à l'article 104 »), dans la rédaction de la loi n° 95-06, art. 1er (J.O. n° 5619, p. 77, scan lu par OCR, chiffre vérifié sur l'image) ; la loi ne fixe de date d'effet (revenus perçus à partir du 1er janvier 1994) que pour l'alinéa 3 de l'art. 114 : date retenue, revenus 1995 (au plus tard ; rédaction antérieure du CGI de 1992 non lue). Supprimé au 2013-01-01."
