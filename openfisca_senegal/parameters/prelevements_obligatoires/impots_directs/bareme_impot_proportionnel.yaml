@@ -13,6 +13,7 @@ seuil_imposabilite:
     reference:
     - "Loi n° 98-52 du 31 décembre 1998 (J.O. n° 5838 du 02-01-1999), art. 2 et 3, p. 737-738"
     - "Loi n° 2004-39 du 28 décembre 2004 portant loi de finances pour l'année 2005 (J.O. n° 6203 du 29-01-2005), art. 22, p. 74"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin du droit proportionnel sur les salaires — revenus 2013"
     notes:
     - title: Dates d'effet vérifiées au J.O.
       note: "Ancien CGI, art. 111-I-1° : 0 % jusqu'à 600 000 F, applicable aux revenus perçus à compter du 1er janvier 1999 (loi n° 98-52, art. 2 et 3) ; 700 000 F, applicable aux revenus perçus à compter du 1er janvier 2005 (loi n° 2004-39, art. 22). Scans vie-publique.sn lus par OCR, chiffres vérifiés sur l'image. Supprimé par le CGI 2012 (pas de droit proportionnel à l'art. 173)."
@@ -28,6 +29,7 @@ salaires_imposables:
     reference:
     - "Loi n° 98-52 du 31 décembre 1998 (J.O. n° 5838 du 02-01-1999), art. 2 et 3, p. 737-738"
     - "Loi n° 2004-39 du 28 décembre 2004 portant loi de finances pour l'année 2005 (J.O. n° 6203 du 29-01-2005), art. 22, p. 74"
+    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin du droit proportionnel sur les salaires — revenus 2013"
     notes:
     - title: Dates d'effet vérifiées au J.O.
       note: "Ancien CGI, art. 111-I-1° : 11 % au-delà du seuil, applicable aux revenus perçus à compter du 1er janvier 1999 (loi n° 98-52, art. 2 et 3), taux reconduit par la loi n° 2004-39, art. 22 (revenus 2005). Chiffres vérifiés sur l'image des scans. Supprimé par le CGI 2012."
