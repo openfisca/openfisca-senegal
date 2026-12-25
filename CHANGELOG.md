@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.13
+
+Paramètres CSS : valeurs du 2013-01-01 retirées (doublons sans texte, même valeur que la précédente) ;
+`accidents_travail.taux_maximum` (5 %) daté du 1973-08-04 (loi n° 73-37, art. 143, J.O. n° 4308 du 04-08-1973),
+comme `taux_minimum`. Résultats inchangés à partir de 2013 ; taux maximal AT/MP désormais défini avant 2013.
+
 ## 0.29.12
 
 `marche_travail.smig_horaire` : 370,526 F l'heure au 2023-07-01 (décret n° 2023-1710 du 7 août 2023, art. 1er et 6,
