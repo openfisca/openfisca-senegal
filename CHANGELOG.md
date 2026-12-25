@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.29.9
+
+Dates d'effet et références vérifiées au J.O. ; résultats inchangés (les formules d'avant 2013 commencent en 2007).
+Ancien CGI, art. 111-3° (`bareme_impot_proportionnel.actions_interets`, `obligations`, `lots`,
+`jetons_et_autres_remunerations`, `produits_des_comptes`) : 10, 13, 15, 16 et 8 % datés du 1997-01-01 (loi n° 97-11,
+art. 3 et 4, J.O. n° 5742 du 10-05-1997 ; loi n° 97-19, art. 4 et 5, J.O. n° 5778 du 27-12-1997, p. 571) au lieu du
+2007-01-01. Ancien CGI, art. 114 (`abattement_proportionnel.abattement_forfaitaire` 15 % et `abattement_salaire`
+10 % avant les 13,2 % de 2005) : rédaction de la loi n° 95-06 du 5 janvier 1995 (J.O. n° 5619 du 04-02-1995,
+p. 77-78), datée des revenus 1995 (au plus tard).
+
 ## 0.29.8
 
 Références seulement : la loi n° 2012-31 (CGI de 2012) est citée pour la fin du droit proportionnel sur les
