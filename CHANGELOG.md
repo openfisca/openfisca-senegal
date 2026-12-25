@@ -5,8 +5,8 @@
 Dates d'effet ; résultats inchangés (les formules d'avant 2013 commencent en 2007). Ancien CGI, art. 111-I-2
 (`bareme_impot_proportionnel.revenus_fonciers`, 20 %) et art. 99 c (`abattement_proportionnel.abattement_frais_professionnels`,
 10 %) : rédaction d'origine de la loi n° 92-40 du 9 juillet 1992, attestée par la version consolidée annotée de la
-DGID (2008, p. PDF 111 et 102), qui ne leur signale aucune loi modificative. Datés des revenus 1992 (date
-conventionnelle : J.O. n° 5476 non lu) au lieu du 2007-01-01. Fin du taux foncier au 2013-01-01 (CGI de 2012, sans
+DGID (2008, p. PDF 111 et 102), qui ne leur signale aucune loi modificative. Datés des revenus 1993 (date
+conventionnelle, au plus tard : loi promulguée le 9 juillet 1992 ; J.O. n° 5476 non lu) au lieu du 2007-01-01. Fin du taux foncier au 2013-01-01 (CGI de 2012, sans
 droit proportionnel).
 
 ## 0.29.10
