@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.3
+
+Métadonnées seulement ; valeurs et résultats inchangés. Les montants forfaitaires de la contribution globale unique
+(`cgu.montants.*`), qui prennent fin au 2013-01-01, citent aussi le texte qui y met fin : loi n° 2012-31 portant
+CGI, art. 141 (barème proportionnel par tranches, J.O. n° 6706, p. 1478) et art. 720 (abrogation de la loi n° 92-40
+instituant le CGI de 1992, p. 1603).
+
 ## 0.29.2
 
 Métadonnées seulement ; valeurs et résultats inchangés. La référence légale (`metadata.reference`) des droits
