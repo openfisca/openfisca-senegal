@@ -14,7 +14,8 @@ exonere:
   metadata:
     unit: /1
     reference:
-    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
+      2000-01-01:
+        - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 equipements:
   description: Produits de première nécessité, matières premières de base, biens d’équipement, intrants spécifiques
   documentation: |
@@ -31,7 +32,8 @@ equipements:
   metadata:
     unit: /1
     reference:
-    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
+      2000-01-01:
+        - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 consommation_intermediaire:
   description: Intrants et produits intermédiaires
   documentation: |
@@ -48,7 +50,8 @@ consommation_intermediaire:
   metadata:
     unit: /1
     reference:
-    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
+      2000-01-01:
+        - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 consommation_finale:
   description: Biens de consommation finale
   documentation: |
@@ -65,7 +68,8 @@ consommation_finale:
   metadata:
     unit: /1
     reference:
-    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
+      2000-01-01:
+        - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 biens_specifiques:
   description: Biens spécifiques pour le développement économique
   documentation: |
@@ -80,7 +84,8 @@ biens_specifiques:
   metadata:
     unit: /1
     reference:
-    - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
+      2015-01-01:
+        - UEMOA, Tarif extérieur commun de l'UEMOA, édition du 17 janvier 2017, préface (règlements n° 02/97/CM/UEMOA et n° 06/2014/CM/UEMOA ; entrée en vigueur le 1er janvier 2000 et le 1er janvier 2015), p. 4-5 du PDF - https://www.uemoa.int/sites/default/files/bibliotheque/tarif-exterieur-commun-de-luemoa-du-17-janvier-2017.pdf
 
 
 redevance_statistique:
@@ -91,7 +96,8 @@ redevance_statistique:
   metadata:
     unit: /1
     reference:
-    - "Règlement n° 02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 8 (taux de 1 %) et 14 (art. 7 et 8 en vigueur le 1er janvier 2000), https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
+      2000-01-01:
+        - "Règlement n° 02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 8 (taux de 1 %) et 14 (art. 7 et 8 en vigueur le 1er janvier 2000), https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF"
 
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)

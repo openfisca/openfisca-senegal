@@ -292,10 +292,11 @@ cafe:
     official_journal_date:
       2013-01-04: "2012-12-31"
     reference:
-    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
-      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
-    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
-      par https://github.com/lexifina/senegal-law)
+      2013-01-04:
+        - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+          31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+        - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+          par https://github.com/lexifina/senegal-law)
 the:
   description: Thé
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
@@ -316,10 +317,11 @@ the:
     official_journal_date:
       2013-01-04: "2012-12-31"
     reference:
-    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
-      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
-    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
-      par https://github.com/lexifina/senegal-law)
+      2013-01-04:
+        - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+          31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+        - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+          par https://github.com/lexifina/senegal-law)
 corps_gras_beurres:
   description: Corps gras alimentaires, beurres et crèmes
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
@@ -425,10 +427,11 @@ vehicules:
     official_journal_date:
       2013-01-04: "2012-12-31"
     reference:
-    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
-      31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
-    - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
-      par https://github.com/lexifina/senegal-law)
+      2013-01-04:
+        - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du
+          31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+        - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+          par https://github.com/lexifina/senegal-law)
 cosmetiques:
   description: Produits cosmétiques
   documentation: 'Champ : taux unique depuis 2020 (15 % pour les dépigmentants auparavant).
@@ -487,8 +490,9 @@ textiles:
     official_journal_date:
       2021-01-01: "2020-12-24"
     reference:
-    - Loi n° 2020-33 du 22 décembre 2020 portant loi de finances pour 2021, art. 38-40 (art. 429, 431,
-      444 bis à quinquies), J.O. n° 7383 du 24-12-2020, p. 2174-2175 - https://www.vie-publique.sn/docs/1b7cc374-db2f-47b4-a0ee-7ac8013324ef/JO-7383-du-24-decembre-2020.pdf
+      2021-01-01:
+        - Loi n° 2020-33 du 22 décembre 2020 portant loi de finances pour 2021, art. 38-40 (art. 429, 431,
+          444 bis à quinquies), J.O. n° 7383 du 24-12-2020, p. 2174-2175 - https://www.vie-publique.sn/docs/1b7cc374-db2f-47b4-a0ee-7ac8013324ef/JO-7383-du-24-decembre-2020.pdf
 bouillons_alimentaires:
   description: Bouillons alimentaires
   documentation: 'Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif
@@ -523,11 +527,12 @@ produits_petroliers:
       unit: currency
       official_journal_date:
         2013-01-04: "2012-12-31"
-      reference: &id001
-      - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706
-        du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
-      - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
-        par https://github.com/lexifina/senegal-law)
+      reference:
+        2013-01-04: &id001
+          - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706
+            du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
+          - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée
+            par https://github.com/lexifina/senegal-law)
   essence_ordinaire:
     description: Essence ordinaire
     values:
@@ -537,7 +542,8 @@ produits_petroliers:
       unit: currency
       official_journal_date:
         2013-01-04: "2012-12-31"
-      reference: *id001
+      reference:
+        2013-01-04: *id001
   essence_pirogue:
     description: Essence pirogue
     values:
@@ -547,7 +553,8 @@ produits_petroliers:
       unit: currency
       official_journal_date:
         2013-01-04: "2012-12-31"
-      reference: *id001
+      reference:
+        2013-01-04: *id001
   gasoil:
     description: Gasoil
     values:
@@ -557,7 +564,8 @@ produits_petroliers:
       unit: currency
       official_journal_date:
         2013-01-04: "2012-12-31"
-      reference: *id001
+      reference:
+        2013-01-04: *id001
   documentation: 'Champ : Produit.
 
     Valeurs et dates d''après les textes cités (repères socio-fiscaux du Sénégal, dispositif « Droits
