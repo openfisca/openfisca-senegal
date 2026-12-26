@@ -82,12 +82,20 @@ class pension_retraite_brut(Variable):
     entity = Person
     definition_period = YEAR
 
-    # L'inversion ne vaut que pour les revenus d'avant 2013. Sur la branche ceq, la formule s'appliquait aussi
-    # après 2013, où elle échoue (barème à 6 tranches) : à partir de 2013, elle rend 0 et la pension brute se
-    # saisit. Pas de `end` : OpenFisca rendrait alors 0 même pour une valeur saisie (pension brute des cas types
-    # nulle à partir de 2013 jusqu'à 0.20).
+    # À partir de 2013 (CGI 2012) : pension nette = pension brute P - droit progressif (art. 173) sur
+    # P - max(40 % x P, 1 800 000 F) (art. 164.1), inversé exactement par un barème marginal équivalent
+    # (`bareme_impot_pension_2013`). Comme pour le salaire, on inverse la pension nette à payer
+    # (`pension_net_a_payer`), seule, sans les réductions pour charges de famille. Jusqu'à 0.29.17 la formule
+    # rendait 0 (pensions nulles sur l'EHCVM 2021). En calcul direct (inversion=False), la pension brute se saisit.
     def formula_2013_01_01(individu, period, parameters):
-        return individu.empty_array()
+        pension_retraite = individu("pension_retraite", period)
+        impots_directs = parameters(period).prelevements_obligatoires.impots_directs
+        bareme = bareme_impot_pension_2013(
+            impots_directs.bareme_impot_progressif,
+            impots_directs.abattement_proportionnel.abattement_retraite,
+            impots_directs.abattement_retraite_min,
+        )
+        return bareme.inverse().calc(pension_retraite) * (pension_retraite > 0)
 
     def formula_2007_01_01(individu, period, parameters):
         # Valable entre 20007 et avant la réforme de 2013
@@ -251,6 +259,27 @@ def bareme_impot_salaire_2013(bareme, taux_abattement, abattement_max):
     for threshold, rate in zip(bareme.thresholds, bareme.rates):
         if threshold + abattement_max > seuil_plafond:
             resultat.add_bracket(threshold + abattement_max, rate)
+    return resultat
+
+
+def bareme_impot_pension_2013(bareme, taux_abattement, abattement_min):
+    """Barème marginal de l'impôt en fonction de la pension brute P, impôt = bareme(P - max(taux * P, min)).
+
+    En dessous de P* = min / taux, le revenu net d'abattement vaut P - min : seuils décalés de min ; au-delà, il
+    vaut (1 - taux) * P : taux et seuils multipliés et divisés par (1 - taux). Les deux branches se raccordent en P*.
+    Exact, hors arrondi au millier inférieur du revenu imposable.
+    """
+    facteur = 1 - taux_abattement
+    seuil = abattement_min / taux_abattement
+    resultat = MarginalRateTaxScale()
+    resultat.add_bracket(0, 0)
+    for threshold, rate in zip(bareme.thresholds, bareme.rates):
+        if threshold + abattement_min < seuil:
+            resultat.add_bracket(threshold + abattement_min, rate)
+    resultat.add_bracket(seuil, bareme.marginal_rates(np.array([seuil * facteur]))[0] * facteur)
+    for threshold, rate in zip(bareme.thresholds, bareme.rates):
+        if threshold / facteur > seuil:
+            resultat.add_bracket(threshold / facteur, rate * facteur)
     return resultat
 
 
