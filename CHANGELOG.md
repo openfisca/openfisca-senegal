@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.29.17
+
+Test `tests/test_annees.py` : toutes les variables à formule calculent pour 2011, 2014, 2018, 2021, 2023 et 2025,
+en mode inversion (défaut) et en calcul direct, cadres et non-cadres. Il a révélé et l'on corrige :
+- `reduction_impots_pour_charge_famille` : formule à partir du 2013-01-01 seulement (paramètres du CGI 2012) ;
+  avant 2013 elle levait `ParameterNotFoundError` (la réduction n'entrait pas dans l'impôt, résultat inchangé) ;
+- calcul direct (`inversion=False`) : `pension_retraite_brut`, `revenu_non_salarie_brut`, `revenu_foncier_brut` et
+  `autres_revenus_du_capital_brut` déclarés comme entrées (ils n'existaient que dans l'inversion) ; le mode inversion
+  est inchangé.
+`impots_indirects` (lit `tva`, fournie par openfisca-ceq-afrique-ouest) reste hors du test.
+
 ## 0.29.16
 
 Inversion du salaire net en salaire brut (`salaire_brut`, `inversion.py`) :
