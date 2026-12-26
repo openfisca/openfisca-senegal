@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.19
+
+Barèmes de l'IR (`bareme_impot_progressif`, `bareme_impot_progressif_par_part`) : le texte long de
+`metadata.description` est fusionné en tête de `metadata.documentation`. Depuis 0.29.15 (libellé court à la racine),
+les deux champs `description` différaient, ce que refuse la conversion de l'explorateur des paramètres
+(legislation-parameters-explorer : « Field is present both in parameter and its metadata, with different values ») ;
+la construction de parameters.sn.tax-benefit.org échouait. Aucune valeur ne change.
+
 ## 0.29.18
 
 Inversion de la pension nette en pension brute (`pension_retraite_brut`, `inversion.py`), à partir du 2013-01-01
