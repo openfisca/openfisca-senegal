@@ -2,7 +2,8 @@ description: Plafond de l'abattement proportionnel sur les salaires (formule des
 unit: currency
 metadata:
   reference:
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 168 b et 182, p. 1484 et 1486"
+    2013-01-01:
+      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 168 b et 182, p. 1484 et 1486"
 values:
   2013-01-01:
     value: 900000.0

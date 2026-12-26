@@ -14,7 +14,8 @@ pensions_alimentaires:
         value: 0.05
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
   plafond:
     description: Maximum de la déduction
@@ -23,7 +24,8 @@ pensions_alimentaires:
         value: 300000
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 versements_retraite:
   description: Versements volontaires pour la constitution de retraite (art. 55-3)
@@ -34,7 +36,8 @@ versements_retraite:
         value: 0.10
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
 assurance_vie:
   description: Primes d'assurance sur la vie (art. 55-4)
@@ -45,7 +48,8 @@ assurance_vie:
         value: 0.05
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1
   plafond:
     description: Maximum de la déduction (avant majoration pour enfants)
@@ -54,7 +58,8 @@ assurance_vie:
         value: 200000
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
   majoration_par_enfant:
     description: Majoration du maximum par enfant à charge
@@ -63,7 +68,8 @@ assurance_vie:
         value: 20000
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: currency
 dons:
   description: Versements aux œuvres et organismes prévus au e) de l'art. 9 (art. 55-5)
@@ -74,5 +80,6 @@ dons:
         value: 0.005
     metadata:
       reference:
-      - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+        2013-01-01:
+          - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 55 (J.O. n° 6706 du 31-12-2012, p. 1464) - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
       unit: /1

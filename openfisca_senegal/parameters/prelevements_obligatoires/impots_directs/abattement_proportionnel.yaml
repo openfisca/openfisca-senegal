@@ -71,8 +71,9 @@ abattement_benefice:
   metadata:
     unit: /1
     reference:
-    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 172, p. 1484-1485"
-    - "Code général des impôts, version consolidée de la DGID, janvier 2025, art. 172"
+      2013-01-01:
+        - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 172, p. 1484-1485"
+        - "Code général des impôts, version consolidée de la DGID, janvier 2025, art. 172"
     notes:
     - title: Date d'effet (revenus 2013)
       note: "CGI 2012, art. 172-I : le revenu imposable est réduit de 15 % pour a) les ouvriers travaillant chez eux à façon pour des industriels ou commerçants, b) les artisans vendant le produit de leur propre travail ; art. 172-2 : aussi les contribuables du réel simplifié adhérents d'un centre de gestion agréé. Ne vaut que sous condition : voir la variable eligible_reduction_artisan (vraie par défaut, ce qui reproduit la branche ceq). Texte inchangé dans le CGI consolidé de la DGID de janvier 2025. Date 2013-01-01 : revenus 2013, comme le barème du CGI 2012 ; le CGI de 1992 ne connaît pas cette réduction de 15 % (son art. 111 réduit de moitié le taux du droit proportionnel des artisans et des adhérents d'un centre de gestion agréé ; CGI annoté 2008, p. 111-112 du PDF). Le modèle n'utilise ce paramètre qu'à partir de 2013. L'abattement de 15 % de l'art. 29 (centres de gestion) vise l'impôt sur les sociétés, pas l'IR."

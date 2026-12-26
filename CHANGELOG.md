@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.20
+
+Références datées (`ppg-explorer fix --tier B`, socle public-policy-guides/core) : 79 références non datées de
+paramètres à une seule date de valeur sont indexées par cette date (métadonnées seules, aucune valeur ne change).
+Sondage contre les textes et les notes : 79 justes, 4 exclus (durée mensuelle de référence au 1996-01-01, date
+conventionnelle ; taux réduit de TVA au 2011-01-01, date tirée d'un exposé des motifs de 2015 ; taux minimum et
+maximum AT/MP au 1973-08-04, date de publication du Code de la sécurité sociale).
+
 ## 0.29.19
 
 Barèmes de l'IR (`bareme_impot_progressif`, `bareme_impot_progressif_par_part`) : le texte long de
