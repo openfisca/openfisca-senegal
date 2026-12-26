@@ -59,3 +59,30 @@ def test_inversion_pension():
         #     marginal_rate(pension_retraite_brut - adjusted_bareme.calc(pension_retraite_brut), pension_retraite_brut),
         #     rtol = 1e-3,
         #     )
+
+
+def _aller_retour(annee, est_cadre):
+    from openfisca_core.simulation_builder import SimulationBuilder
+
+    nets = [300_000, 1_000_000, 2_000_000, 3_500_000, 6_000_000, 15_000_000, 60_000_000]
+
+    def simulation(tbs, variable, valeurs):
+        personnes = {f"p{i}": {variable: {annee: v}, "est_cadre": {annee: est_cadre}} for i, v in enumerate(valeurs)}
+        menages = {f"m{i}": {"personne_de_reference": [f"p{i}"]} for i in range(len(valeurs))}
+        return SimulationBuilder().build_from_entities(tbs, {"persons": personnes, "households": menages})
+
+    brut = simulation(SenegalTaxBenfitSystem(), "salaire", nets).calculate("salaire_brut", annee)
+    net = simulation(SenegalTaxBenfitSystem(inversion=False), "salaire_brut", list(brut)).calculate(
+        "salaire_net_a_payer", annee
+    )
+    return np.array(nets), brut, net
+
+
+def test_inversion_salaire_aller_retour():
+    # Net -> brut (inversion) -> net (calcul direct) ; à partir de 2013, l'écart vient de l'arrondi au millier
+    # inférieur du revenu imposable dans le calcul direct (au plus taux marginal x 1 000 F).
+    for annee, tolerance in (("2011", 2), ("2014", 500), ("2021", 500), ("2024", 500)):
+        for est_cadre in (False, True):
+            nets, brut, net = _aller_retour(annee, est_cadre)
+            assert np.all(brut > nets)
+            assert_allclose(net, nets, atol=tolerance)

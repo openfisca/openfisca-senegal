@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.29.16
+
+Inversion du salaire net en salaire brut (`salaire_brut`, `inversion.py`) :
+- formule à partir du 2013-01-01 (CGI 2012) : droit progressif de l'art. 173 sur le salaire imposable diminué de
+  l'abattement de 30 % plafonné à 900 000 F (art. 168 b), inversé exactement par un barème marginal équivalent
+  (`bareme_impot_salaire_2013`). L'ancienne formule lisait `abattement_forfaitaire` (sans valeur depuis 2013) et
+  levait `ParameterNotFoundError` pour toute année ≥ 2013 (EHCVM 2021) ;
+- cadres, toutes années : la branche cadre appliquait le barème des cotisations (`calc`) au lieu de son inverse
+  (`inverse().calc`) et rendait les seules cotisations (210 040 F de brut pour 2 000 000 F de net en 2012).
+  **Résultats changés pour les cadres avant 2013** (ESPS 2011) ; inchangés pour les non-cadres avant 2013.
+Test d'aller-retour net → brut → net (2011, 2014, 2021, 2024, cadres et non-cadres).
+
 ## 0.29.15
 
 Libellés : `bareme_impot_progressif` et `bareme_impot_progressif_par_part` reçoivent une `description` à la racine
