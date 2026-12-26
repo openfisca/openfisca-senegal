@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.18
+
+Inversion de la pension nette en pension brute (`pension_retraite_brut`, `inversion.py`), à partir du 2013-01-01
+(CGI 2012) : droit progressif de l'art. 173 sur la pension diminuée de l'abattement de 40 % avec un minimum de
+1 800 000 F (art. 164.1), inversé exactement par un barème marginal équivalent (`bareme_impot_pension_2013`).
+La formule rendait 0 pour toute année ≥ 2013 : pensions CEQ nulles sur l'EHCVM 2021 (openfisca-ceq-afrique-ouest,
+OUT-06). **Résultats changés à partir de 2013 en mode inversion** ; avant 2013 et en calcul direct, inchangés.
+Test d'aller-retour net → brut → net (2014, 2021, 2024).
+
 ## 0.29.17
 
 Test `tests/test_annees.py` : toutes les variables à formule calculent pour 2011, 2014, 2018, 2021, 2023 et 2025,
