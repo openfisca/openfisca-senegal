@@ -66,7 +66,9 @@ class reduction_impots_pour_charge_famille(Variable):
     entity = Person
     definition_period = YEAR
 
-    def formula(individu, period, legislation):
+    # Réductions pour charges de famille du CGI 2012 (art. 174) ; avant 2013, le barème par part de l'ancien CGI
+    # tenait compte de la famille et la réduction est nulle (paramètres définis à partir du 2013-01-01).
+    def formula_2013_01_01(individu, period, legislation):
         impot_avant_reduction_famille = individu("impot_avant_reduction_famille", period)
 
         nombre_de_parts = individu("nombre_de_parts", period)

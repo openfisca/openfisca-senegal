@@ -46,6 +46,42 @@ class salaire_brut(Variable):
     label = "Salaires et traitements brut tirés d'une activitée formelle"
 
 
+class pension_retraite_brut(Variable):
+    # Entrée seule ; remplacée par la formule d'inversion (openfisca_senegal.inversion) dans
+    # CountryTaxBenefitSystem(inversion=True), le défaut. Sans elle, le calcul direct (inversion=False) échouait.
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Pension de retraite brute"
+
+
+class revenu_non_salarie_brut(Variable):
+    # Entrée seule ; remplacée par la formule d'inversion (openfisca_senegal.inversion) dans
+    # CountryTaxBenefitSystem(inversion=True), le défaut. Sans elle, le calcul direct (inversion=False) échouait.
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenu non salarié brut"
+
+
+class revenu_foncier_brut(Variable):
+    # Entrée seule ; remplacée par la formule d'inversion (openfisca_senegal.inversion) dans
+    # CountryTaxBenefitSystem(inversion=True), le défaut. Sans elle, le calcul direct (inversion=False) échouait.
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Revenu foncier brut"
+
+
+class autres_revenus_du_capital_brut(Variable):
+    # Entrée seule ; remplacée par la formule d'inversion (openfisca_senegal.inversion) dans
+    # CountryTaxBenefitSystem(inversion=True), le défaut. Sans elle, le calcul direct (inversion=False) échouait.
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Autres revenus du capital bruts"
+
+
 class actions_interets(Variable):
     value_type = float
     entity = Person
