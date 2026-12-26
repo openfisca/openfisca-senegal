@@ -1,15 +1,15 @@
 description: Barème du droit progressif de l'impôt sur le revenu, par part de quotient familial (ancien CGI)
 metadata:
-  description: >-
-    Barème du droit progressif de l'impôt sur le revenu appliqué PAR PART de quotient familial (ancien CGI,
-    art. 112, rédaction de la loi n° 98-52 du 31-12-1998). Les dates sont des ANNÉES DE REVENU. Remplacé
-    à compter des revenus de 2013 par le barème de l'art. 173 du CGI 2012 (bareme_impot_progressif), qui
-    ne s'applique plus par part.
   reference:
   - "Loi n° 98-52 du 31 décembre 1998 modifiant les articles 104, 111-I-1°, 111-I-4° alinéa 2 et 112 du Code général des impôts (J.O. n° 5838 du 02-01-1999), art. 1 à 3, p. 737-738"
   - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 104 et 112"
   - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012) : fin du droit progressif par part — revenus 2013"
   documentation: >-
+    Barème du droit progressif de l'impôt sur le revenu appliqué PAR PART de quotient familial (ancien CGI,
+    art. 112, rédaction de la loi n° 98-52 du 31-12-1998). Les dates sont des ANNÉES DE REVENU. Remplacé
+    à compter des revenus de 2013 par le barème de l'art. 173 du CGI 2012 (bareme_impot_progressif), qui
+    ne s'applique plus par part.
+
     Valeurs de l'ancien CGI, art. 112, réécrit par la loi n° 98-52 du 31-12-1998, art. 2, lues sur le
     scan du J.O. n° 5838 du 02-01-1999, p. 738 (identiques au CGI annoté 2008) ; impôt plafonné à 50 %
     du revenu (art. 104, art. 1 de la loi). Date 1999-01-01 : l'art. 3 rend les art. 104, 111-I-1° et
