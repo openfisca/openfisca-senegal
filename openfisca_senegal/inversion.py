@@ -203,12 +203,55 @@ class salaire_brut(Variable):
         prelevements_sociaux_cadre.add_tax_scale(retraite_complementaire)
         salaire_brut = 12 * (
             not_(est_cadre) * prelevements_sociaux.inverse().calc(salaire_imposable / 12)
-            + est_cadre * prelevements_sociaux_cadre.calc(salaire_imposable / 12)
+            + est_cadre * prelevements_sociaux_cadre.inverse().calc(salaire_imposable / 12)
+        )
+        return salaire_brut * (salaire > 0)
+
+    def formula_2013_01_01(individu, period, parameters):
+        # CGI 2012 : salaire net = salaire imposable - droit progressif (art. 173) sur le salaire imposable diminué
+        # de l'abattement de 30 % plafonné à 900 000 F (art. 168 b). Comme avant 2013, on inverse le salaire net à
+        # payer (`salaire_net_a_payer`), sans les réductions pour charges de famille (art. 174), imputées ensuite.
+        salaire = individu("salaire", period)
+        est_cadre = individu("est_cadre", period)
+        impots_directs = parameters(period).prelevements_obligatoires.impots_directs
+        bareme_salaire = bareme_impot_salaire_2013(
+            impots_directs.bareme_impot_progressif,
+            impots_directs.abattement_proportionnel.abattement_salaire,
+            impots_directs.abattement_salaire_max,
+        )
+        salaire_imposable = bareme_salaire.inverse().calc(salaire)
+        prelevements_sociaux = bareme_retraite_ipres(parameters, period, "salarial")
+        prelevements_sociaux.add_tax_scale(bareme_maladie(parameters, period, "salarie"))
+        prelevements_sociaux_cadre = prelevements_sociaux.copy()
+        prelevements_sociaux_cadre.add_tax_scale(bareme_retraite_cadres(parameters, period, "salarial"))
+        salaire_brut = 12 * (
+            not_(est_cadre) * prelevements_sociaux.inverse().calc(salaire_imposable / 12)
+            + est_cadre * prelevements_sociaux_cadre.inverse().calc(salaire_imposable / 12)
         )
         return salaire_brut * (salaire > 0)
 
 
 # helpers
+
+
+def bareme_impot_salaire_2013(bareme, taux_abattement, abattement_max):
+    """Barème marginal de l'impôt en fonction du salaire imposable S, impôt = bareme(S - min(taux * S, max)).
+
+    En dessous de S* = max / taux, le revenu net d'abattement vaut (1 - taux) * S : taux et seuils du barème
+    multipliés par (1 - taux) et divisés par (1 - taux) ; au-delà, il vaut S - max : seuils décalés de max. Les deux
+    branches se raccordent en S*. Exact, hors arrondi au millier inférieur du revenu imposable.
+    """
+    facteur = 1 - taux_abattement
+    seuil_plafond = abattement_max / taux_abattement
+    resultat = MarginalRateTaxScale()
+    for threshold, rate in zip(bareme.thresholds, bareme.rates):
+        if threshold / facteur < seuil_plafond:
+            resultat.add_bracket(threshold / facteur, rate * facteur)
+    resultat.add_bracket(seuil_plafond, bareme.marginal_rates(np.array([seuil_plafond * facteur]))[0])
+    for threshold, rate in zip(bareme.thresholds, bareme.rates):
+        if threshold + abattement_max > seuil_plafond:
+            resultat.add_bracket(threshold + abattement_max, rate)
+    return resultat
 
 
 def inverse_amount_tax_scale(tax_scale, net_income):
