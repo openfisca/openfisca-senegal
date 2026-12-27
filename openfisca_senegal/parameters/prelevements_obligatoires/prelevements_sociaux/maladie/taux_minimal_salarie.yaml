@@ -2,10 +2,11 @@ description: Cotisation maladie, part du salarié, taux minimal (jusqu'au plafon
 unit: /1
 metadata:
   reference:
-  - "Décret n° 2012-832 du 07-08-2012 (IPM), art. 12 et 16"
+  - "Décret n° 2012-832 du 07-08-2012 (IPM), art. 12 et 16, J.O. n° 6687 du 22-09-2012, p. 1179"
+  - "Arrêté interministériel n° 2159 du 18 février 2013, art. 5, J.O. n° 6742 du 03-08-2013, p. 679-680"
   notes:
   - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-    note: "Plancher légal (cotisation IPM, part employeur au moins égale à la part salariale) : 4 % au minimum, soit 2 % + 2 %. Avant 2013 : 4 à 6 % (rapport de présentation du décret n° 2012-832 ; décret n° 75-895 du 14-08-1975 non lu). Depuis 2013 : 4 à 15 % (arrêté interministériel n° 2159 du 18-02-2013, art. 5, non lu). Les IPM appliquent couramment 3 % + 3 %. Date 1950-01-01 de la branche ceq."
+    note: "Plancher de la cotisation IPM, part employeur au moins égale à la part salariale : cotisation globale de 4 % au minimum, soit 2 % + 2 %. Avant 2013 : 4 à 6 % (rapport de présentation du décret n° 2012-832, J.O. n° 6687, p. 1177 ; le décret n° 75-895 du 14-08-1975, J.O. n° 4447, p. 1360-1365, renvoie le taux à un arrêté conjoint, art. 28, non trouvé aux J.O. d'août 1976 à décembre 1977). Depuis 2013 : 4 à 15 % la première année, soit 2 à 7,5 % par partie, taux maximal de 15 % (arrêté interministériel n° 2159 du 18-02-2013, art. 5, J.O. n° 6742, p. 679-680, lu). Les IPM appliquent couramment 3 % + 3 %. Date 1950-01-01 de la branche ceq ; la date de 1975 reste à choisir (repères socio-fiscaux du Sénégal)."
 values:
   1950-01-01:
     value: 0.02

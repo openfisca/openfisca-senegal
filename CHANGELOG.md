@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.25
+
+Cotisation maladie (`prelevements_obligatoires.prelevements_sociaux.maladie`) : références et notes mises à jour après
+lecture au J.O. du décret n° 75-895 (J.O. n° 4447, p. 1360-1365 : taux et plafond renvoyés à un arrêté conjoint,
+art. 28) et de l'arrêté interministériel n° 2159 du 18 février 2013 (J.O. n° 6742, p. 679-680, art. 5 : 15 % au
+plus, 4 à 15 % la première année, plafond de 250 000 F). Arrêtés de 1976 non trouvés aux sommaires des J.O. d'août
+1976 à décembre 1977. Aucune valeur ni date ne change.
+
 ## 0.29.24
 
 Référence de `marche_travail.duree_mensuelle_reference` datée au 1996-01-01 : décret n° 96-154 du 19 février 1996

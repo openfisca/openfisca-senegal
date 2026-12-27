@@ -2,11 +2,11 @@ description: "Cotisation maladie : plafond mensuel de l'assiette (FCFA)"
 unit: currency
 metadata:
   reference:
-  - "Rapport de présentation du décret n° 2012-832 du 7 août 2012"
-  - "Arrêté interministériel n° 2159 du 18 février 2013, art. 5"
+  - "Rapport de présentation du décret n° 2012-832 du 7 août 2012, J.O. n° 6687 du 22-09-2012, p. 1177"
+  - "Arrêté interministériel n° 2159 du 18 février 2013, art. 5, J.O. n° 6742 du 03-08-2013, p. 679-680"
   notes:
   - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-    note: "60 000 F de 1975 à 2012 (décret n° 75-895 du 14-08-1975, non lu ; valeur lue dans le rapport de présentation du décret n° 2012-832 du 07-08-2012). 250 000 F depuis l'arrêté interministériel n° 2159 du 18-02-2013, art. 5 (non lu, J.O. à localiser ; valeur NV). La date 1950-01-01 est conventionnelle (branche ceq). La branche ceq appliquait 250 000 dès 2011 : corrigé (change les résultats 2011 pour les salaires entre 60 000 et 250 000 F)."
+    note: "60 000 F de 1975 à 2012 : valeur lue dans le rapport de présentation du décret n° 2012-832 (J.O. n° 6687, p. 1177), qui la dit inchangée depuis 1975. Le décret n° 75-895 du 14-08-1975 (J.O. n° 4447 du 27-09-1975, p. 1360-1365) ne fixe pas le plafond : il le renvoie à un arrêté conjoint (art. 28). Cet arrêté (vraisemblablement les arrêtés interministériels n° 9174 et 9176 du 31-07-1976, abrogés par l'arrêté n° 2159, art. 7) ne figure pas aux sommaires des J.O. n° 4507 à 4605 (août 1976 à décembre 1977). 250 000 F depuis l'arrêté interministériel n° 2159 du 18-02-2013, art. 5 (J.O. n° 6742, p. 679-680, lu). La date 1950-01-01 est conventionnelle (branche ceq) ; la date de 1975 reste à choisir (repères socio-fiscaux du Sénégal)."
 values:
   1950-01-01:
     value: 60000.0
