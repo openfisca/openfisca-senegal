@@ -1,9 +1,11 @@
 description: "Nombre de part par enfant à charge"
 metadata:
   reference:
-  - "Loi n° 2008-01 du 8 janvier 2008 portant modification de certaines dispositions du Code général des impôts, art. 2 et 3 (J.O. n° 6387 du 21-01-2008, p. 57-60)"
-  - "Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 105"
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.2 (une demi-part par enfant à charge) (J.O. n° 6706 du 31-12-2012)"
+    '2008-01-01':
+    - Loi n° 2008-01 du 8 janvier 2008 portant modification de certaines dispositions du Code général des impôts, art. 2 et 3 (J.O. n° 6387 du 21-01-2008, p. 57-60)
+    - Code général des impôts annoté, édition 2008 (DGID, compilation ; pas un J.O.), http://www.fiduciasn.com/images/cgi_fondas.pdf, art. 105
+    '2013-01-01':
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 174.2 (une demi-part par enfant à charge) (J.O. n° 6706 du 31-12-2012)
   notes:
     2008-01-01:
     - title: Date d'effet vérifiée au J.O.

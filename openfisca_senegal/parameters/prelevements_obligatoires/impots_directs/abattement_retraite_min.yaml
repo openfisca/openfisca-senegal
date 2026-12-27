@@ -2,8 +2,10 @@ description: Abattement minimum pour les pensions de retraite
 unit: currency
 metadata:
   reference:
-  - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
-  - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 164.1"
+    '1996-01-01':
+    - Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195
+    '2013-01-01':
+    - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012), art. 164.1
   notes:
   - title: Date d'effet vérifiée au J.O.
     note: "1 800 000 F avant et après 2013 : ancien CGI, art. 96-I alinéa 2, réécrit par la loi n° 97-11, art. 3 (un tiers des pensions, sans être inférieur à 1 800 000 F) ; art. 4 : applicable aux pensions imposables à compter du 1er janvier 1996 (J.O. n° 5742, p. 192 et 195, lu par OCR). Le minimum préexistait comme abattement forfaitaire (exposé des motifs : « l'abattement de 1.800.000 F prévu à l'article 96 »), date non établie. CGI 2012, art. 164.1."
