@@ -2,11 +2,12 @@ description: Durée mensuelle de référence du SMIG (40 heures par semaine × 5
 metadata:
   unit: hour
   reference:
-  - "Loi n° 97-17 du 1er décembre 1997 portant Code du travail, art. L.135 (durée légale de 40 heures par semaine)"
+    1996-01-01:
+    - "Décret n° 96-154 du 19 février 1996 fixant les salaires minima interprofessionnels et agricoles garantis, art. 1er (SMIG fixé pour les professions au régime de 40 heures hebdomadaires) et 6 (effet au 1er janvier 1996), J.O. n° 5676 du 24-02-1996, p. 99-100, https://www.vie-publique.sn/docs/ca138c47-3bc5-49b8-b457-4c1fb66cb0f6/JO-5676.pdf"
   notes:
     1996-01-01:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "173,33 h = 40 h × 52 / 12, base mensuelle usuelle du SMIG (209,10 F/h × 173,33 h = 36 243 F/mois). Date conventionnelle alignée sur smig_horaire."
+    - title: Base mensuelle calculée (régime de 40 heures)
+      note: "173,33 h = 40 h × 52 / 12, base mensuelle usuelle du SMIG (209,10 F/h × 173,33 h = 36 243 F/mois). Date alignée sur smig_horaire (décret n° 96-154). La durée légale de 40 heures est reprise par la loi n° 97-17 du 1er décembre 1997 portant Code du travail, art. L.135."
 values:
   1996-01-01:
     value: 173.33
