@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.22
+
+Test par année aligné sur le gabarit du socle (`tests/test_years.py`, ex-`test_annees.py` ; règle commune des
+modèles, MOD-23) : `OUTSIDE_MODEL` (impôts indirects = cadre CEQ, revenus = entrées de l'injecteur), modes et
+variantes cadre / non-cadre nommés, chaque entrée à sa période ; années 2019 et 2022 ajoutées (seconde année des
+EHCVM). Aucun paramètre ni aucune formule ne change.
+
 ## 0.29.21
 
 Références datées, suite (`ppg-explorer audit`, palier C) : 32 références indexées par la date d'effet de la valeur
