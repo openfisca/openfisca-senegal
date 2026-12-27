@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.24
+
+Référence de `marche_travail.duree_mensuelle_reference` datée au 1996-01-01 : décret n° 96-154 du 19 février 1996
+(SMIG fixé pour les professions au régime de 40 heures hebdomadaires, art. 1er ; effet au 1er janvier 1996, art. 6 ;
+J.O. n° 5676, p. 99-100), à la place de la loi n° 97-17 (Code du travail de décembre 1997), postérieure à la date
+d'effet et désormais citée en note. Aucune valeur ni formule ne change.
+
 ## 0.29.23
 
 Paramètres de prestations sans formule (décision Q165 b des repères socio-fiscaux du Sénégal), vérifiés sur le texte
