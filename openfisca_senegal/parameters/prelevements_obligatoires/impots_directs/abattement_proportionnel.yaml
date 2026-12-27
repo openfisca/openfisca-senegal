@@ -1,3 +1,4 @@
+description: "Abattements proportionnels de l'impôt sur le revenu : salaires, frais professionnels, retraites, bénéfices des artisans"
 abattement_salaire:
   description: Abattement proportionnel pour le salaire
   values:
@@ -58,8 +59,10 @@ abattement_retraite:
   metadata:
     unit: /1
     reference:
-    - "Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195"
-    - "Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)"
+      '1996-01-01':
+      - Loi n° 97-11 du 6 mai 1997 modifiant et complétant certaines dispositions du Code général des impôts (J.O. n° 5742 du 10-05-1997), art. 3 et 4, p. 192 et 195
+      '2013-01-01':
+      - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts (J.O. n° 6706 du 31-12-2012)
     notes:
     - title: Dates d'effet vérifiées au J.O.
       note: "Un tiers : ancien CGI, art. 96-I alinéa 2, réécrit par la loi n° 97-11, art. 3 ; art. 4 : « applicables aux pensions imposables à compter du 1er janvier 1996 » (J.O. n° 5742, p. 195, scan vie-publique.sn lu par OCR) ; 40 % : CGI 2012, art. 164.1 (J.O. n° 6706, p. 1482)."

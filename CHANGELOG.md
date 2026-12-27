@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.29.21
+
+Références datées, suite (`ppg-explorer audit`, palier C) : 32 références indexées par la date d'effet de la valeur
+que le texte fixe, d'après les textes déjà établis dans les repères socio-fiscaux du Sénégal (métadonnées seules,
+aucune valeur ni date de valeur ne change) : SMIG horaire (décrets 96-154, 2019-103, 2023-1710), nombre de parts
+(4 paramètres), abattement et minimum de retraite, barème progressif (2013, 2022), seuil d'imposabilité de
+l'ancien droit proportionnel, taux de la CGU (2013, 2020), droits d'accises (10), droits d'enregistrement (8),
+plafonds IPRES (2). Deux descriptions de nœud ajoutées (`abattement_proportionnel`, `droits_douane`).
+Laissés non datés : dates de valeur conventionnelles ou textes non lus.
+
 ## 0.29.20
 
 Références datées (`ppg-explorer fix --tier B`, socle public-policy-guides/core) : 79 références non datées de
