@@ -1,0 +1,16 @@
+description: Coefficient de revalorisation des rentes d'accidents du travail et de maladies professionnelles
+metadata:
+  unit: /1
+  reference:
+    '2023-01-01':
+    - Arrêté interministériel n° 024319 du 6 juillet 2023 fixant le coefficient de revalorisation des rentes d'accidents du travail et de maladies professionnelles, art. 1er (effet au 1er janvier 2023) et art. 2 (10 %), J.O. n° 7665 du 07-10-2023, p. 1185, https://www.vie-publique.sn/docs/a1d82cad-951f-4d86-a62d-aafb3c0fde22/JO-7665-du-07-octobre-2023.pdf
+  documentation: |
+    Revalorisation ponctuelle des rentes en cours : les rentes sont majorées de ce coefficient à la date d'effet.
+    Aucune revalorisation antérieure n'est établie au J.O. ; paramètre sans formule dans le modèle.
+  notes:
+    2023-01-01:
+    - title: Valeur et date d'effet vérifiées au J.O.
+      note: "Arrêté n° 024319, art. 1er (« revalorisées à compter du 1er janvier 2023 ») et art. 2 (« fixé à 10% »), J.O. n° 7665, p. 1185."
+values:
+  2023-01-01:
+    value: 0.10

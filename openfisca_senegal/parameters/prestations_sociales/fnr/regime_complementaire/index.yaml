@@ -1,0 +1,6 @@
+description: Régime complémentaire de pension de retraite des fonctionnaires civils et militaires (loi n° 2018-12 du 31 mars 2018)
+metadata:
+  documentation: |
+    Régime par points : le nombre de points acquis chaque année est l'assiette annuelle de cotisation divisée par le
+    coût du point ; la pension annuelle est le nombre de points multiplié par la valeur du point à la liquidation
+    (arrêté n° 024334, art. 1er). Paramètres sans formule dans le modèle.
