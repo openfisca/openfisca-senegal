@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.29.23
+
+Paramètres de prestations sans formule (décision Q165 b des repères socio-fiscaux du Sénégal), vérifiés sur le texte
+du J.O. : régime complémentaire des fonctionnaires (`prestations_sociales.fnr.regime_complementaire` : valeur du point
+162,16 F, coût du point 16 750 F, 130 points gratuits par an au 1er juillet 2018 ; arrêté n° 024334, J.O. n° 7372,
+p. 1949) ; revalorisation de 10 % des rentes d'accidents du travail au 1er janvier 2023
+(`prestations_sociales.css.rentes_at.coefficient_revalorisation` ; arrêté n° 024319, J.O. n° 7665, p. 1185). Aucune
+formule ne les lit encore. Montants non trouvés au J.O. 2020-2026 : `docs/notes/backlog-prestations.md`.
+
 ## 0.29.22
 
 Test par année aligné sur le gabarit du socle (`tests/test_years.py`, ex-`test_annees.py` ; règle commune des

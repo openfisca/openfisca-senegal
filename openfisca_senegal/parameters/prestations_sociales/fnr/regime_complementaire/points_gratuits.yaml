@@ -1,0 +1,13 @@
+description: Nombre de points forfaitaires gratuits par an
+metadata:
+  unit: /1
+  reference:
+    '2018-07-01':
+    - Arrêté ministériel n° 024334 du 7 octobre 2020 fixant les paramètres du régime complémentaire de pension de retraite des fonctionnaires civils et militaires, art. 2 (effet au 1er juillet 2018), J.O. n° 7372 du 07-11-2020, p. 1949, https://www.vie-publique.sn/docs/575be79a-6e08-4834-9629-b00bf052bec3/JO-7372-du-07-novembre-2020.pdf
+  notes:
+    2018-07-01:
+    - title: Valeur et date d'effet vérifiées au J.O.
+      note: "Arrêté n° 024334, art. 2 : « cent trente (130) par an » ; art. 3 : octroyés de manière dégressive sur cinq (5) ans ; effet « à compter du 1er juillet 2018 » (J.O. n° 7372, p. 1949, texte natif)."
+values:
+  2018-07-01:
+    value: 130

@@ -1,0 +1,5 @@
+description: Prestations sociales
+metadata:
+  documentation: |
+    Paramètres des prestations (pensions, rentes) établis au Journal officiel. Aucune formule ne les lit encore :
+    ils sont posés, sourcés, pour une future simulation (décision Q165 b des repères socio-fiscaux du Sénégal).
