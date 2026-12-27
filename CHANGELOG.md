@@ -7,6 +7,11 @@ modèles, MOD-23) : `OUTSIDE_MODEL` (impôts indirects = cadre CEQ, revenus = en
 variantes cadre / non-cadre nommés, chaque entrée à sa période ; années 2019 et 2022 ajoutées (seconde année des
 EHCVM). Aucun paramètre ni aucune formule ne change.
 
+Plafonds IPRES (régime général et cadres) : valeurs inchangées (300 000 / 900 000 F au 2016-04-01, 360 000 /
+1 080 000 F au 2017-01-01, décision de l'auteur des repères, Q161 a) ; références de 2017 ajoutées (annonces de
+l'IPRES et de la presse, niveau « annoncé ») et contradiction avec le J.O. n° 7279 exposée dans le ticket #156,
+qui demande une source officielle.
+
 ## 0.29.21
 
 Références datées, suite (`ppg-explorer audit`, palier C) : 32 références indexées par la date d'effet de la valeur
