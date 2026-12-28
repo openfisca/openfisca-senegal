@@ -111,15 +111,22 @@ class impot_revenus(Variable):
 
 
 class categorie_cgu(Variable):
-    # prod A: revendeurs de ciments et de denrées alimentaires
-    # prod B: autres commerçants ou revendeurs (CGU )
-    # [CGU comm/prod A < CGU comm/prod B < CGU service] -> 0, 1 ,2
-    # NaNs are -1
+    """Catégorie de contribution globale unique (CGU) de l'indépendant, variable d'entrée.
+
+    Codage : 0 = commerçants et producteurs A (revendeurs de ciment et de denrées alimentaires) ;
+    1 = autres commerçants ou revendeurs (B) ; 2 = prestataires de services ; -1 (défaut) = hors CGU.
+
+    Convention (décision Q217 a de l'auteur, 27/12/2026 ; openfisca-ceq-afrique-ouest#58 et #63) :
+    l'éligibilité à la CGU n'est pas calculée par le modèle. Aucune règle d'éligibilité (seuil de
+    chiffre d'affaires du CGI) n'est codée : la catégorie est une entrée, lue dans l'enquête par la
+    chaîne CEQ (``cov_i_categorie_CGU``) sans recalcul. Une valeur manquante vaut -1, donc hors CGU.
+    """
+
     value_type = int
     entity = Person
     default_value = -1
     definition_period = YEAR
-    label = "Index de la catgeorie CGU de l'individu"
+    label = "Catégorie CGU de l'individu (entrée : 0 commerce A, 1 commerce B, 2 services, -1 hors CGU)"
 
 
 class contribution_globale_unique(Variable):
