@@ -5,10 +5,10 @@ metadata:
   - "Rapport de présentation du décret n° 2012-832 du 7 août 2012, J.O. n° 6687 du 22-09-2012, p. 1177"
   - "Arrêté interministériel n° 2159 du 18 février 2013, art. 5, J.O. n° 6742 du 03-08-2013, p. 679-680"
   notes:
-  - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-    note: "60 000 F de 1975 à 2012 : valeur lue dans le rapport de présentation du décret n° 2012-832 (J.O. n° 6687, p. 1177), qui la dit inchangée depuis 1975. Le décret n° 75-895 du 14-08-1975 (J.O. n° 4447 du 27-09-1975, p. 1360-1365) ne fixe pas le plafond : il le renvoie à un arrêté conjoint (art. 28). Cet arrêté (vraisemblablement les arrêtés interministériels n° 9174 et 9176 du 31-07-1976, abrogés par l'arrêté n° 2159, art. 7) ne figure pas aux sommaires des J.O. n° 4507 à 4605 (août 1976 à décembre 1977). 250 000 F depuis l'arrêté interministériel n° 2159 du 18-02-2013, art. 5 (J.O. n° 6742, p. 679-680, lu). La date 1950-01-01 est conventionnelle (branche ceq) ; la date de 1975 reste à choisir (repères socio-fiscaux du Sénégal)."
+  - title: Date d'effet du décret n° 75-895 (valeurs fixées par arrêté conjoint non lu)
+    note: "60 000 F de 1975 à 2012 : valeur lue dans le rapport de présentation du décret n° 2012-832 (J.O. n° 6687, p. 1177), qui la dit inchangée depuis 1975. Le décret n° 75-895 du 14-08-1975 (J.O. n° 4447 du 27-09-1975, p. 1360-1365) ne fixe pas le plafond : il le renvoie à un arrêté conjoint (art. 28). Cet arrêté (vraisemblablement les arrêtés interministériels n° 9174 et 9176 du 31-07-1976, abrogés par l'arrêté n° 2159, art. 7) ne figure pas aux sommaires des J.O. n° 4507 à 4605 (août 1976 à décembre 1977). 250 000 F depuis l'arrêté interministériel n° 2159 du 18-02-2013, art. 5 (J.O. n° 6742, p. 679-680, lu). Date d'effet : 1975-08-14, date du décret n° 75-895 qui rend les IPM obligatoires ; les valeurs sont fixées par un arrêté conjoint non lu (décision Q235 a, repères socio-fiscaux du Sénégal, 28-12-2026)."
 values:
-  1950-01-01:
+  1975-08-14:
     value: 60000.0
   2013-02-18:
     value: 250000.0
