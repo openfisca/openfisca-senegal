@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.26
+
+Cotisation maladie (`prelevements_obligatoires.prelevements_sociaux.maladie`) : les trois feuilles (plafond mensuel
+de 60 000 F, taux minimaux de 2 % employeur et 2 % salarié) partent du 1975-08-14, date du décret n° 75-895 (J.O.
+n° 4447) qui rend les IPM obligatoires, au lieu du 1950-01-01 conventionnel. Valeurs inchangées ; elles sont fixées
+par un arrêté conjoint non lu (note mise à jour). Les cotisations maladie ne sont plus définies avant cette date.
+
 ## 0.29.25
 
 Cotisation maladie (`prelevements_obligatoires.prelevements_sociaux.maladie`) : références et notes mises à jour après
