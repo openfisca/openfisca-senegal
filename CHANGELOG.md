@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.27
+
+`categorie_cgu` : docstring et libellé alignés sur la convention Q217 a (openfisca-ceq-afrique-ouest#63). La
+catégorie CGU est une entrée lue dans l'enquête ; aucune règle d'éligibilité n'est codée ; -1 = hors CGU. Aucun
+changement de calcul.
+
 ## 0.29.26
 
 Cotisation maladie (`prelevements_obligatoires.prelevements_sociaux.maladie`) : les trois feuilles (plafond mensuel
