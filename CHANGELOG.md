@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.29.28
+
+Droits d'accises avant le CGI 2012 (`prelevements_obligatoires.impots_indirects.droits_accises`) : valeurs de la
+loi n° 2009-19 du 9 mars 2009 (article unique, art. 333 et 368 de l'ancien CGI ; J.O. n° 6480 du 18 juillet 2009),
+en vigueur au 22 juillet 2009 (loi n° 70-14, art. 2) : `tabacs` 45 % (premiums et autres tabacs ; 20 % pour les
+cigarettes économiques, non retenu), `alcools` 40 %, `autres_boissons` 2,75 % (boissons gazeuses seulement).
+Sert la chaîne CEQ sur l'ESPS 2011 (openfisca-ceq-afrique-ouest#61, Q220). Contrôle négatif des lois de
+finances 2010 à 2012 non fait. Café et thé, corps gras, parfums (12,5 % sous l'art. 333) et taxe additionnelle
+par litre (seuils de 18° et non de 15°) non saisis.
+
 ## 0.29.27
 
 `categorie_cgu` : docstring et libellé alignés sur la convention Q217 a (openfisca-ceq-afrique-ouest#63). La
