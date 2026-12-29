@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.28
+
+IPRES, plafonds mensuels (`prelevements_obligatoires.prelevements_sociaux.ipres.regime_general.plafond_mensuel` et
+`regime_cadres.plafond_mensuel`) : départ au 1976-01-01 au lieu du 1950-01-01 conventionnel. Le décret n° 75-455 (affiliation
+obligatoire à un régime de retraite) entre en vigueur le 1er janvier 1976 selon son art. 21 remplacé par le décret
+n° 76-017 du 9 janvier 1976 (J.O. n° 4480 du 20-03-1976, p. 422-423 ; « 1975 » était une erreur de frappe). Valeurs
+inchangées ; aucun calcul changé après 1976 (les taux IPRES partent de 1994).
+
 ## 0.29.27
 
 `categorie_cgu` : docstring et libellé alignés sur la convention Q217 a (openfisca-ceq-afrique-ouest#63). La
