@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.30
+
+`droits_accises.yaml` : trois références de la loi n° 2009-19 (tabacs, alcools, boissons gazeuses) mises entre
+guillemets ; le « : » en faisait une table YAML qui faisait échouer l'explorateur (OUT-11). Aucun calcul changé.
+
 ## 0.29.29
 
 Droits d'accises avant le CGI 2012 (`prelevements_obligatoires.impots_indirects.droits_accises`) : valeurs de la
