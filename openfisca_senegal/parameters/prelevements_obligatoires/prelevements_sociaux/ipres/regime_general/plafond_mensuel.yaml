@@ -2,6 +2,8 @@ metadata:
   description: "IPRES régime général — plafond mensuel de l'assiette (FCFA)"
   unit: currency
   reference:
+    '1976-01-01':
+    - 'Décret n° 75-455 du 24 avril 1975 (J.O. n° 4422, p. 627-628), art. 21 remplacé par le décret n° 76-017 du 9 janvier 1976 (J.O. n° 4480 du 20-03-1976, p. 422-423) : entrée en vigueur au 1er janvier 1976'
     '2008-01-01':
     - 'IPRES, guide « mémo employeur » : 246 000 puis 256 000 FCFA au 1er janvier 2008'
     '2016-04-01':
@@ -16,14 +18,14 @@ metadata:
     300 000 / 900 000 FCFA du 1er janvier 2016 ; la note de service IPRES n° 006 montre qu'il s'applique
     au 2e trimestre 2016 seulement. Le 1er janvier 2016 vaut pour la valeur du point.
   notes:
-    1950-01-01:
-    - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
-      note: "Valeur d'avant 2008 (guide IPRES) ; date de début inconnue, 1950-01-01 conventionnel."
+    1976-01-01:
+    - title: Début du régime obligatoire (décret n° 76-017, J.O. n° 4480, p. 422-423)
+      note: "Valeur d'avant 2008 (guide IPRES), sans texte pour 1976 ; départ au 1er janvier 1976, entrée en vigueur du décret n° 75-455 (affiliation obligatoire à un régime de retraite) selon son art. 21 remplacé par le décret n° 76-017 du 9 janvier 1976 (J.O. n° 4480 du 20-03-1976, p. 422-423 : la date « 1er janvier 1975 » était une erreur de frappe). Remplace le départ conventionnel 1950-01-01."
     2017-01-01:
     - title: Date d'effet conventionnelle (valeur établie, date non vérifiée)
       note: "Valeur annoncée (IPRES, presse de fin 2016 ; décision de l'auteur des repères du 27/12/2026, Q161 a), source officielle demandée : openfisca-senegal#156."
 values:
-  1950-01-01:
+  1976-01-01:
     value: 246000
   2008-01-01:
     value: 256000

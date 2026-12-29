@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.29.28
+## 0.29.29
 
 Droits d'accises avant le CGI 2012 (`prelevements_obligatoires.impots_indirects.droits_accises`) : valeurs de la
 loi n° 2009-19 du 9 mars 2009 (article unique, art. 333 et 368 de l'ancien CGI ; J.O. n° 6480 du 18 juillet 2009),
@@ -9,6 +9,14 @@ cigarettes économiques, non retenu), `alcools` 40 %, `autres_boissons` 2,75 % (
 Sert la chaîne CEQ sur l'ESPS 2011 (openfisca-ceq-afrique-ouest#61, Q220). Contrôle négatif des lois de
 finances 2010 à 2012 non fait. Café et thé, corps gras, parfums (12,5 % sous l'art. 333) et taxe additionnelle
 par litre (seuils de 18° et non de 15°) non saisis.
+
+## 0.29.28
+
+IPRES, plafonds mensuels (`prelevements_obligatoires.prelevements_sociaux.ipres.regime_general.plafond_mensuel` et
+`regime_cadres.plafond_mensuel`) : départ au 1976-01-01 au lieu du 1950-01-01 conventionnel. Le décret n° 75-455 (affiliation
+obligatoire à un régime de retraite) entre en vigueur le 1er janvier 1976 selon son art. 21 remplacé par le décret
+n° 76-017 du 9 janvier 1976 (J.O. n° 4480 du 20-03-1976, p. 422-423 ; « 1975 » était une erreur de frappe). Valeurs
+inchangées ; aucun calcul changé après 1976 (les taux IPRES partent de 1994).
 
 ## 0.29.27
 
