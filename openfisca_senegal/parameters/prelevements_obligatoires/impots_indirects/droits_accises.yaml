@@ -60,7 +60,7 @@ tabacs:
       2025-10-04: "2025-10-02"
     reference:
       '2009-07-22':
-      - Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 368 : 20 % pour les cigarettes économiques, 3 F au moins par cigarette ; 45 % pour les premiums et autres tabacs, 8 F au moins par cigarette), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567
+      - 'Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 368 : 20 % pour les cigarettes économiques, 3 F au moins par cigarette ; 45 % pour les premiums et autres tabacs, 8 F au moins par cigarette), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567'
       - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée par https://github.com/lexifina/senegal-law)
       '2013-01-04':
       - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -123,7 +123,7 @@ alcools:
       2025-10-04: "2025-10-02"
     reference:
       '2009-07-22':
-      - Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 333 a : 40 % pour les alcools et liquides alcoolisés, 12,5 % pour les parfums), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567
+      - 'Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 333 a : 40 % pour les alcools et liquides alcoolisés, 12,5 % pour les parfums), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567'
       - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée par https://github.com/lexifina/senegal-law)
       '2013-01-04':
       - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
@@ -287,7 +287,7 @@ autres_boissons:
       2018-04-04: "2018-03-30"
     reference:
       '2009-07-22':
-      - Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 333 b : 2,75 % pour les boissons gazeuses), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567
+      - 'Loi n° 2009-19 du 9 mars 2009 modifiant certaines dispositions du Code général des impôts, article unique (art. 333 b : 2,75 % pour les boissons gazeuses), J.O. n° 6480 du 18-07-2009 - https://web.archive.org/web/2020/http://www.jo.gouv.sn/spip.php?article7567'
       - Loi n° 70-14 du 6 février 1970 fixant les règles d'applicabilité des lois, art. 2 (règle rapportée par https://github.com/lexifina/senegal-law)
       '2013-01-04':
       - Loi n° 2012-31 du 31 décembre 2012 portant Code général des impôts, art. 408-444, J.O. n° 6706 du 31-12-2012, p. 1535-1539 - https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf
