@@ -2,6 +2,7 @@ name: Validate YAML
 
 on:
   push:
+    branches: [master]   # pas sur les tags : le control-center ne connaît pas la tâche (run 52953778841, tag 0.30.0)
   workflow_dispatch:
   pull_request:
     types: [opened, reopened]
