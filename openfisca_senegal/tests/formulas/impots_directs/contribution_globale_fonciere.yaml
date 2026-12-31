@@ -1,0 +1,91 @@
+# Contribution globale foncière (CGI 2012, art. 74 à 82 ; loi n° 2018-10, art. 58).
+# 2013-2017 : taux de la catégorie sur tout le revenu brut, minimum 50 000 F, plafond 3 M F.
+# Depuis 2018 : 1, 1,5 ou 2 mois de loyer, minimum 30 000 F, plafond 30 M F.
+
+- name: 2015 - 1re catégorie, 1 500 000 F - 8 %
+  period: 2015
+  input:
+    revenu_foncier_brut: 1500000
+  output:
+    contribution_globale_fonciere: 120000
+
+- name: 2015 - 2e catégorie, 2 000 000 F - 10 % sur tout le revenu (pas de barème marginal)
+  period: 2015
+  input:
+    revenu_foncier_brut: 2000000
+  output:
+    contribution_globale_fonciere: 200000
+
+- name: 2015 - 4e catégorie, 3 000 000 F - 14 %
+  period: 2015
+  input:
+    revenu_foncier_brut: 3000000
+  output:
+    contribution_globale_fonciere: 420000
+
+- name: 2015 - au-dessus de 3 M F - hors CGF (revenu net foncier, non modélisé)
+  period: 2015
+  input:
+    revenu_foncier_brut: 3000001
+  output:
+    contribution_globale_fonciere: 0
+
+- name: 2015 - petit revenu, 300 000 F - minimum de 50 000 F
+  period: 2015
+  input:
+    revenu_foncier_brut: 300000
+  output:
+    contribution_globale_fonciere: 50000
+
+- name: 2018 - 1 200 000 F - un mois de loyer
+  period: 2018
+  input:
+    revenu_foncier_brut: 1200000
+  output:
+    contribution_globale_fonciere: 100000
+  absolute_error_margin: 0.01
+
+- name: 2021 - 15 000 000 F - un mois et demi de loyer
+  period: 2021
+  input:
+    revenu_foncier_brut: 15000000
+  output:
+    contribution_globale_fonciere: 1875000
+  absolute_error_margin: 0.01
+
+- name: 2021 - 24 000 000 F - deux mois de loyer
+  period: 2021
+  input:
+    revenu_foncier_brut: 24000000
+  output:
+    contribution_globale_fonciere: 4000000
+  absolute_error_margin: 0.01
+
+- name: 2021 - 240 000 F - minimum de 30 000 F
+  period: 2021
+  input:
+    revenu_foncier_brut: 240000
+  output:
+    contribution_globale_fonciere: 30000
+
+- name: 2021 - sans revenu foncier - pas de minimum
+  period: 2021
+  input:
+    revenu_foncier_brut: 0
+  output:
+    contribution_globale_fonciere: 0
+
+- name: 2012 - avant le CGI 2012 - pas de CGF
+  period: 2012
+  input:
+    revenu_foncier_brut: 1000000
+  output:
+    contribution_globale_fonciere: 0
+
+- name: 2021 - impot_revenu du ménage comprend la CGF (loyers nets observés = bruts depuis 2013)
+  period: 2021
+  input:
+    revenu_locatif: 1200000
+  output:
+    impot_revenu: 100000
+  absolute_error_margin: 0.01

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.30.0
+
+Contribution globale foncière (CGF) réintroduite, sourcée (#161 ; openfisca/openfisca-ceq-afrique-ouest#3, point 1) :
+`contribution_globale_fonciere` (individu, annuelle), ajoutée à l'impôt du ménage `impot_revenu` (lu par l'étude CEQ
+comme `personal_income_tax`) ; `impot_revenus` (individu) reste l'impôt sur le revenu proprement dit.
+Paramètres `prelevements_obligatoires.impots_directs.cgf` (`bareme`, `montant_minimum`, `plafond`) :
+- revenus 2013 (CGI 2012, loi n° 2012-31, art. 75 et 78, J.O. n° 6706 du 31-12-2012, p. 1466-1467 ; art. 718) : taux
+  de la catégorie appliqué à **tout** le revenu foncier brut (8 %, 10 %, 12 %, 14 % ; seuils 1,8, 2,1 et 2,4 M F),
+  minimum 50 000 F, plafond 3 M F ;
+- dès le 1er janvier 2018 (loi n° 2018-10, art. 58 et 61, J.O. n° 7082 du 30-03-2018, p. 349-350 et 359) : 1, 1,5
+  ou 2 mois de loyer (seuils 12 et 18 M F), minimum 30 000 F, plafond 30 M F.
+La formule de la branche `ceq` appliquait le barème comme un barème marginal multiplié une seconde fois par le
+revenu ; elle est corrigée (barème `single_amount`). Hypothèses et limites : tous les éligibles relèvent de la CGF
+(option de 2018, sortie de l'art. 77 non modélisées) ; au-delà du plafond, le régime du revenu net foncier
+(art. 66 à 68) n'est pas modélisé (impôt nul). CFCE non réintroduite (aucune étude ne la lit).
+
 ## 0.29.30
 
 `droits_accises.yaml` : trois références de la loi n° 2009-19 (tabacs, alcools, boissons gazeuses) mises entre

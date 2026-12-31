@@ -353,8 +353,28 @@ class impot_revenu(Variable):
     label = "Impôt sur le revenu par le ménage"
 
     def formula(household, period):
+        # Depuis le CGI 2012, la CGF tient lieu d'impôt sur les revenus fonciers des personnes physiques (art. 74).
         impot_revenus = household.members("impot_revenus", period)
-        return household.sum(impot_revenus)
+        contribution_globale_fonciere = household.members("contribution_globale_fonciere", period)
+        return household.sum(impot_revenus) + household.sum(contribution_globale_fonciere)
+
+
+class contribution_globale_fonciere(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Contribution globale foncière (CGF ; CGI 2012, art. 74 à 82)"
+    reference = "https://www.vie-publique.sn/docs/0f92e56e-183c-4368-9316-c5d289d1e91e/JO-6706-du-31-decembre-2012.pdf"
+
+    def formula_2013_01_01(individu, period, parameters):
+        # Taux (2013) ou fraction (2018) de la catégorie appliqué à tout le revenu foncier brut, minimum de
+        # perception. Au-delà du plafond : régime du revenu net foncier (art. 66 à 68), non modélisé (impôt nul).
+        # Depuis 2018 le régime est sur option (art. 75 nouveau) ; de 2013 à 2017, option de sortie (art. 77) :
+        # tous les contribuables éligibles sont supposés relever de la CGF.
+        revenu_foncier_brut = individu("revenu_foncier_brut", period)
+        cgf = parameters(period).prelevements_obligatoires.impots_directs.cgf
+        eligible = (revenu_foncier_brut > 0) * (revenu_foncier_brut <= cgf.plafond)
+        return eligible * max_(cgf.bareme.calc(revenu_foncier_brut) * revenu_foncier_brut, cgf.montant_minimum)
 
 
 class salaire_net_a_payer(Variable):
